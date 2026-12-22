@@ -1,0 +1,464 @@
+{
+  "inputs": {
+    "L1": {
+      "file": "L1-DMC-S1000D-F-04-10-0301-00A-022A-D_001-00_EN-US.XML",
+      "sha256": "dd48aee5d0fbd69dd34da959c713f72f41eee50986e63eed88d8c3c31f650cb3",
+      "rules": 7
+    },
+    "L2": {
+      "file": "L2-DMC-RONIN-A-00-00-00-00A-022A-D_004-00_EN-US.XML",
+      "sha256": "21e4b43bddd53bbf51797734df516118ce8dfcd54b89f2088a13a0e421610d28",
+      "rules": 4
+    },
+    "L3": {
+      "file": "L3-DMC-AQ27-A-00-00-00-00A-022A-D_002-00_EN-US.XML",
+      "sha256": "fa60ad33173a757214ad4a2656b4303cf866734d3f05d2e4a51a9327cdd92d55",
+      "rules": 6
+    }
+  },
+  "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+  "findings": [
+    {
+      "id": "AK-0001",
+      "pair": "L1-L2",
+      "upper_rule": "S1-AK-002",
+      "lower_rule": "R-AK-001",
+      "object": "//@securityClassification",
+      "category": "conflict",
+      "conflict_scope": "partial",
+      "severity": "error",
+      "governing_layer": "L1",
+      "inheritance_path": "L1 governs",
+      "stronger_rule": "L1",
+      "violating_values": [
+        "03"
+      ],
+      "upper": {
+        "objectPath": "//@securityClassification",
+        "flag": "2",
+        "values": [
+          "01",
+          "02"
+        ]
+      },
+      "lower": {
+        "objectPath": "//@securityClassification",
+        "flag": "2",
+        "values": [
+          "01",
+          "03"
+        ]
+      },
+      "coa": [
+        {
+          "text": "Remove 03 from the Layer 2 objectValue.",
+          "rating": "c1|v5",
+          "rank": 1,
+          "recommended": true,
+          "change_markup": {
+            "rfu_id": "rfu-0001",
+            "urt": "urt02",
+            "rfu_text": "Remove 03 from the Layer 2 objectValue. Finding AK-0001.",
+            "change_type": "modify+delete",
+            "target_dm": "DMC-RONIN-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0001\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Remove 03 from the Layer 2 objectValue. Finding AK-0001.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"R-AK-001\">\n  <objectPath allowedObjectFlag=\"2\">//@securityClassification</objectPath>\n  <objectUse changeMark=\"1\" changeType=\"modify\" reasonForUpdateRefIds=\"rfu-0001\">Classify 01 only.</objectUse>\n  <!-- kept: value is also allowed by the upper layer -->\n  <objectValue valueAllowed=\"01\"/>\n  <objectValue\n      valueAllowed=\"03\"\n      changeMark=\"1\" changeType=\"delete\" reasonForUpdateRefIds=\"rfu-0001\"/>\n</structureObjectRule>"
+          }
+        },
+        {
+          "text": "Raise a change request with the Layer 1 owner to add 03.",
+          "rating": "c4|v2",
+          "rank": 2,
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0001",
+            "urt": "urt02",
+            "rfu_text": "Raise a change request with the Layer 1 owner to add 03. Finding AK-0001. Proposed markup; apply only if the owner approves.",
+            "change_type": "add",
+            "target_dm": "DMC-S1000D-F-04-10-0301-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0001\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Raise a change request with the Layer 1 owner to add 03. Finding AK-0001. Proposed markup; apply only if the owner approves.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"S1-AK-002\">\n  <objectPath allowedObjectFlag=\"2\">//@securityClassification</objectPath>\n  <objectUse>Classify 01 or 02.</objectUse>\n  <!-- existing values unchanged -->\n  <objectValue\n      valueAllowed=\"03\"\n      changeMark=\"1\" changeType=\"add\" reasonForUpdateRefIds=\"rfu-0001\"/>\n</structureObjectRule>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "AK-0002",
+      "pair": "L1-L2",
+      "upper_rule": "S1-AK-005",
+      "lower_rule": "R-AK-002",
+      "object": "//emphasis/@emphasisType",
+      "category": "narrowing",
+      "conflict_scope": null,
+      "severity": "info",
+      "governing_layer": "L1",
+      "inheritance_path": "L1 governs",
+      "stronger_rule": "L2",
+      "violating_values": [],
+      "upper": {
+        "objectPath": "//emphasis/@emphasisType",
+        "flag": "2",
+        "values": [
+          "em01~em05"
+        ]
+      },
+      "lower": {
+        "objectPath": "//emphasis/@emphasisType",
+        "flag": "2",
+        "values": [
+          "em01",
+          "em02"
+        ]
+      },
+      "coa": [
+        {
+          "text": "No change needed. Keep the narrowing.",
+          "rating": "c1|v1",
+          "rank": 1,
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": null,
+            "urt": null,
+            "rfu_text": null,
+            "change_type": null,
+            "target_dm": null,
+            "markup_snippet": null,
+            "note": "No change to the BREX, so no change markup is written."
+          }
+        }
+      ]
+    },
+    {
+      "id": "AK-0003",
+      "pair": "L1-L2",
+      "upper_rule": "S1-AK-006",
+      "lower_rule": "R-AK-003",
+      "object": "//@noteType",
+      "category": "duplicate",
+      "conflict_scope": null,
+      "severity": "warning",
+      "governing_layer": "L1",
+      "inheritance_path": "L1 governs",
+      "stronger_rule": "Equal",
+      "violating_values": [],
+      "upper": {
+        "objectPath": "//@noteType",
+        "flag": "0",
+        "values": null
+      },
+      "lower": {
+        "objectPath": "//@noteType",
+        "flag": "0",
+        "values": null
+      },
+      "coa": [
+        {
+          "text": "Delete the Layer 2 copy; Layer 2 inherits Layer 1.",
+          "rating": "c1|v3",
+          "rank": 1,
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0002",
+            "urt": "urt02",
+            "rfu_text": "Delete the Layer 2 copy; Layer 2 inherits Layer 1. Finding AK-0003.",
+            "change_type": "delete",
+            "target_dm": "DMC-RONIN-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0002\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Delete the Layer 2 copy; Layer 2 inherits Layer 1. Finding AK-0003.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"R-AK-003\" changeMark=\"1\" changeType=\"delete\" reasonForUpdateRefIds=\"rfu-0002\">\n  <objectPath\n      allowedObjectFlag=\"0\"\n      changeMark=\"1\" changeType=\"delete\" reasonForUpdateRefIds=\"rfu-0002\">\n    //@noteType\n  </objectPath>\n  <objectUse>Do not use noteType.</objectUse>\n</structureObjectRule>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "AK-0004",
+      "pair": "L2-L3",
+      "upper_rule": "R-AK-002",
+      "lower_rule": "A-AK-005",
+      "object": "//emphasis/@emphasisType",
+      "category": "duplicate",
+      "conflict_scope": null,
+      "severity": "warning",
+      "governing_layer": "L2",
+      "inheritance_path": "L2 governs",
+      "stronger_rule": "Equal",
+      "violating_values": [],
+      "upper": {
+        "objectPath": "//emphasis/@emphasisType",
+        "flag": "2",
+        "values": [
+          "em01",
+          "em02"
+        ]
+      },
+      "lower": {
+        "objectPath": "//emphasis/@emphasisType",
+        "flag": "2",
+        "values": [
+          "em01",
+          "em02"
+        ]
+      },
+      "coa": [
+        {
+          "text": "Delete the Layer 3 copy; Layer 3 inherits Layer 2.",
+          "rating": "c1|v3",
+          "rank": 1,
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0001",
+            "urt": "urt02",
+            "rfu_text": "Delete the Layer 3 copy; Layer 3 inherits Layer 2. Finding AK-0004.",
+            "change_type": "delete",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0001\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Delete the Layer 3 copy; Layer 3 inherits Layer 2. Finding AK-0004.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"A-AK-005\" changeMark=\"1\" changeType=\"delete\" reasonForUpdateRefIds=\"rfu-0001\">\n  <objectPath\n      allowedObjectFlag=\"2\"\n      changeMark=\"1\" changeType=\"delete\" reasonForUpdateRefIds=\"rfu-0001\">\n    //emphasis/@emphasisType\n  </objectPath>\n  <objectUse>Use em01 or em02.</objectUse>\n  <objectValue valueAllowed=\"em01\"/>\n  <objectValue valueAllowed=\"em02\"/>\n</structureObjectRule>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "AK-0005",
+      "pair": "L2-L3",
+      "upper_rule": "R-AK-004",
+      "lower_rule": "A-AK-004",
+      "object": "//qualityAssurance/unverified",
+      "category": "loosening",
+      "conflict_scope": null,
+      "severity": "error",
+      "governing_layer": "L2",
+      "inheritance_path": "L2 governs",
+      "stronger_rule": "L2",
+      "violating_values": [],
+      "upper": {
+        "objectPath": "//qualityAssurance/unverified",
+        "flag": "0",
+        "values": null
+      },
+      "lower": {
+        "objectPath": "//qualityAssurance/unverified",
+        "flag": "2",
+        "values": null
+      },
+      "coa": [
+        {
+          "text": "Delete the Layer 3 rule, or set its allowedObjectFlag to 0.",
+          "rating": "c1|v5",
+          "rank": 1,
+          "recommended": true,
+          "change_markup": {
+            "rfu_id": "rfu-0002",
+            "urt": "urt02",
+            "rfu_text": "Delete the Layer 3 rule, or set its allowedObjectFlag to 0. Finding AK-0005.",
+            "change_type": "delete",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0002\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Delete the Layer 3 rule, or set its allowedObjectFlag to 0. Finding AK-0005.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"A-AK-004\" changeMark=\"1\" changeType=\"delete\" reasonForUpdateRefIds=\"rfu-0002\">\n  <objectPath\n      allowedObjectFlag=\"2\"\n      changeMark=\"1\" changeType=\"delete\" reasonForUpdateRefIds=\"rfu-0002\">\n    //qualityAssurance/unverified\n  </objectPath>\n  <objectUse>Unverified DMs may go to review.</objectUse>\n</structureObjectRule>"
+          }
+        },
+        {
+          "text": "Raise a change request with the Layer 2 owner to allow it.",
+          "rating": "c4|v2",
+          "rank": 2,
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0003",
+            "urt": "urt02",
+            "rfu_text": "Raise a change request with the Layer 2 owner to allow it. Finding AK-0005. Proposed markup; apply only if the owner approves.",
+            "change_type": "modify",
+            "target_dm": "DMC-RONIN-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0003\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Raise a change request with the Layer 2 owner to allow it. Finding AK-0005. Proposed markup; apply only if the owner approves.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"R-AK-004\">\n  <objectPath\n      allowedObjectFlag=\"2\"\n      changeMark=\"1\" changeType=\"modify\" reasonForUpdateRefIds=\"rfu-0003\">\n    //qualityAssurance/unverified\n  </objectPath>\n  <objectUse changeMark=\"1\" changeType=\"modify\" reasonForUpdateRefIds=\"rfu-0003\">Unverified DMs may be released.</objectUse>\n</structureObjectRule>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "AK-0006",
+      "pair": "L1-L3",
+      "upper_rule": "S1-AK-001",
+      "lower_rule": "A-AK-001",
+      "object": "//dmCode/@infoCode",
+      "category": "conflict",
+      "conflict_scope": "partial",
+      "severity": "error",
+      "governing_layer": "L1",
+      "inheritance_path": "L1 governs; L2 silent",
+      "stronger_rule": "L1",
+      "violating_values": [
+        "9Z0"
+      ],
+      "upper": {
+        "objectPath": "//dmCode/@infoCode",
+        "flag": "2",
+        "values": [
+          "001",
+          "002",
+          "003"
+        ]
+      },
+      "lower": {
+        "objectPath": "//dmCode/@infoCode",
+        "flag": "2",
+        "values": [
+          "002",
+          "9Z0"
+        ]
+      },
+      "coa": [
+        {
+          "text": "Remove 9Z0 from the Layer 3 objectValue.",
+          "rating": "c1|v5",
+          "rank": 1,
+          "recommended": true,
+          "change_markup": {
+            "rfu_id": "rfu-0003",
+            "urt": "urt02",
+            "rfu_text": "Remove 9Z0 from the Layer 3 objectValue. Finding AK-0006.",
+            "change_type": "modify+delete",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0003\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Remove 9Z0 from the Layer 3 objectValue. Finding AK-0006.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"A-AK-001\">\n  <objectPath allowedObjectFlag=\"2\">//dmCode/@infoCode</objectPath>\n  <objectUse changeMark=\"1\" changeType=\"modify\" reasonForUpdateRefIds=\"rfu-0003\">Use information codes allowed by Layer 1.</objectUse>\n  <!-- kept: value is also allowed by the upper layer -->\n  <objectValue valueAllowed=\"002\"/>\n  <objectValue\n      valueAllowed=\"9Z0\"\n      changeMark=\"1\" changeType=\"delete\" reasonForUpdateRefIds=\"rfu-0003\"/>\n</structureObjectRule>"
+          }
+        },
+        {
+          "text": "Raise a change request with the Layer 1 owner to add 9Z0.",
+          "rating": "c4|v2",
+          "rank": 2,
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0002",
+            "urt": "urt02",
+            "rfu_text": "Raise a change request with the Layer 1 owner to add 9Z0. Finding AK-0006. Proposed markup; apply only if the owner approves.",
+            "change_type": "add",
+            "target_dm": "DMC-S1000D-F-04-10-0301-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0002\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Raise a change request with the Layer 1 owner to add 9Z0. Finding AK-0006. Proposed markup; apply only if the owner approves.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"S1-AK-001\">\n  <objectPath allowedObjectFlag=\"2\">//dmCode/@infoCode</objectPath>\n  <objectUse>Use information codes 001 to 003.</objectUse>\n  <!-- existing values unchanged -->\n  <objectValue\n      valueAllowed=\"9Z0\"\n      changeMark=\"1\" changeType=\"add\" reasonForUpdateRefIds=\"rfu-0002\"/>\n</structureObjectRule>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "AK-0007",
+      "pair": "L1-L3",
+      "upper_rule": "S1-AK-003",
+      "lower_rule": "A-AK-002",
+      "object": "//dmCode/@learnEventCode",
+      "category": "conflict",
+      "conflict_scope": "full",
+      "severity": "error",
+      "governing_layer": "L1",
+      "inheritance_path": "L1 governs; L2 silent",
+      "stronger_rule": "L1",
+      "violating_values": [
+        "X",
+        "Z"
+      ],
+      "upper": {
+        "objectPath": "//dmCode/@learnEventCode",
+        "flag": "2",
+        "values": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      "lower": {
+        "objectPath": "//dmCode/@learnEventCode",
+        "flag": "2",
+        "values": [
+          "X",
+          "Z"
+        ]
+      },
+      "coa": [
+        {
+          "text": "Change the Layer 3 objectValue to a subset of the Layer 1 set.",
+          "rating": "c2|v5",
+          "rank": 1,
+          "recommended": true,
+          "change_markup": {
+            "rfu_id": "rfu-0004",
+            "urt": "urt02",
+            "rfu_text": "Change the Layer 3 objectValue to a subset of the Layer 1 set. Finding AK-0007.",
+            "change_type": "modify+delete+add",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0004\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Change the Layer 3 objectValue to a subset of the Layer 1 set. Finding AK-0007.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"A-AK-002\">\n  <objectPath allowedObjectFlag=\"2\">//dmCode/@learnEventCode</objectPath>\n  <objectUse changeMark=\"1\" changeType=\"modify\" reasonForUpdateRefIds=\"rfu-0004\">Project learn events use A to C.</objectUse>\n  <objectValue\n      valueAllowed=\"X\"\n      changeMark=\"1\" changeType=\"delete\"\n      reasonForUpdateRefIds=\"rfu-0004\"/>\n  <objectValue\n      valueAllowed=\"Z\"\n      changeMark=\"1\" changeType=\"delete\"\n      reasonForUpdateRefIds=\"rfu-0004\"/>\n  <objectValue\n      valueAllowed=\"A\"\n      changeMark=\"1\" changeType=\"add\"\n      reasonForUpdateRefIds=\"rfu-0004\"/>\n  <objectValue\n      valueAllowed=\"B\"\n      changeMark=\"1\" changeType=\"add\"\n      reasonForUpdateRefIds=\"rfu-0004\"/>\n  <objectValue\n      valueAllowed=\"C\"\n      changeMark=\"1\" changeType=\"add\"\n      reasonForUpdateRefIds=\"rfu-0004\"/>\n</structureObjectRule>"
+          }
+        },
+        {
+          "text": "Delete the Layer 3 rule and inherit Layer 1.",
+          "rating": "c1|v4",
+          "rank": 2,
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0005",
+            "urt": "urt02",
+            "rfu_text": "Delete the Layer 3 rule and inherit Layer 1. Finding AK-0007.",
+            "change_type": "delete",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0005\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Delete the Layer 3 rule and inherit Layer 1. Finding AK-0007.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"A-AK-002\" changeMark=\"1\" changeType=\"delete\" reasonForUpdateRefIds=\"rfu-0005\">\n  <objectPath\n      allowedObjectFlag=\"2\"\n      changeMark=\"1\" changeType=\"delete\" reasonForUpdateRefIds=\"rfu-0005\">\n    //dmCode/@learnEventCode\n  </objectPath>\n  <objectUse>Project learn events use X or Z.</objectUse>\n  <objectValue valueAllowed=\"X\"/>\n  <objectValue valueAllowed=\"Z\"/>\n</structureObjectRule>"
+          }
+        }
+      ]
+    },
+    {
+      "id": "AK-0008",
+      "pair": "L1-L3",
+      "upper_rule": "S1-AK-004",
+      "lower_rule": "A-AK-003",
+      "object": "//para/@applicRefId",
+      "category": "overlap",
+      "conflict_scope": null,
+      "severity": "warning",
+      "governing_layer": "L1",
+      "inheritance_path": "L1 governs; L2 silent",
+      "stronger_rule": "L1",
+      "violating_values": [],
+      "upper": {
+        "objectPath": "//para/@applicRefId",
+        "flag": "2",
+        "values": null
+      },
+      "lower": {
+        "objectPath": "//para[//dmCode/@infoCode='040']/@applicRefId",
+        "flag": "2",
+        "values": null
+      },
+      "coa": [
+        {
+          "text": "Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers.",
+          "rating": "c1|v4",
+          "rank": 1,
+          "recommended": true,
+          "change_markup": {
+            "rfu_id": "rfu-0006",
+            "urt": "urt02",
+            "rfu_text": "Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding AK-0008.",
+            "change_type": "delete",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0006\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding AK-0008.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"A-AK-003\" changeMark=\"1\" changeType=\"delete\" reasonForUpdateRefIds=\"rfu-0006\">\n  <objectPath\n      allowedObjectFlag=\"2\"\n      changeMark=\"1\" changeType=\"delete\" reasonForUpdateRefIds=\"rfu-0006\">\n    //para[//dmCode/@infoCode='040']/@applicRefId\n  </objectPath>\n  <objectUse>Reference applicability by id in descriptions.</objectUse>\n</structureObjectRule>"
+          }
+        },
+        {
+          "text": "Align the Layer 3 objectPath to //para/@applicRefId.",
+          "rating": "c2|v3",
+          "rank": 2,
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0007",
+            "urt": "urt02",
+            "rfu_text": "Align the Layer 3 objectPath to //para/@applicRefId. Finding AK-0008.",
+            "change_type": "modify",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0007\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Align the Layer 3 objectPath to //para/@applicRefId. Finding AK-0008.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"A-AK-003\">\n  <objectPath\n      allowedObjectFlag=\"2\"\n      changeMark=\"1\" changeType=\"modify\" reasonForUpdateRefIds=\"rfu-0007\">\n    //para/@applicRefId\n  </objectPath>\n  <objectUse>Reference applicability by id in descriptions.</objectUse>\n</structureObjectRule>"
+          }
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "conflict_partial": 2,
+    "narrowing": 1,
+    "duplicate": 2,
+    "loosening": 1,
+    "conflict_full": 1,
+    "overlap": 1
+  },
+  "notes": [
+    "Synthetic RONIN / AQ27 data. Rules are structureObjectRule only.",
+    "Expected categories follow TAXONOMY.md (round 2). Governing layer = upper layer of the pair; stronger = more restrictive within what the governing layer allows.",
+    "L1-L3 pairs are listed only where L2 is silent on the target."
+  ]
+}

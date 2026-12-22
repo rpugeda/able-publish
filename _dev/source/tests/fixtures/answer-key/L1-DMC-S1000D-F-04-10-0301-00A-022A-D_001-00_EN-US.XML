@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC answer-key fixture for Analytic BREX Layer Evaluator round 2. Fictional RONIN / AQ27 content. Not a real BREX. -->
+<dmodule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.s1000d.org/S1000D_4-1/xml_schema_flat/brex.xsd">
+<identAndStatusSection>
+<dmAddress>
+<dmIdent>
+<dmCode modelIdentCode="S1000D" systemDiffCode="A" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D"/>
+<language languageIsoCode="en" countryIsoCode="US"/>
+<issueInfo issueNumber="001" inWork="00"/>
+</dmIdent>
+<dmAddressItems>
+<issueDate day="03" month="12" year="2026"/>
+<dmTitle>
+<techName>S1000D default</techName>
+<infoName>Business rules exchange data module</infoName>
+</dmTitle>
+</dmAddressItems>
+</dmAddress>
+<dmStatus issueType="new">
+<security securityClassification="01"/>
+<responsiblePartnerCompany enterpriseCode="RONIN">
+<enterpriseName>RONIN (synthetic)</enterpriseName>
+</responsiblePartnerCompany>
+<originator enterpriseCode="RONIN">
+<enterpriseName>RONIN (synthetic)</enterpriseName>
+</originator>
+<applic>
+<displayText>
+<simplePara>All</simplePara>
+</displayText>
+</applic>
+<brexDmRef>
+<dmRef>
+<dmRefIdent>
+<dmCode modelIdentCode="S1000D" systemDiffCode="A" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D"/>
+</dmRefIdent>
+</dmRef>
+</brexDmRef>
+<qualityAssurance>
+<unverified/>
+</qualityAssurance>
+</dmStatus>
+</identAndStatusSection>
+<content>
+<brex>
+<contextRules rulesContext="http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd">
+<structureObjectRuleGroup>
+<structureObjectRule id="S1-AK-001">
+<objectPath allowedObjectFlag="2">//dmCode/@infoCode</objectPath>
+<objectUse>Use information codes 001 to 003.</objectUse>
+<objectValue valueForm="single" valueAllowed="001"/>
+<objectValue valueForm="single" valueAllowed="002"/>
+<objectValue valueForm="single" valueAllowed="003"/>
+</structureObjectRule>
+<structureObjectRule id="S1-AK-002">
+<objectPath allowedObjectFlag="2">//@securityClassification</objectPath>
+<objectUse>Classify 01 or 02.</objectUse>
+<objectValue valueForm="single" valueAllowed="01"/>
+<objectValue valueForm="single" valueAllowed="02"/>
+</structureObjectRule>
+<structureObjectRule id="S1-AK-003">
+<objectPath allowedObjectFlag="2">//dmCode/@learnEventCode</objectPath>
+<objectUse>Learn event codes A to C.</objectUse>
+<objectValue valueForm="single" valueAllowed="A"/>
+<objectValue valueForm="single" valueAllowed="B"/>
+<objectValue valueForm="single" valueAllowed="C"/>
+</structureObjectRule>
+<structureObjectRule id="S1-AK-004">
+<objectPath allowedObjectFlag="2">//para/@applicRefId</objectPath>
+<objectUse>Reference applicability by id.</objectUse>
+</structureObjectRule>
+<structureObjectRule id="S1-AK-005">
+<objectPath allowedObjectFlag="2">//emphasis/@emphasisType</objectPath>
+<objectUse>Emphasis types em01 to em05.</objectUse>
+<objectValue valueForm="range" valueAllowed="em01~em05"/>
+</structureObjectRule>
+<structureObjectRule id="S1-AK-006">
+<objectPath allowedObjectFlag="0">//@noteType</objectPath>
+<objectUse>Do not use noteType.</objectUse>
+</structureObjectRule>
+<structureObjectRule id="S1-AK-007">
+<objectPath allowedObjectFlag="0">//warning/@vitalWarningFlag</objectPath>
+<objectUse>Do not use vitalWarningFlag.</objectUse>
+</structureObjectRule>
+</structureObjectRuleGroup>
+</contextRules>
+</brex>
+</content>
+</dmodule>

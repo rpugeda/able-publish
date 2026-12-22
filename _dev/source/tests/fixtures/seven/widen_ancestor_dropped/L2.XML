@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC fixture for the ABLE seven-category engine tests. Fictional RONIN / AQ27 content. Not a real BREX. -->
+<dmodule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.s1000d.org/S1000D_4-1/xml_schema_flat/brex.xsd">
+  <identAndStatusSection>
+    <dmAddress>
+      <dmIdent>
+        <dmCode modelIdentCode="RONIN" systemDiffCode="A" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D"/>
+        <language languageIsoCode="en" countryIsoCode="US"/>
+        <issueInfo issueNumber="004" inWork="00"/>
+      </dmIdent>
+      <dmAddressItems>
+        <issueDate day="04" month="12" year="2026"/>
+        <dmTitle>
+          <techName>RONIN program</techName>
+          <infoName>Business rules exchange data module</infoName>
+        </dmTitle>
+      </dmAddressItems>
+    </dmAddress>
+    <dmStatus issueType="new">
+      <security securityClassification="01"/>
+      <responsiblePartnerCompany enterpriseCode="RONIN">
+        <enterpriseName>RONIN (synthetic)</enterpriseName>
+      </responsiblePartnerCompany>
+      <originator enterpriseCode="RONIN">
+        <enterpriseName>RONIN (synthetic)</enterpriseName>
+      </originator>
+      <applic>
+        <displayText>
+          <simplePara>All</simplePara>
+        </displayText>
+      </applic>
+      <brexDmRef>
+        <dmRef>
+          <dmRefIdent>
+            <dmCode modelIdentCode="S1000D" systemDiffCode="A" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D"/>
+          </dmRefIdent>
+        </dmRef>
+      </brexDmRef>
+      <qualityAssurance>
+        <unverified/>
+      </qualityAssurance>
+    </dmStatus>
+  </identAndStatusSection>
+  <content>
+    <brex>
+      <contextRules rulesContext="http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd">
+        <structureObjectRuleGroup>
+          <structureObjectRule id="LO-002">
+            <objectPath allowedObjectFlag="2">//@emphasisType</objectPath>
+            <objectUse>Use em01 or em02.</objectUse>
+            <objectValue valueForm="single" valueAllowed="em01"/>
+            <objectValue valueForm="single" valueAllowed="em02"/>
+          </structureObjectRule>
+        </structureObjectRuleGroup>
+      </contextRules>
+    </brex>
+  </content>
+</dmodule>

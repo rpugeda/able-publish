@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- SYNTHETIC iterations fixture. Fictional RONIN content. Not a real BREX. -->
+<dmodule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.s1000d.org/S1000D_4-1/xml_schema_flat/brex.xsd">
+<identAndStatusSection>
+<dmAddress>
+<dmIdent>
+<dmCode modelIdentCode="RONIN" systemDiffCode="A" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D"/>
+<language languageIsoCode="en" countryIsoCode="US"/>
+<issueInfo issueNumber="004" inWork="00"/>
+</dmIdent>
+<dmAddressItems>
+<issueDate day="03" month="12" year="2026"/>
+<dmTitle>
+<techName>RONIN program</techName>
+<infoName>Business rules exchange data module</infoName>
+</dmTitle>
+</dmAddressItems>
+</dmAddress>
+<dmStatus issueType="new">
+<security securityClassification="01"/>
+<responsiblePartnerCompany enterpriseCode="RONIN">
+<enterpriseName>RONIN (synthetic)</enterpriseName>
+</responsiblePartnerCompany>
+<originator enterpriseCode="RONIN">
+<enterpriseName>RONIN (synthetic)</enterpriseName>
+</originator>
+<applic>
+<displayText>
+<simplePara>All</simplePara>
+</displayText>
+</applic>
+<brexDmRef>
+<dmRef>
+<dmRefIdent>
+<dmCode modelIdentCode="S1000D" systemDiffCode="A" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D"/>
+</dmRefIdent>
+</dmRef>
+</brexDmRef>
+<qualityAssurance>
+<unverified/>
+</qualityAssurance>
+</dmStatus>
+</identAndStatusSection>
+<content>
+<brex>
+<contextRules rulesContext="http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd">
+<structureObjectRuleGroup>
+<structureObjectRule id="R1">
+<objectPath allowedObjectFlag="2">//dmCode/@infoCode</objectPath>
+<objectUse>Use information codes 01 and 02.</objectUse>
+<objectValue valueForm="single" valueAllowed="01"/>
+<objectValue valueForm="single" valueAllowed="02"/>
+</structureObjectRule>
+<structureObjectRule id="R2">
+<objectPath allowedObjectFlag="2">//emphasis/@emphasisType</objectPath>
+<objectUse>Use em01.</objectUse>
+<objectValue valueForm="single" valueAllowed="em01"/>
+</structureObjectRule>
+</structureObjectRuleGroup>
+</contextRules>
+</brex>
+</content>
+</dmodule>

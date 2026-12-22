@@ -1,0 +1,76 @@
+{
+  "name": "brex-xml-normalize",
+  "displayName": "BREX XML Normalize",
+  "description": "Unwrap, de-indent, and trim BREX/XML layout without changing rule intent. Keeps DOCTYPE entities on their own lines and refuses malformed output.",
+  "version": "1.0.0",
+  "publisher": "able",
+  "private": true,
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Formatters",
+    "Other"
+  ],
+  "keywords": [
+    "BREX",
+    "S1000D",
+    "XML",
+    "normalize"
+  ],
+  "activationEvents": [
+    "onLanguage:xml",
+    "onCommand:brexNormalize.normalizeFile",
+    "onCommand:brexNormalize.normalizeExplorer"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "brexNormalize.normalizeFile",
+        "title": "BREX: Normalize XML Layout"
+      },
+      {
+        "command": "brexNormalize.normalizeExplorer",
+        "title": "BREX: Normalize XML Layout"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "brexNormalize.normalizeFile",
+          "when": "resourceExtname =~ /\\.(xml|XML|brex)$/ || editorLangId == xml",
+          "group": "1_modification@90"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "brexNormalize.normalizeExplorer",
+          "when": "resourceExtname =~ /\\.(xml|XML|brex)$/",
+          "group": "1_modification@90"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "brexNormalize.normalizeFile",
+          "when": "editorLangId == xml || resourceExtname =~ /\\.(xml|XML|brex)$/"
+        },
+        {
+          "command": "brexNormalize.normalizeExplorer",
+          "when": "false"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "xml",
+        "extensions": [
+          ".brex"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "package": "npx --yes @vscode/vsce package --no-dependencies"
+  }
+}

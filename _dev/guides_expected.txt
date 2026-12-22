@@ -1,0 +1,6 @@
+# ABLE 1.0.0 expected guide hashes. Build-Able.ps1 refuses to run if the files in guides\ do not match.
+# Cover and interior running marks: Application Version 1.0.0 | Revision F | Release Date December 18, 2026. Checked December 20, 2026. Session-result sentences updated December 21, 2026. Install C:\IPS\able with no administrator rights; guides ship only in pugeda.guides_able_v1.0.0.zip; theme fade 350 ms with no switch tooltip; shipped built-ins (S1000D 010-00, USAF 004-00, GA-ASI 003-00); Apply to BREX asks Allow BREX changes?; reports go to the reports folder beside the program; built-in files stay in _internal\builtin; two HTML files; tests 28/55. See _dev/docs/REVISION_F.md.
+# It supersedes the Revision D pair.
+# Columns: md5  sha256  filename
+70b5d2eb49da5cef236bd4beb822929f  dbc06cad7b7ad61ce837b227c7a48ae019acfa6563458d4918ff092e78ed5aca  ABLE_1.0.0_User_Guide.pdf
+3c6a4948368647e3b0b438bd5be813a0  bf105e77eebfe33c578faed32bf9938e27b9da47295ea458126dcd8cd6c023bf  ABLE_1.0.0_Developer_Guide.pdf

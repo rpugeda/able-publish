@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ABLE 1.0.0 Evaluation Logic Model | Revision F</title>
+<style>
+@font-face { font-family: Geist; src: url("../source/fonts/Geist-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: Geist; src: url("../source/fonts/Geist-Medium.ttf"); font-weight: 500; }
+@font-face { font-family: Geist; src: url("../source/fonts/Geist-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: Geist; src: url("../source/fonts/Geist-Bold.ttf"); font-weight: 700; }
+@font-face { font-family: "Geist Mono"; src: url("../source/fonts/GeistMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Geist Mono"; src: url("../source/fonts/GeistMono-Medium.ttf"); font-weight: 500; }
+
+@page {
+  size: letter;
+  margin: 0.72in 0.62in 0.66in 0.62in;
+  @top-left { content: "ABLE Evaluation Logic Model"; font-family: Geist, sans-serif; font-size: 8pt; color: #5c6570; }
+  @top-right { content: "Application Version 1.0.0 | Revision F"; font-family: Geist, sans-serif; font-size: 8pt; color: #5c6570; }
+  @bottom-left { content: "DATUM SUITE  ·  ABLE Evaluation Logic Model  ·  Release Date December 18, 2026"; font-family: Geist, sans-serif; font-size: 7.5pt; color: #5c6570; }
+  @bottom-right { content: counter(page); font-family: Geist, sans-serif; font-size: 9pt; color: #1a253d; }
+}
+@page:first {
+  margin: 0.68in 0.7in 0.55in 0.7in;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-left { content: "DATUM SUITE  ·  Application Version 1.0.0  |  Revision F  |  Release Date December 18, 2026"; font-family: Geist, sans-serif; font-size: 8pt; color: #5c6570; }
+  @bottom-right { content: none; }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; }
+body { font-family: Geist, sans-serif; color: #1a253d; font-size: 9.6pt; line-height: 1.38; }
+code, .mono { font-family: "Geist Mono", monospace; font-size: 8.2pt; }
+a { color: #1a253d; text-decoration: none; }
+
+.cover { page-break-after: always; min-height: 9.2in; position: relative; }
+.kicker { color: #c45c26; letter-spacing: 0.28em; font-size: 8.5pt; font-weight: 600; margin: 0.15in 0 0.28in; }
+.brand { display: flex; align-items: center; gap: 14px; }
+.brand img { width: 62px; height: 62px; }
+.brand h1 { margin: 0; font-size: 34pt; letter-spacing: -0.03em; line-height: 0.95; font-weight: 700; }
+.brand .sub { margin: 4px 0 0; color: #3d4a5c; font-size: 11pt; }
+.cover h2 { margin: 0.42in 0 0; font-size: 18pt; font-weight: 650; color: #1a253d; }
+.rule { width: 42px; height: 3px; background: #e08a2c; margin: 8px 0 12px; }
+.deck { max-width: 5.6in; color: #3d4a5c; font-size: 10.5pt; line-height: 1.45; }
+.idcard { position: absolute; left: 0; bottom: 0.55in; width: 3.35in; border: 1px solid #d5dbe3; border-left: 4px solid #e08a2c; border-radius: 6px; padding: 12px 14px 10px; background: #f7f8fa; }
+.idcard .lab { color: #8a93a0; letter-spacing: 0.16em; font-size: 7pt; font-weight: 600; margin-top: 8px; }
+.idcard .lab:first-child { margin-top: 0; }
+.idcard .val { font-size: 11pt; font-weight: 650; margin-top: 1px; }
+
+h1.sec { break-before: page; background: #1b2a4a; color: #fff; font-size: 14.5pt; font-weight: 650; margin: 0 0 10px; padding: 8px 12px; border-radius: 4px; }
+h1.sec .n { color: #f0a24a; margin-right: 8px; }
+h2 { color: #c45c26; font-size: 11.5pt; margin: 12px 0 6px; font-weight: 650; }
+p { margin: 0 0 7px; }
+ol, ul { margin: 0 0 8px; padding-left: 1.15em; }
+li { margin: 0 0 3px; }
+
+table { width: 100%; border-collapse: collapse; margin: 4px 0 9px; page-break-inside: auto; }
+thead { display: table-header-group; }
+th { background: #1b2a4a; color: #fff; font-weight: 600; text-align: left; font-size: 7.6pt; padding: 4px 5px; vertical-align: bottom; }
+td { border-bottom: 1px solid #e4e8ee; padding: 3.5px 5px; vertical-align: top; font-size: 8pt; }
+tr { break-inside: avoid; }
+td.k { font-weight: 600; width: 1.55in; }
+
+.note { background: #f4f6f8; border-left: 3px solid #1b2a4a; padding: 7px 10px; margin: 8px 0; }
+.note strong { display: block; margin-bottom: 2px; }
+pre { font-family: "Geist Mono", monospace; font-size: 7.4pt; line-height: 1.32; background: #f4f6f8; padding: 8px 10px; margin: 6px 0 8px; white-space: pre-wrap; }
+figure { margin: 8px 0 10px; break-inside: avoid; }
+figure img { width: 100%; border: 1px solid #d5dbe3; }
+figcaption { font-size: 8pt; color: #3d4a5c; margin-top: 4px; }
+.capn { font-weight: 650; color: #1a253d; }
+
+.toc h1 { font-size: 18pt; margin: 0 0 12px; }
+.toc a { display: flex; justify-content: space-between; gap: 12px; border-bottom: 1px dotted #c5ced8; padding: 5px 0; font-size: 10.5pt; }
+.toc .pg { font-variant-numeric: tabular-nums; font-weight: 650; }
+.contents { break-before: page; }
+.barcell { width: 18px; padding: 0; border-bottom: 0; background: linear-gradient(to bottom, #ff1a1a 0%, #1a0000 14%, #d94a32 28%, #c45c26 40%, #f59e0b 52%, #f97316 62%, #8aa394 74%, #4f8f72 84%, #16a34a 90%, #86efac 93%, #7dd3fc 96%, #94a3b8 100%); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+</style>
+</head>
+<body>
+
+<section class="cover">
+  <p class="kicker">DATUM SUITE</p>
+  <div class="brand">
+    <img src="logic_figures/logo.png" alt="">
+    <div>
+      <h1>ABLE</h1>
+      <p class="sub">Analytic BREX Layer Evaluator</p>
+    </div>
+  </div>
+  <h2>Evaluation Logic Model</h2>
+  <div class="rule"></div>
+  <p class="deck">How ABLE identifies and categorizes findings, and how it produces, ranks, labels and shows recommended and alternative courses of action. Traced from the ABLE source with file and line citations, and checked against runs on this repository.</p>
+  <div class="idcard">
+    <div class="lab">DOCUMENT TYPE</div>
+    <div class="val">Logic Model</div>
+    <div class="lab">APPLICATION VERSION</div>
+    <div class="val">1.0.0</div>
+    <div class="lab">REVISION</div>
+    <div class="val">F</div>
+    <div class="lab">RELEASE DATE</div>
+    <div class="val">December 18, 2026</div>
+  </div>
+</section>
+
+<section class="contents toc">
+  <h1>Contents</h1>
+  <a href="#s1"><span>1 Scope, sources and method</span><span class="pg" data-for="s1">3</span></a>
+  <a href="#s2"><span>2 Pipeline at a glance</span><span class="pg" data-for="s2">4</span></a>
+  <a href="#s3"><span>3 Inputs and options</span><span class="pg" data-for="s3">5</span></a>
+  <a href="#s4"><span>4 Pairing rules across layers</span><span class="pg" data-for="s4">7</span></a>
+  <a href="#s5"><span>5 Detection: the decision order</span><span class="pg" data-for="s5">8</span></a>
+  <a href="#s6"><span>6 Category, severity and IDs</span><span class="pg" data-for="s6">9</span></a>
+  <a href="#s7"><span>7 Courses of action</span><span class="pg" data-for="s7">12</span></a>
+  <a href="#s8"><span>8 Change markup attached to each COA</span><span class="pg" data-for="s8">13</span></a>
+  <a href="#s9"><span>9 Iterations mode</span><span class="pg" data-for="s9">14</span></a>
+  <a href="#s10"><span>10 How findings and COAs are shown</span><span class="pg" data-for="s10">15</span></a>
+  <a href="#s11"><span>11 Proof: runs on this tree</span><span class="pg" data-for="s11">18</span></a>
+  <a href="#s12"><span>12 Limits of this logic model</span><span class="pg" data-for="s12">21</span></a>
+</section>
+
+<h1 class="sec" id="s1"><span class="n">1</span>Scope, sources and method</h1>
+<p>This logic model explains, at code level, how ABLE turns two or three S1000D Issue 4.1 BREX data modules into findings, how each finding gets its category, severity and identifiers, and how its courses of action (COAs) are produced, ranked, marked recommended or alternative, and rendered. Every claim cites a file and, where the line was read again on December 18, 2026, the line in the ABLE source. Where the code does not settle a question, the text says so.</p>
+<p>The December 14, 2026 logic model traced an earlier tree. Many of those line numbers have moved, especially in the window, the session runner, the loader, and the HTML writer. This revision cites the lines read on December 18. A line from the December 14 book is not repeated as current unless it was read again.</p>
+
+<h2>1.1 Source</h2>
+<table>
+  <thead>
+  <tr><th>Item</th><th>What was read</th></tr>
+  </thead>
+  <tr><td class="k">Source of truth</td><td><span class="mono">_dev/source/able</span> in this repository, read on December 18, 2026.</td></tr>
+  <tr><td class="k">Application version</td><td>1.0.0: <span class="mono">engine/report.py:15</span> <span class="mono">APP_VERSION = "1.0.0"</span>, <span class="mono">reports/common.py:5</span>, <span class="mono">gui.py:52</span> <span class="mono">VERSION_TEXT = "Version 1.0.0"</span>, and <span class="mono">_dev/RELEASE.json</span> (version 1.0.0, revision F, packaged 2026-12-18).</td></tr>
+  <tr><td class="k">Findings schema</td><td><span class="mono">able.findings/1.1</span> (<span class="mono">engine/report.py:13</span>).</td></tr>
+  <tr><td class="k">Guide identity</td><td>Application Version 1.0.0, Revision F, Release Date December 18, 2026. The findings-document field <span class="mono">revision</span> is the string <span class="mono">F</span>, and <span class="mono">release_date</span> is December 18, 2026 (<span class="mono">engine/report.py:269</span>). Those values match the application.</td></tr>
+</table>
+
+<h2>1.2 Method</h2>
+<ol>
+  <li>The call path was traced from the command line and the window through loading, pairing, classification, finding assembly, COA templates, change markup, and the renderers.</li>
+  <li>On December 18, 2026, Python 3.12 called <span class="mono">session.run_layers</span> and <span class="mono">session.run_iterations</span> against the fixtures under <span class="mono">tests/fixtures</span>. The fifteen one-case fixtures, the seven-all fixture, and the iterations fixture were run.</li>
+  <li>The December 14 window pictures in sections 10 and 11 are kept as reference. Their captions state what the current window does where the picture can differ.</li>
+  <li>Test functions named <span class="mono">def test_</span> were counted on December 18: 28 in <span class="mono">tests/test_gui.py</span> and 55 in <span class="mono">tests/test_app.py</span>. This check did not treat a full suite run as a pass.</li>
+</ol>
+<div class="note"><strong>Terms</strong>Upper and lower: in a layer pair the upper layer governs (L1 over L2, L2 over L3). U and L: the allowed value sets of the upper and lower rule. Flag: allowedObjectFlag, where 0 = prohibited, 1 = required and 2 = allowed. Step: the classifier step that decided a finding, stored as decision_step.</div>
+
+<h1 class="sec" id="s2"><span class="n">2</span>Pipeline at a glance</h1>
+<table>
+  <thead>
+  <tr><th>#</th><th>Stage</th><th>Code</th><th>What it produces</th></tr>
+  </thead>
+  <tr><td>1</td><td>Entry</td><td><span class="mono">cli.py:232-243</span>, <span class="mono">gui.py</span> Evaluate / Compare</td><td>Layer files and options (normalize, per_context, pairs)</td></tr>
+  <tr><td>2</td><td>Resolve and load</td><td><span class="mono">session.py:86-109</span>, <span class="mono">engine/loader.py:86-199</span></td><td>One Layer per file, each with a list of Rule (structureObjectRule only)</td></tr>
+  <tr><td>3</td><td>Pair rules</td><td><span class="mono">engine/pairing.py:52-111</span></td><td>Upper and lower rule pairs per layer pair, and the aligned-or-single count</td></tr>
+  <tr><td>4</td><td>Classify each pair</td><td><span class="mono">engine/classify.py:88-145</span></td><td>Category, conflict scope, step, reason; or no finding when the paths are Other</td></tr>
+  <tr><td>5</td><td>Assemble finding</td><td><span class="mono">engine/report.py:209-248</span></td><td>Finding dict: id, severity, labels, summary, rationale, rules, COAs</td></tr>
+  <tr><td>6</td><td>Build COAs</td><td><span class="mono">engine/report.py:23-68</span></td><td>Ranked COA list; recommended=True on rank 1 when there are two or more COAs</td></tr>
+  <tr><td>7</td><td>Change markup</td><td><span class="mono">markup.py:306-378</span></td><td>Per COA: reasonForUpdate, changeMark snippet, target DM, or a note when nothing changes</td></tr>
+  <tr><td>8</td><td>Run record</td><td><span class="mono">engine/report.py:267-282</span>, <span class="mono">session.py:112-115</span></td><td>Application Version 1.0.0, Revision F, Release Date December 18, 2026, counts, pairs, options, SHA-256 record hash. Every report ends with this record.</td></tr>
+  <tr><td>9</td><td>Render</td><td><span class="mono">gui.py</span>, <span class="mono">reports/html_report.py</span>, <span class="mono">xlsx_report.py</span>, <span class="mono">csv_report.py</span></td><td>Findings table, detail pane, COA cards, and HTML, XLSX, CSV and JSON exports</td></tr>
+</table>
+<p>Layers mode runs this whole path. The Layers primary button reads Evaluate. While a run is starting it reads Starting..., then Stop. The headline reads Loading BREX... while files are loading, then Evaluating. A loaded file that cannot be used produces the headline Evaluation did not run (<span class="mono">gui_model.py:86-88</span>). Iterations mode compares two or three issues of one BREX. Its primary button reads Compare. Iterations reuses the loader and classifier and has its own matching, change types and COAs (section 9).</p>
+<p>When the run has errors, the window headline and the command line still lead with the error count, for example 5 errors to resolve. When there is no error, they show the session category. The report card shows that word plus Optimal, Compliant, or Non-Compliant. Cohesive is zero findings only. The map is in section 6.3. The pairing method is in section 6.4.</p>
+
+<h1 class="sec" id="s3"><span class="n">3</span>Inputs and options</h1>
+<h2>3.1 BREX data modules</h2>
+<p>The loader reads each file with the standard-library expat parser (<span class="mono">engine/loader.py:86-199</span>). It keeps the file's SHA-256 (<span class="mono">:92</span>), the DMC from dmIdent/dmCode, the issue issueNumber-inWork (<span class="mono">:120</span>), the issue date, and the security marking (<span class="mono">:126-131</span>).</p>
+<table>
+  <thead>
+  <tr><th>Check</th><th>Code</th><th>Result</th></tr>
+  </thead>
+  <tr><td>File missing</td><td><span class="mono">loader.py:87-91</span></td><td>ABLE-E001, exit 2</td></tr>
+  <tr><td>Not well formed</td><td><span class="mono">loader.py:189-191</span></td><td>ABLE-E002 with line and column, exit 2</td></tr>
+  <tr><td>Root not dmodule or no content/brex</td><td><span class="mono">loader.py:193-194</span></td><td>ABLE-E004 "not a BREX data module"</td></tr>
+  <tr><td>Schema not S1000D_4-1</td><td><span class="mono">loader.py:195-199</span></td><td>ABLE-E003 wrong issue (reads 4.1 only)</td></tr>
+  <tr><td>Fewer than two layers</td><td><span class="mono">session.py:101-102</span>, <span class="mono">cli.py:234-236</span></td><td>ABLE-E010, exit 3</td></tr>
+</table>
+<p>Only structureObjectRule elements become rules (<span class="mono">loader.py:136-140</span>). notationRule, snsRules and nonContextRule are only counted (<span class="mono">:150-151</span>). The run record fixes <span class="mono">rule_kinds=["structureObjectRule"]</span> (<span class="mono">report.py:268</span>), and the window footer shows that kind as fixed text (<span class="mono">gui.py:3239-3241</span>).</p>
+<table>
+  <thead>
+  <tr><th>Rule field</th><th>Source</th><th>Default or fallback</th></tr>
+  </thead>
+  <tr><td>rule_id</td><td>@id (<span class="mono">loader.py:138</span>)</td><td>When @id is missing: &lt;layer&gt;-rule-&lt;n&gt;, where n is the rule's document order (<span class="mono">:176-177</span>)</td></tr>
+  <tr><td>rules_context</td><td>Enclosing contextRules/@rulesContext (<span class="mono">:134-135</span>)</td><td>"" when absent</td></tr>
+  <tr><td>flag</td><td>objectPath/@allowedObjectFlag (<span class="mono">:141-142</span>)</td><td>"2" when the attribute is absent</td></tr>
+  <tr><td>object_path</td><td>Text of objectPath, trimmed (<span class="mono">:168-169</span>)</td><td>""</td></tr>
+  <tr><td>values</td><td>Each objectValue: (valueAllowed, valueForm, valueTailoring) (<span class="mono">:148-149</span>)</td><td>valueTailoring kept as None when omitted</td></tr>
+  <tr><td>source_line, excerpt</td><td>expat line of the start tag; source lines to the end tag (<span class="mono">:138</span>, <span class="mono">:178-179</span>)</td><td></td></tr>
+</table>
+<p>Warning ABLE-W001. For L1 and L2 only (never L3), a rule whose values all omit valueTailoring raises W001: "treated as not closed for the additive test" (<span class="mono">report.py:192-198</span>, condition <span class="mono">loader.py:46-47</span>). A rule is a closed catalog only when at least one value is written valueTailoring="closed" (<span class="mono">loader.py:42-44</span>).</p>
+<p>Built-in files. Use built-in and <span class="mono">--l1 builtin</span> pick the first <span class="mono">L1-*.xml</span> in <span class="mono">_internal/builtin</span> (<span class="mono">session.py:51-60</span>, <span class="mono">:77-83</span>). Layer 2 and Layer 3 pick the first <span class="mono">L2-*.xml</span> and <span class="mono">L3-*.xml</span> (<span class="mono">session.py:63-74</span>). The shipped files are the S1000D default issue 010-00, the USAF BREX <span class="mono">L2-DMC-USAF-0A00-00-00-00-00A-022A-D_004-00_EN-US.XML</span> (issue 004-00), and the GA-ASI BREX issue 003-00.</p>
+
+<h2>3.2 Matching options: Normalize XPath and Per rulesContext</h2>
+<p>The window footer shows Matching with two switches, both on by default (<span class="mono">gui.py:175-176</span>, drawn at <span class="mono">gui.py:3245-3248</span>). Their values go to <span class="mono">run_layers</span> or <span class="mono">run_iterations</span> (<span class="mono">gui.py:4340-4346</span>).</p>
+<table>
+  <thead>
+  <tr><th>Option</th><th>Default</th><th>Where set</th><th>Effect</th></tr>
+  </thead>
+  <tr><td>Normalize XPath</td><td>on</td><td>Window <span class="mono">gui.py:175</span>. Command line on unless <span class="mono">--no-normalize-xpath</span> (<span class="mono">cli.py:100</span>, <span class="mono">:231</span>).</td><td>On: <span class="mono">paths.norm</span> collapses whitespace, rewrites attribute:: to @, drops child::, rewrites a /descendant-or-self::node()/ step to //, and strips spaces around [ ] = ( ) (<span class="mono">engine/paths.py:13-20</span>). Off: the path is only trimmed (<span class="mono">paths.py:23-27</span>).</td></tr>
+  <tr><td>Per rulesContext</td><td>on</td><td>Window <span class="mono">gui.py:176</span>. <span class="mono">run_layers(per_context=True)</span> (<span class="mono">session.py:86</span>). The command line has no switch, so a command-line run always keeps it on.</td><td>On: two rules can pair only when their rulesContext strings are equal (<span class="mono">pairing.py:17-18</span>, <span class="mono">:30-31</span>; Iterations <span class="mono">iterations.py:41-42</span>). Off: rules pair across contexts.</td></tr>
+</table>
+<p>The rule kind must always match (<span class="mono">pairing.py:45</span>). Both options are recorded in run.options (<span class="mono">report.py:268</span>).</p>
+<p>Separate from Normalize XPath: loading a file into a window slot calls <span class="mono">normalize_brex_file</span> (<span class="mono">gui.py:4242-4243</span>). That function unwraps, de-indents and trims the XML and, if anything changed, writes the result back over the input file through a temp file and <span class="mono">os.replace</span> (<span class="mono">brex_normalize.py:180-193</span>). It checks well-formedness before writing (<span class="mono">:167</span>, <span class="mono">:189</span>). Rule meaning is meant to stay the same. Rewrapping can change the line numbers that findings cite. The command line does not do this rewrite.</p>
+
+<h2>3.3 Value sets</h2>
+<p><span class="mono">values.allowed_set(flag, values)</span> (<span class="mono">engine/values.py:80-98</span>) returns one of:</p>
+<table>
+  <thead>
+  <tr><th>Input</th><th>Set</th><th>Code</th></tr>
+  </thead>
+  <tr><td>flag 0</td><td>frozenset() (empty)</td><td><span class="mono">values.py:82-83</span></td></tr>
+  <tr><td>flag 1 or 2, no objectValue</td><td>ANY</td><td><span class="mono">values.py:84-85</span></td></tr>
+  <tr><td>Single values and ranges</td><td>Finite frozenset</td><td><span class="mono">values.py:86-98</span></td></tr>
+  <tr><td>Range a~b</td><td>Expanded only when prefixes match, digit widths match, a &lt;= b and b - a &lt;= 100000; or letters A~Z. Otherwise kept as one literal string.</td><td><span class="mono">values.py:66-77</span></td></tr>
+  <tr><td>valueForm="pattern" or a value starting re:</td><td>Pattern (full-match regex); PatternUnion when mixed with other values</td><td><span class="mono">values.py:64-65</span>, <span class="mono">:94-97</span></td></tr>
+</table>
+<p>The set tests subset and disjoint return True, False or UNDECIDED (<span class="mono">values.py:127-166</span>). Pattern against pattern, and anything involving a PatternUnion, is UNDECIDED unless the two are equal. Violating values are the lower rule's listed values that are not in U (<span class="mono">values.py:184-194</span>). They are computed only for Conflict and Loosening (<span class="mono">report.py:214-216</span>).</p>
+<p>Additive lower rule (DG 6.7). When the lower flag is 2, the lower rule lists values, none of them is in U, neither set is ANY or a pattern, and the upper rule is a closed catalog, the effective lower set is U union L (<span class="mono">classify.py:55-71</span>). Such a lower rule therefore reads as Loosening at step 6, not as a disjoint Conflict at step 7.</p>
+
+<h1 class="sec" id="s4"><span class="n">4</span>Pairing rules across layers</h1>
+<h2>4.1 Path relation</h2>
+<p><span class="mono">paths.relation(a, b)</span> returns equivalent when the normalized strings are equal, related when <span class="mono">related()</span> holds, and other otherwise (<span class="mono">paths.py:77-80</span>). Related (<span class="mono">paths.py:59-74</span>) needs the same final step. For an attribute target, it also needs the same parent step, or one side with no parent or a // lead. For an element target, one path's bare step list must be a suffix of the other's. Predicates are ignored in this test.</p>
+<p><span class="mono">paths.scope_relation</span> (<span class="mono">paths.py:199-213</span>) decides, by syntax only, whether the lower path is lower_broader, lower_narrower, equal or incomparable. Relative paths, unions and axes other than child and descendant-or-self are incomparable.</p>
+<h2>4.2 Which pairs are compared</h2>
+<table>
+  <thead>
+  <tr><th>Pair</th><th>Code</th><th>Rule</th></tr>
+  </thead>
+  <tr><td>L1-L2</td><td><span class="mono">pairing.py:70-74</span></td><td>Each L2 rule is paired with every L1 rule whose path is equivalent or related (same kind, and same context when Per rulesContext is on). One L2 rule can give several findings.</td></tr>
+  <tr><td>L2-L3</td><td><span class="mono">pairing.py:87-90</span></td><td>An L3 rule with at least one equivalent L2 rule is paired with those L2 rules only.</td></tr>
+  <tr><td>L1-L3 (L2 silent)</td><td><span class="mono">pairing.py:91-98</span></td><td>Otherwise, when L1 has an equivalent or related rule, the L3 rule is paired with those L1 rules. l2_silent is true when L2 was loaded, and the evidence records the L2 issue, the number of L2 rules searched, and the related L2 rule IDs.</td></tr>
+  <tr><td>L2-L3 (related)</td><td><span class="mono">pairing.py:99-102</span></td><td>Otherwise, a related L2 rule is used.</td></tr>
+</table>
+<p>Each L3 rule gets at most one upper layer. <span class="mono">--pairs</span> limits which pairs are emitted (<span class="mono">cli.py:56-66</span>, <span class="mono">pairing.py:56</span>). Candidates are prefiltered by (kind, context, final path step) (<span class="mono">pairing.py:26-39</span>). The output is sorted L1-L2, then L2-L3, then L1-L3, keeping document order within each pair (<span class="mono">pairing.py:107-108</span>). That order fixes the finding numbers. "Aligned or in one layer only" is the total number of rules minus the rules used in any pair (<span class="mono">pairing.py:109-111</span>).</p>
+
+<h1 class="sec" id="s5"><span class="n">5</span>Detection: the decision order</h1>
+<p>A finding exists for every pair whose classifier result has a category. Pairs whose paths are Other return category=None and are skipped (<span class="mono">classify.py:92-93</span>, <span class="mono">report.py:210-212</span>). There is no score or threshold beyond the tests below. The first test that matches decides the finding (<span class="mono">classify.py:104-145</span>).</p>
+<p>Presence compares the flags (<span class="mono">classify.py:44-52</span>): same when equal; conflict for 0 against 1; relaxed when the lower flag is 2 and the upper is not; otherwise stricter. In the table, L is the effective lower set (section 3.3) and L0 is the lower set as written.</p>
+<table>
+  <thead>
+  <tr><th>Step</th><th>Condition (in order)</th><th>Category</th><th>Scope</th><th>Code</th></tr>
+  </thead>
+  <tr><td>1W</td><td>related paths, presence same, U == L0, lower path broader</td><td>widening</td><td></td><td><span class="mono">classify.py:104-106</span></td></tr>
+  <tr><td>1</td><td>related paths, presence same, U == L0 (any other scope)</td><td>overlap</td><td></td><td><span class="mono">:107</span></td></tr>
+  <tr><td>2</td><td>equivalent paths, presence same, U == L0</td><td>duplicate</td><td></td><td><span class="mono">:109-110</span></td></tr>
+  <tr><td>2</td><td>presence conflict (flag 0 against 1)</td><td>conflict</td><td>full</td><td><span class="mono">:111-112</span></td></tr>
+  <tr><td>3</td><td>presence relaxed (lower flag 2, upper 0 or 1)</td><td>loosening</td><td></td><td><span class="mono">:114-115</span></td></tr>
+  <tr><td>3W</td><td>lower path broader and L inside U</td><td>widening</td><td></td><td><span class="mono">:117-121</span></td></tr>
+  <tr><td>8</td><td>lower path broader, "L inside U" undecided, not known disjoint</td><td>conflict (undecided)</td><td>partial</td><td><span class="mono">:122-123</span></td></tr>
+  <tr><td>3H</td><td>presence stricter and L inside U</td><td>hardening</td><td></td><td><span class="mono">:126-127</span></td></tr>
+  <tr><td>4</td><td>L == U</td><td>duplicate</td><td></td><td><span class="mono">:129-130</span></td></tr>
+  <tr><td>5</td><td>L inside U</td><td>narrowing</td><td></td><td><span class="mono">:132-133</span></td></tr>
+  <tr><td>6</td><td>U inside L (reason notes the additive case)</td><td>loosening</td><td></td><td><span class="mono">:135-136</span></td></tr>
+  <tr><td>8</td><td>either containment undecided, neither set ANY, not known disjoint</td><td>conflict (undecided)</td><td>partial</td><td><span class="mono">:138-140</span></td></tr>
+  <tr><td>7</td><td>L and U disjoint</td><td>conflict</td><td>full</td><td><span class="mono">:142-143</span></td></tr>
+  <tr><td>8</td><td>anything left: the sets share values and neither contains the other</td><td>conflict</td><td>partial</td><td><span class="mono">:145</span></td></tr>
+</table>
+<p>Observable consequences. "Step 2" names two different outcomes: duplicate, and flag 0 against 1 conflict. Read category together with decision_step. Steps 1, 1W and 2 compare U with L0. Steps 3W onward use the effective set L. A broader lower path whose values go beyond U falls through to steps 6 to 8. The fixture widen_but_values_relaxed gives Loosening at step 6. Hardening wins over Narrowing whenever presence is stricter. Undecided patterns are reported as partial conflicts with undecided=True on the internal Result (<span class="mono">classify.py:85</span>). That flag is not copied into the finding. Only the rationale text shows it.</p>
+
+<h1 class="sec" id="s6"><span class="n">6</span>Category, severity and IDs</h1>
+<h2>6.1 Fixed lookup tables</h2>
+<p>Every label comes from a lookup keyed by category in <span class="mono">engine/classify.py:13-41</span>, copied into the finding at <span class="mono">report.py:224-227</span>. Nothing is computed per finding beyond the lookup, except conflict_scope.</p>
+<table>
+  <thead>
+  <tr><th>Category</th><th>Stored severity</th><th>Severity label</th><th>Direction type</th><th>Meaning</th><th>Stronger rule</th></tr>
+  </thead>
+  <tr><td>conflict</td><td>error</td><td>Critical</td><td>Mutually Exclusive</td><td>Requires immediate resolution</td><td>upper</td></tr>
+  <tr><td>loosening</td><td>error</td><td>Warning</td><td>Governance Weakening</td><td>Review for unintended rule erosion</td><td>upper</td></tr>
+  <tr><td>widening</td><td>warning</td><td>Warning / Info</td><td>Scope Expansion</td><td>Review for permissive drift</td><td>upper</td></tr>
+  <tr><td>hardening</td><td>info</td><td>Info / Positive</td><td>Governance Strengthening</td><td>Intentional tightening</td><td>lower</td></tr>
+  <tr><td>narrowing</td><td>info</td><td>Info / Positive</td><td>Scope Restriction</td><td>Intentional refinement</td><td>lower</td></tr>
+  <tr><td>overlap</td><td>warning</td><td>Neutral</td><td>Partial Intersection</td><td>Candidate for rule consolidation</td><td>upper</td></tr>
+  <tr><td>duplicate</td><td>warning</td><td>Low / Cleanup</td><td>1:1 Redundancy</td><td>Safe to prune from child layer</td><td>Equal</td></tr>
+</table>
+<p>Sources: stored severity <span class="mono">classify.py:13-16</span>; label <span class="mono">classify.py:17-20</span>; direction <span class="mono">classify.py:21-25</span>; meaning <span class="mono">reports/common.py:21-24</span>; stronger rule <span class="mono">report.py:79-84</span>. The export label for a partial conflict is "Critical, on the values added" (<span class="mono">common.py:17</span>).</p>
+<p>Stored severity drives the command-line exit code (<span class="mono">cli.py:157-165</span>, <span class="mono">--fail-on</span> default error, <span class="mono">cli.py:106</span>) and the error-count headline. It does not choose the session word. A Loosening is labeled Warning and counted as an error, and its session word is Fragmented. The session word is the worst finding, in section 6.3.</p>
+
+<h2>6.2 Identifiers on a finding</h2>
+<p>The rule ID of a finding is the BREX structureObjectRule/@id on each side. The detection rule that fired is shown through the category plus decision_step.</p>
+<table>
+  <thead>
+  <tr><th>Field</th><th>How it is set</th><th>Code</th></tr>
+  </thead>
+  <tr><td>id</td><td>BA-NNNN, counting up in pair order (L1-L2, L2-L3, L1-L3), then lower-rule document order</td><td><span class="mono">report.py:213</span>, <span class="mono">:220</span>; order <span class="mono">pairing.py:107-108</span></td></tr>
+  <tr><td>category, conflict_scope</td><td>From the classifier; scope is full, partial or None</td><td><span class="mono">report.py:221-222</span></td></tr>
+  <tr><td>category_export</td><td>conflict_full, conflict_partial, or the category name</td><td><span class="mono">report.py:217</span></td></tr>
+  <tr><td>decision_step</td><td>The classifier step; also starts the rationale "Step N: reason."</td><td><span class="mono">report.py:228</span>, <span class="mono">:121-132</span></td></tr>
+  <tr><td>Rule IDs</td><td>rules[0] is the upper rule and rules[1] the lower</td><td><span class="mono">report.py:71-76</span>, <span class="mono">:237</span></td></tr>
+  <tr><td>governing_layer, inheritance_path</td><td>Always the upper layer; "; L2 silent" is appended for silent L1-L3 pairs</td><td><span class="mono">report.py:233-234</span></td></tr>
+  <tr><td>COA template ID</td><td>CF-1, CF-2, CF-3, LO-1, LO-2, WI-1, WI-2, HA-1, NA-1, OV-1, OV-2, DU-1. Used inside the engine, then removed before output</td><td><span class="mono">markup.py:32-41</span>; removed at <span class="mono">report.py:252-255</span></td></tr>
+</table>
+
+<h2>6.3 Session word: the worst finding wins</h2>
+<p>The session word is one word for the whole run. It is the worst finding. The order, worst first, is Fractured, Fragmented, Disjointed, Permissive, Overlapping, Coherent, Cohesive. Normalized is defined, and it is not a step on that scale, because ABLE does not emit it.</p>
+<table>
+  <thead>
+  <tr><th>Engine finding</th><th>Session word</th><th>Compliance</th></tr>
+  </thead>
+  <tr><td>conflict, full or partial (Layers)</td><td>Fractured</td><td>Non-Compliant</td></tr>
+  <tr><td>loosening (Layers)</td><td>Fragmented</td><td>Non-Compliant</td></tr>
+  <tr><td>relaxed or removed (Iterations)</td><td>Fragmented</td><td>Non-Compliant</td></tr>
+  <tr><td>moved only (Iterations)</td><td>Disjointed</td><td>Non-Compliant</td></tr>
+  <tr><td>widening (Layers)</td><td>Permissive</td><td>Compliant</td></tr>
+  <tr><td>overlap or duplicate (Layers)</td><td>Overlapping</td><td>Compliant</td></tr>
+  <tr><td>hardening or narrowing (Layers); added or tightened (Iterations)</td><td>Coherent</td><td>Compliant</td></tr>
+  <tr><td>no finding</td><td>Cohesive</td><td>Optimal</td></tr>
+  <tr><td>redundancies already reconciled, with no duplicate or overlap finding left</td><td>Normalized</td><td>Compliant. Not emitted.</td></tr>
+</table>
+<figure>
+  <table>
+    <tr><td class="barcell" rowspan="7"></td><td>1. Fractured. Non-Compliant. Bright red with black in the grain.</td></tr>
+    <tr><td>2. Fragmented. Non-Compliant.</td></tr>
+    <tr><td>3. Disjointed. Non-Compliant.</td></tr>
+    <tr><td>4. Permissive. Compliant. Yellow and orange.</td></tr>
+    <tr><td>5. Overlapping. Compliant. Gray-green, the cleanup band.</td></tr>
+    <tr><td>6. Coherent. Compliant.</td></tr>
+    <tr><td>7. Cohesive. Optimal. Green, light green, light blue, and gray.</td></tr>
+  </table>
+  <figcaption><span class="capn">Figure 6-1.</span> Worst finding wins. The session word is the topmost word the run contains. The border of the session-result block, and of the paired-rules block, is the gradient of the worst category in that block. Normalized is not on this scale. There is no pink border.</figcaption>
+</figure>
+<p>Each paired rule is already classified by one total order in <span class="mono">engine/classify.py</span>. The session word is that worst finding, so fixing one layer (resolve a conflict, restore a loosened flag, prune a duplicate) is visible on the next run for that layer and for the L1-L2-L3 chain. Cohesive means nothing was found. Coherent means only legitimate tightening. Overlapping means the chain still agrees but copies remain. Fractured means two layers cannot be satisfied together.</p>
+<p>Fractured is a conflict, full or partial. Fragmented is loosening, or an iterations change that is relaxed or removed. It is not the word ABLE uses for every error or every warning. Disjointed is an iterations change that is moved only. An iterations row that is moved and also relaxed is Fragmented, because it is not moved only. An iterations row that is moved and also tightened is Coherent, because it is not moved only. An iterations conflict or loosening is stored as relaxed, so that finding is Fragmented. An iterations widening is stored as moved. Permissive is a Layers widening. A remaining duplicate is Overlapping. It is cleanup, not Normalized.</p>
+<p>Desirable words are Cohesive, Coherent, and Normalized. Cohesive means nothing was found. Coherent means only legitimate tightening. Normalized would mean the redundancies are already reconciled.</p>
+<p>Advice and neutral words are Overlapping and Permissive. These are the states where the layers stay structurally sound and free of conflicts or erosion, while the run surfaces benign redundancies or broad boundaries for maintenance and tightening. Overlapping is overlap and duplicate. Permissive is widening.</p>
+<p>Unfavorable words are Disjointed, Fragmented, and Fractured. These are the states where a lower layer weakens, bypasses, or contradicts an upper-layer constraint. Disjointed is iterations moved only. ABLE does not detect orphan references or coverage gaps yet, so Layers mode does not emit Disjointed. Fragmented is loosening, or iterations relaxed or removed. Fractured is a full or partial conflict.</p>
+<p>Optimal is Cohesive only. Compliant is Coherent, Normalized, Overlapping, and Permissive. Non-Compliant is Disjointed, Fragmented, and Fractured. The report card shows the session word plus Optimal, Compliant, or Non-Compliant. When any finding is an error, the window and the command line still lead with the error count. When there is no error, they show the session category.</p>
+<p>The session result block and the paired-rules block use the opposite of the GUI light or dark mode. Except the session category word, text in the block is white when the block is dark and black when the block is light. The border is 9pt and is the blended gradient of the worst category in that block, from Fractured through Fragmented, Disjointed, Permissive, Overlapping, Coherent, and Cohesive, as Figure 6-1 shows. There is no pink border. The report does not scale with the window. On launch the window uses the full work-area height and stays anchored to the left limit.</p>
+<p>Two records are not implemented. A per-finding mark for intentional versus oversight, on hardening or narrowing, and on a warning the user says was by design. Without that record those findings stay Coherent, or they stay the category the engine detected. They do not become Cohesive. A recorded risk acceptance when the user completes a recommended course of action that has no XML change. That course is a review only, or a change request to a higher layer.</p>
+
+<h2>6.4 Pairing a session with one category</h2>
+<p>This subsection is the method that pairs one evaluation session with one session word. It uses the classifier order in section 5 and the map in section 6.3. It does not score the run again.</p>
+<p>Take each finding the session already produced. In Layers, that finding is the category where <span class="mono">engine/classify.py</span> stopped. The order is a total order, so one paired rule receives one category: conflict, loosening, widening, hardening, narrowing, overlap, or duplicate. In Iterations, the finding is the stored change type. Added and tightened pair with Coherent. Removed and relaxed pair with Fragmented. Moved only pairs with Disjointed. A row stored as moved and relaxed is not moved only, so it pairs with Fragmented. A row stored as moved and tightened is not moved only, so it pairs with Coherent. An iterations conflict or loosening is stored as relaxed, so it pairs with Fragmented. An iterations widening is stored as moved. If that row is moved only, it pairs with Disjointed, not with Permissive. Permissive is a Layers widening.</p>
+<p>Look the finding up in the section 6.3 table. The lookup returns one session word. Do not blend words, and do not let the stored severity choose the word. Severity still drives the exit code and the error-count headline. After every finding has one word, keep the worst word on the order in Figure 6-1. That word is the session category. A run with no findings pairs with Cohesive. Normalized is the word for redundancies already reconciled, with no duplicate or overlap finding left. The engine keeps no reconciliation record, so the lookup never returns Normalized, and ABLE does not emit it.</p>
+<p>That worst-finding rule is an acceptable source of truth for one BREX layer. The layer's paired rules are already classified, and the session word is only the worst of those findings. The same files produce the same word. Fixing the layer changes the next run. Resolve a conflict, restore a loosened flag, or prune a duplicate, and the finding that held the word is gone or replaced. The next pairing uses the findings that remain. A worse finding cannot stay hidden, because a worse finding would have been the word.</p>
+<p>The same rule is reliable for the three-layer chain. Layers mode pairs L1-L2, L2-L3, and L1-L3 with that one classifier and that one order. The session word is the worst finding among those pairs. It is not a separate score for the chain. A repair on one layer shows on the next run for that pair, and it shows for the chain, because the chain keeps the same worst finding. Cohesive means nothing was found. Coherent means only legitimate tightening. Overlapping means the chain still agrees but copies remain. Fractured means two layers cannot be satisfied together.</p>
+<p>The method does not record that a hardening or a narrowing was intentional, or that a warning was by design. Without that record the finding stays Coherent, or it stays the category the engine detected. It does not become Cohesive. The method does not record a risk acceptance when the user completes a recommended course of action that has no XML change. That course is a review only, or a change request to a higher layer. Those two records are not implemented.</p>
+
+<h1 class="sec" id="s7"><span class="n">7</span>Courses of action</h1>
+<h2>7.1 Templates</h2>
+<p><span class="mono">coa_templates</span> (<span class="mono">report.py:23-50</span>) returns a fixed list of (text, complexity c, value v) for each category. The markup template IDs come from <span class="mono">markup.py:32-41</span>, in the same order.</p>
+<table>
+  <thead>
+  <tr><th>Category</th><th>Tmpl</th><th>Text (template order)</th><th>c|v</th><th>Rank</th><th>Markup action</th></tr>
+  </thead>
+  <tr><td>conflict, partial</td><td>CF-1</td><td>Remove {viol} from the {lower} objectValue.</td><td>c1|v5</td><td>1 Recommended</td><td>delete_values (lower)</td></tr>
+  <tr><td></td><td>CF-3</td><td>Raise a change request with the {upper} owner to add {viol}.</td><td>c4|v2</td><td>2</td><td>add_values (upper)</td></tr>
+  <tr><td>conflict, full</td><td>CF-1</td><td>Change the {lower} rule so that it does not contradict {upper}.</td><td>c2|v5</td><td>1 Recommended</td><td>align_to_upper (lower)</td></tr>
+  <tr><td></td><td>CF-2</td><td>Delete the {lower} rule and inherit {upper}.</td><td>c1|v4</td><td>2</td><td>delete_rule (lower)</td></tr>
+  <tr><td>loosening</td><td>LO-1</td><td>Delete the {lower} rule, or restore the {upper} allowedObjectFlag and values in {lower}.</td><td>c1|v5</td><td>1 Recommended</td><td>loosen_restore to delete_rule</td></tr>
+  <tr><td></td><td>LO-2</td><td>Raise a change request with the {upper} owner to allow it.</td><td>c4|v3</td><td>2</td><td>request_allow (upper)</td></tr>
+  <tr><td>widening</td><td>WI-1</td><td>Review the wider {lower} objectPath for permissive drift. No change.</td><td>c1|v3</td><td>1 Recommended</td><td>none</td></tr>
+  <tr><td></td><td>WI-2</td><td>If the wider scope was not intended, narrow the {lower} objectPath to the {upper} objectPath.</td><td>c2|v3</td><td>2</td><td>modify_path (lower)</td></tr>
+  <tr><td>hardening</td><td>HA-1</td><td>No change needed if the strengthening is intentional. Keep the stricter {lower} allowedObjectFlag.</td><td>c1|v1</td><td>1 (not marked)</td><td>none</td></tr>
+  <tr><td>narrowing</td><td>NA-1</td><td>No change needed. Keep the narrowing.</td><td>c1|v1</td><td>1 (not marked)</td><td>none</td></tr>
+  <tr><td>overlap</td><td>OV-1</td><td>Merge into {upper}: delete the {lower} rule, which {upper} already covers.</td><td>c1|v4</td><td>1 Recommended</td><td>delete_rule (lower)</td></tr>
+  <tr><td></td><td>OV-2</td><td>Align the {lower} objectPath to {upper objectPath}.</td><td>c2|v3</td><td>2</td><td>modify_path (lower)</td></tr>
+  <tr><td>duplicate</td><td>DU-1</td><td>Delete the {lower} copy; {lower} inherits {upper}.</td><td>c1|v3</td><td>1 (not marked)</td><td>delete_rule (lower)</td></tr>
+</table>
+<p>When there are no violating values, the partial-conflict texts fall back to "Remove the values {lower} adds from its objectValue." and "Raise a change request with the {upper} owner." (<span class="mono">report.py:27-28</span>). An unknown category gets "Review the finding." c1|v1 (<span class="mono">report.py:50</span>).</p>
+
+<h2>7.2 Ranking and the recommended flag</h2>
+<pre>engine/report.py
+58  def build_coas(...):
+60      order = sorted(range(len(t)), key=lambda i: (-t[i][2], t[i][1], i))
+66      if len(coas) &gt; 1:
+67          coas[0]["recommended"] = True</pre>
+<p>Primary key: value, highest first. A COA with more value outranks a simpler one. For a full conflict, CF-1 (c2|v5) beats CF-2 (c1|v4) even though CF-2 is simpler. Tie-break 1: complexity, lowest first. This decides Widening: WI-1 c1|v3 beats WI-2 c2|v3. Tie-break 2: template order. No current template pair needs it.</p>
+<p>Recommended is rank 1, set only when a finding has two or more COAs (<span class="mono">report.py:66-67</span>). Single-COA findings (Hardening, Narrowing, Duplicate) have recommended=False. The ranking uses no data from the run. The c and v numbers are constants in the templates, so the recommended COA depends only on the category and, for conflicts, the scope.</p>
+<p>recommended_fix is a fixed sentence per category (<span class="mono">classify.py:27-41</span>, <span class="mono">report.py:227</span>). It is not a course of action. The window shows it above the COA cards (<span class="mono">gui.py:2717-2718</span>).</p>
+
+<h1 class="sec" id="s8"><span class="n">8</span>Change markup attached to each COA</h1>
+<p>After the findings are built, <span class="mono">attach_markup</span> (<span class="mono">markup.py:306-378</span>) replaces each COA's placeholder change_markup. It finds the template through the hidden _template_index, so the ranked order and the template order stay matched (<span class="mono">markup.py:311-316</span>).</p>
+<ul>
+  <li>No markup when the action is none (WI-1, HA-1, NA-1). A note is stored instead, for example "No change markup: this course of action is a review only." (<span class="mono">markup.py:43-44</span>, <span class="mono">:351-353</span>).</li>
+  <li>Target. Side lower writes the lower BREX. Side upper (CF-3, LO-2) writes the upper BREX and is treated as a change request: the RFU text gets "Proposed markup; apply only if the owner approves." (<span class="mono">markup.py:263-271</span>, <span class="mono">:361</span>).</li>
+  <li>Action resolution (<span class="mono">markup.py:207-222</span>). loosen_restore always becomes delete_rule. align_to_upper becomes modify_flag when the flags differ. request_allow becomes modify_flag_upper when the upper flag is 0 or 1, otherwise add_values. When no violating values exist, <span class="mono">_ensure_viol_for_action</span> uses the declared value strings that differ, or falls back to a whole-rule delete or a flag change (<span class="mono">markup.py:239-260</span>). A snippet with no changeMark is rebuilt as a whole-rule delete (<span class="mono">markup.py:370-376</span>).</li>
+  <li>RFU IDs are numbered per target layer, sorted by (layer, finding, rank), starting after the last rfu-NNNN already in that file (<span class="mono">markup.py:318-346</span>). They are provisional and are renumbered when a COA is applied. Every change uses updateReasonType="urt02" and updateHighlight="1".</li>
+  <li>Stored fields: rfu_id, urt, rfu_text, change_type, target_dm and markup_snippet (<span class="mono">markup.py:377-378</span>).</li>
+</ul>
+<p>The snippet below is the recommended COA of BA-0001 from the seven-all run on this tree: a partial conflict where Layer 2 adds 03.</p>
+<pre>&lt;!-- 1. dmStatus: add RFU where existing reasonForUpdate declarations live --&gt;
+&lt;reasonForUpdate
+    id="rfu-0000"
+    updateReasonType="urt02"
+    updateHighlight="1"&gt;
+  &lt;simplePara&gt;
+    Remove 03 from the Layer 2 objectValue. Finding
+    BA-0001.
+  &lt;/simplePara&gt;
+&lt;/reasonForUpdate&gt;
+&lt;!-- 2. Changed element in the same BREX (references the RFU above) --&gt;
+&lt;structureObjectRule id="R-AK-001"&gt;
+  &lt;objectPath allowedObjectFlag="2"&gt;
+    //@securityClassification
+  &lt;/objectPath&gt;
+  &lt;objectUse
+      changeMark="1"
+      changeType="modify"
+      reasonForUpdateRefIds="rfu-0000"&gt;
+    Classify 01 only.
+  &lt;/objectUse&gt;
+  &lt;objectValue valueForm="single" valueAllowed="01"/&gt;
+  &lt;objectValue
+      valueForm="single"
+      valueAllowed="03"
+      changeMark="1"
+      changeType="delete"
+      reasonForUpdateRefIds="rfu-0000"/&gt;
+&lt;/structureObjectRule&gt;</pre>
+<p>The window control still reads Apply to BREX (<span class="mono">gui.py:3089</span>). The first Apply asks Allow BREX changes? with Allow and Deny (<span class="mono">gui.py:3970-3980</span>). Allow then asks How should ABLE apply corrections? with Apply all now and Apply manually (<span class="mono">gui_dialogs.py:400-417</span>). Allow lasts 30 minutes or until the application closes (<span class="mono">gui.py:23</span>, <span class="mono">:3986</span>). Compare does not ask. If the target file is not writable, Apply says BREX file is not writable (<span class="mono">brex_apply.py:615</span>). Built-in files are not a special read-only class. A course of action with no markup has no Apply control. Copy XML remains available. This check read those dialogs and did not apply a change.</p>
+
+<h1 class="sec" id="s9"><span class="n">9</span>Iterations mode</h1>
+<p>Iterations mode compares issues A, B and optionally C of the same DMC. A mismatch raises ABLE-E005 (<span class="mono">iterations.py:186-188</span>). Matching (<span class="mono">iterations.py:57-99</span>) runs in two passes. Pass 1 pairs equivalent paths. Pass 2 pairs related paths, preferring candidates that classify as overlap or duplicate, then more shared trailing steps, then the first in the newer issue.</p>
+<table>
+  <thead>
+  <tr><th>Condition</th><th>Change types</th><th>Severity</th><th>COAs (rating)</th><th>Code</th></tr>
+  </thead>
+  <tr><td>Newer only</td><td>added</td><td>info</td><td>Review the rule added (c1|v2)</td><td><span class="mono">iterations.py:98</span>, <span class="mono">:144-145</span></td></tr>
+  <tr><td>Older only</td><td>removed</td><td>warning</td><td>Confirm removing was intended (c1|v4)</td><td><span class="mono">:142-143</span></td></tr>
+  <tr><td>Equivalent, same flag and set</td><td>none (objectUse-only changes are not reported)</td><td></td><td></td><td><span class="mono">:107-108</span></td></tr>
+  <tr><td>Related and overlap or duplicate; or widening</td><td>moved</td><td>info</td><td>Check the moved objectPath (c1|v3)</td><td><span class="mono">:109-114</span>, <span class="mono">:148-149</span></td></tr>
+  <tr><td>Narrowing or hardening</td><td>tightened (moved + tightened if related)</td><td>info</td><td>No change needed if intentional (c1|v1)</td><td><span class="mono">:115-116</span>, <span class="mono">:146-147</span></td></tr>
+  <tr><td>Loosening or conflict</td><td>relaxed (moved + relaxed if related)</td><td>warning</td><td>c1|v5 Confirm the relaxation was intended. c2|v4 If not intended, restore the older constraint.</td><td><span class="mono">:117-118</span>, <span class="mono">:139-141</span></td></tr>
+</table>
+<p>The severity comes from the first change type (<span class="mono">iterations.py:29-30</span>, <span class="mono">:269</span>). IDs are IT-NNNN (<span class="mono">:265</span>). With three issues, the row reports its newest step that has a change (<span class="mono">:238-251</span>).</p>
+<p>COAs are not sorted. <span class="mono">_coa</span> sets rank=1 on every COA (<span class="mono">iterations.py:130-133</span>), and the first COA in template order is marked recommended when there are two or more (<span class="mono">:262-263</span>). Only Relaxed has two COAs. Both show rank 1. Only the restore course of action gets change markup (<span class="mono">iterations.py:153-178</span>).</p>
+
+<h1 class="sec" id="s10"><span class="n">10</span>How findings and COAs are shown</h1>
+<h2>10.1 Window findings table</h2>
+<p>Layers columns: Category, Finding, Layers, Object, Governing, COA, and Summary in the remaining width (<span class="mono">gui.py:1959-1960</span>, <span class="mono">:2019-2024</span>). Iterations columns: Change, Object, A, B, C, COA, and Note. Rows are grouped by category by default, in the order Conflict, Loosening, Widening, Hardening, Narrowing, Overlap, Duplicate (<span class="mono">gui_model.py:4</span>), with the header "Label · Direction: Meaning · N findings" (<span class="mono">gui_model.py:24-30</span>). The Category cell reads "Conflict · partial" or "Conflict · full" for conflicts (<span class="mono">gui_model.py:10-12</span>).</p>
+<p>COA cell (<span class="mono">gui.py:2542-2557</span>): the rank-1 rating only, such as c1|v5, then "+N" for the alternatives. When the finding has two or more COAs, the rating is drawn in bold in the theme's rec color, #065F46 in light mode and #6EE7B7 in dark (<span class="mono">theme.py:27</span>, <span class="mono">:55</span>). A single COA is drawn in regular weight. The legend reads "COA c1|v5 +1 : recommended rating and 1 more course of action" (<span class="mono">gui.py:2306</span>). A narrower window uses the short legend shown in Figure 10-1 (<span class="mono">gui.py:2307</span>).</p>
+<figure>
+  <img src="logic_figures/figure_10_1.png" alt="Findings table from the December 14 seven-all run">
+  <figcaption><span class="capn">Figure 10-1.</span> Findings table from the December 14, 2026 evaluation-host run of the seven-all fixtures, light theme. The COA column shows the recommended rating in green bold, then +1. The current Layers button reads Evaluate.</figcaption>
+</figure>
+
+<h2>10.2 Detail pane and COA cards</h2>
+<p>Top to bottom: header chip and ID; Direction · Meaning; Recommended fix (clamped to 2 lines with Show more); Courses of action; summary; governing box; side-by-side rules; L2-silent evidence; excerpt; inputs; objectPath diff (<span class="mono">gui.py:2708-2736</span>). <span class="mono">ABLE_DETAIL_COA_EARLY=0</span> moves the COA cards below the evidence (<span class="mono">gui.py:157-158</span>, <span class="mono">:2732-2733</span>).</p>
+<p>Each COA card (<span class="mono">gui.py:3039-3073</span>) shows the rank, the rating in mono, and the text. The recommended card has its rating in mono bold and its text in sans bold, both in the rec green, plus an outlined Recommended pill, a green outline and a green left bar. The window does not italicize the recommended COA. The HTML and XLSX exports do. Change markup of the recommended COA is expanded by default, and so is the markup of a lone COA (<span class="mono">gui.py:3079-3081</span>). Alternatives are collapsed. A COA without markup shows "Change markup ·" and the note (<span class="mono">gui.py:3082-3083</span>).</p>
+<figure>
+  <img src="logic_figures/figure_10_2.png" alt="Detail pane for BA-0006 from the December 14 run">
+  <figcaption><span class="capn">Figure 10-2.</span> Detail pane for BA-0006 from the December 14 run. WI-1 is recommended on the complexity tie-break and has no markup. WI-2 is the alternative. The picture shows Apply to BREX and Copy XML. The current first Apply asks Allow BREX changes?, then Apply all now or Apply manually.</figcaption>
+</figure>
+
+<h2>10.3 Exports</h2>
+<p>Export offers HTML, XLSX, CSV, and JSON. Only HTML is checked when the dialog opens, so the button reads Export 1 file (<span class="mono">gui_dialogs.py:160</span>, <span class="mono">:243-244</span>). Nothing is written until Export. Every selected format is written to the reports folder beside the program (<span class="mono">gui_dialogs.py:163</span>, <span class="mono">session.py:36-38</span>).</p>
+<p><span class="mono">write_reports()</span> writes only the selected formats. When HTML is selected, the two HTML files are the comparison report and the findings report. When Edge or Chrome can print, a PDF is saved beside each HTML file and is left closed. <span class="mono">ABLE_WRITE_PDF=0</span> skips that PDF. The print style is <span class="mono">@page{size:17in 11in;margin:0.5in}</span>. The evaluation session report prints as an 11 in by 17 in landscape sheet. When HTML is selected, Export opens the comparison HTML report and the reports folder. The findings page stays closed. When HTML is not selected, Export opens the XLSX workbook if it was selected, otherwise the CSV, otherwise the JSON, and the reports folder. Export PDFs stay closed. Each path opens once. The report does not scale with the window. On launch the window uses the full work-area height, stays anchored to the left limit, and shows the left and right margins and the session result block. On screen the report has a 1 in top and bottom margin and a 0.33 in left and right margin. The PDF button saves the PDF beside the HTML file and opens the PDF and the reports folder. The session result block and the paired-rules block use the opposite of the GUI light or dark mode. Except the session category word, text in the block is white when the block is dark and black when the block is light. The border is 9pt and is the blended gradient of the worst category in the block, described in section 6.3. There is no pink border. Table headers on the HTML reports and on the PDF are bold.</p>
+<table>
+  <thead>
+  <tr><th>Format</th><th>COA content</th><th>Recommended styling</th></tr>
+  </thead>
+  <tr><td>HTML</td><td>Findings tables and an expandable detail listing each COA with its markup</td><td>Bold italic #065F46 plus a Recommended tag. Legend: "Bold italic green = recommended COA" (<span class="mono">html_report.py:440</span>). Eyebrow BREX layer evaluation. Title Analytic BREX Layer Evaluator Report (<span class="mono">:348</span>).</td></tr>
+  <tr><td>XLSX</td><td>Findings sheet columns for COAs, recommended rating, recommended text, and all COAs. COA sheet: one row per COA.</td><td>Findings sheet recommended cells use the template styles when a finding has more than one COA (<span class="mono">xlsx_report.py:263-266</span>). Written from template_able.xlsx (<span class="mono">:505-507</span>). Sheets: Summary, Findings, COA, Rules, and Run. The Run sheet is last and ends the workbook with the run record.</td></tr>
+  <tr><td>CSV</td><td>Finding rows have 47 columns and a UTF-8 byte order mark (<span class="mono">csv_report.py:1</span>, <span class="mono">:9-16</span>). The file ends with the run record. A CSV export also writes the run record and the findings JSON (<span class="mono">session.py:194-202</span>).</td><td>Plain text. Values that start with =, +, -, or @ are guarded (<span class="mono">common.py:123-128</span>). The recommended columns fall back to the first COA when none is flagged (<span class="mono">common.py:87-91</span>).</td></tr>
+  <tr><td>JSON</td><td>The full document, schema able.findings/1.1, with the coa array. The run record is the last member.</td><td>Boolean recommended</td></tr>
+</table>
+<p>Each HTML and PDF report ends with the run record. The section opens with the Run record heading. The table shows Application Version 1.0.0, Revision F, and Release Date December 18, 2026 under Revision. The XLSX Run sheet is the last sheet and carries the same record. Before release, <span class="mono">docs_pdf/check_report_run_record.py</span> writes the reports and fails unless that section is present and matches the application.</p>
+<p>The record hash is the SHA-256 of the canonical run object, without its record member, plus the findings. Generated time, duration, and absolute file paths are inside that object, so a fresh run of the same BREX files does not reproduce an older hash. The stored sample file keeps a stable hash until its findings change. That sample hash is <span class="mono">129416039b9ef3a6bf9208ef977f5f05cb3fb0378b38aadcfee782c737bddfc1</span>.</p>
+
+<h1 class="sec" id="s11"><span class="n">11</span>Proof: runs on this tree</h1>
+<p>On December 18, 2026, Python 3.12 called <span class="mono">session.run_layers</span> and <span class="mono">session.run_iterations</span> against the fixtures in this repository. Recommended COAs are the rank-1 course of action when the finding has two or more.</p>
+
+<h2>11.1 One case per decision path</h2>
+<p>Each folder under <span class="mono">tests/fixtures/seven</span> was run with Layer 1 and Layer 2. Each produced one finding.</p>
+<table>
+  <thead>
+  <tr><th>Fixture</th><th>Category</th><th>Step</th><th>Severity</th><th>Scope</th><th>COAs, in rank order</th></tr>
+  </thead>
+  <tr><td>conflict_full_flags_0_vs_1</td><td>conflict_full</td><td>2</td><td>error</td><td>equal</td><td>c2|v5 recommended; c1|v4</td></tr>
+  <tr><td>conflict_partial</td><td>conflict_partial</td><td>8</td><td>error</td><td>equal</td><td>c1|v5 recommended; c4|v2</td></tr>
+  <tr><td>duplicate_identical</td><td>duplicate</td><td>2</td><td>warning</td><td>equal</td><td>c1|v3</td></tr>
+  <tr><td>harden_allowed_to_prohibited</td><td>hardening</td><td>3H</td><td>info</td><td>equal</td><td>c1|v1</td></tr>
+  <tr><td>harden_allowed_to_required_equal_values</td><td>hardening</td><td>3H</td><td>info</td><td>equal</td><td>c1|v1</td></tr>
+  <tr><td>harden_allowed_to_required_values_narrowed</td><td>hardening</td><td>3H</td><td>info</td><td>equal</td><td>c1|v1</td></tr>
+  <tr><td>harden_but_disjoint_values</td><td>conflict_full</td><td>7</td><td>error</td><td>equal</td><td>c2|v5 recommended; c1|v4</td></tr>
+  <tr><td>loosening_flag_relaxation</td><td>loosening</td><td>3</td><td>error</td><td>equal</td><td>c1|v5 recommended; c4|v3</td></tr>
+  <tr><td>narrowing_values_inside</td><td>narrowing</td><td>5</td><td>info</td><td>equal</td><td>c1|v1</td></tr>
+  <tr><td>overlap_lower_narrower_path</td><td>overlap</td><td>1</td><td>warning</td><td>lower_narrower</td><td>c1|v4 recommended; c2|v3</td></tr>
+  <tr><td>widen_ancestor_dropped</td><td>widening</td><td>1W</td><td>warning</td><td>lower_broader</td><td>c1|v3 recommended; c2|v3</td></tr>
+  <tr><td>widen_but_values_relaxed</td><td>loosening</td><td>6</td><td>error</td><td>lower_broader</td><td>c1|v5 recommended; c4|v3</td></tr>
+  <tr><td>widen_longer_context_dropped</td><td>widening</td><td>1W</td><td>warning</td><td>lower_broader</td><td>c1|v3 recommended; c2|v3</td></tr>
+  <tr><td>widen_predicate_dropped</td><td>widening</td><td>1W</td><td>warning</td><td>lower_broader</td><td>c1|v3 recommended; c2|v3</td></tr>
+  <tr><td>widen_values_narrowed</td><td>widening</td><td>3W</td><td>warning</td><td>lower_broader</td><td>c1|v3 recommended; c2|v3</td></tr>
+</table>
+<p>These cases show value outranking complexity, the complexity tie-break, single-COA findings left unmarked, step 3H winning over Narrowing, a broader path with relaxed values reading as Loosening at step 6, and flag 0 against 1 reading as a full conflict at step 2.</p>
+
+<h2>11.2 Three layers</h2>
+<p>The seven-all run had 9, 6, and 6 structure object rules, 14 findings, 6 ABLE-W001 load warnings, and 2 aligned or single-layer rules. Pair counts were 7 on L1-L2, 3 on L2-L3, and 4 on L1-L3 where Layer 2 is silent. Five findings are stored as errors, so the headline is 5 errors to resolve. The session word is Fractured, because the run includes a full or partial conflict. One run on this machine at 2026-12-18 21:17 Pacific lasted 0.006 seconds and produced record hash <span class="mono">72a10cd6a98da9aacc8afe6e1608c9d26a2ed6d35b798e69ef773f3a98e54496</span>. A later run of the same files produces a different hash. Neither replaces the sample hash in section 10.3. The first load warning is S1-AK-001 at line 48.</p>
+<table>
+  <thead>
+  <tr><th>ID</th><th>Pair</th><th>Category</th><th>Step</th><th>Severity</th><th>Upper / lower rule @line</th><th>COAs</th></tr>
+  </thead>
+  <tr><td>BA-0001</td><td>L1-L2</td><td>conflict_partial</td><td>8</td><td>error</td><td>S1-AK-002 @55 / R-AK-001 @48</td><td>c1|v5 recommended; c4|v2</td></tr>
+  <tr><td>BA-0002</td><td>L1-L2</td><td>narrowing</td><td>5</td><td>info</td><td>S1-AK-005 @72 / R-AK-002 @54</td><td>c1|v1</td></tr>
+  <tr><td>BA-0003</td><td>L1-L2</td><td>duplicate</td><td>2</td><td>warning</td><td>S1-AK-006 @77 / R-AK-003 @60</td><td>c1|v3</td></tr>
+  <tr><td>BA-0004</td><td>L1-L2</td><td>hardening</td><td>3H</td><td>info</td><td>UP-007 @89 / R-AK-004 @64</td><td>c1|v1</td></tr>
+  <tr><td>BA-0005</td><td>L1-L2</td><td>duplicate</td><td>2</td><td>warning</td><td>S1-AK-004 @68 / LO-001 @68</td><td>c1|v3</td></tr>
+  <tr><td>BA-0006</td><td>L1-L2</td><td>widening</td><td>1W</td><td>warning</td><td>UP-001 @85 / LO-001 @68</td><td>c1|v3 recommended; c2|v3</td></tr>
+  <tr><td>BA-0007</td><td>L1-L2</td><td>hardening</td><td>3H</td><td>info</td><td>UP-007 @89 / LO-007 @72</td><td>c1|v1</td></tr>
+  <tr><td>BA-0008</td><td>L2-L3</td><td>loosening</td><td>3</td><td>error</td><td>R-AK-004 @64 / A-AK-004 @64</td><td>c1|v5 recommended; c4|v3</td></tr>
+  <tr><td>BA-0009</td><td>L2-L3</td><td>loosening</td><td>3</td><td>error</td><td>LO-007 @72 / A-AK-004 @64</td><td>c1|v5 recommended; c4|v3</td></tr>
+  <tr><td>BA-0010</td><td>L2-L3</td><td>duplicate</td><td>2</td><td>warning</td><td>R-AK-002 @54 / A-AK-005 @68</td><td>c1|v3</td></tr>
+  <tr><td>BA-0011</td><td>L1-L3</td><td>conflict_partial</td><td>8</td><td>error</td><td>S1-AK-001 @48 / A-AK-001 @48</td><td>c1|v5 recommended; c4|v2</td></tr>
+  <tr><td>BA-0012</td><td>L1-L3</td><td>conflict_full</td><td>7</td><td>error</td><td>S1-AK-003 @61 / A-AK-002 @54</td><td>c2|v5 recommended; c1|v4</td></tr>
+  <tr><td>BA-0013</td><td>L1-L3</td><td>overlap</td><td>1</td><td>warning</td><td>S1-AK-004 @68 / A-AK-003 @60</td><td>c1|v4 recommended; c2|v3</td></tr>
+  <tr><td>BA-0014</td><td>L1-L3</td><td>duplicate</td><td>2</td><td>warning</td><td>UP-001 @85 / A-AK-003 @60</td><td>c1|v3</td></tr>
+</table>
+<p>BA-0004 and BA-0007 share upper rule UP-007, because one upper rule pairs with every matching lower rule. BA-0011 to BA-0014 are L1-L3 with Layer 2 silent. BA-0008 is a Loosening stored as error and labeled Warning. These rule identifiers and source lines match the December 14 proof for this fixture.</p>
+<figure>
+  <img src="logic_figures/figure_11_1.png" alt="Detail pane for BA-0001 from the December 14 run">
+  <figcaption><span class="capn">Figure 11-1.</span> Detail pane for BA-0001 from the December 14 run. CF-1 is recommended, and its change markup is open. The current first Apply asks Allow BREX changes? before any markup is written.</figcaption>
+</figure>
+
+<h2>11.3 Iterations</h2>
+<p>Iterations A-B-C produced four findings. Both courses of action on IT-0002 have rank 1, and the first is recommended. The session word is Fragmented, because IT-0002 is relaxed and IT-0003 is removed. IT-0004 is moved only, which is Disjointed on a run that has no worse finding. IT-0001 is tightened, which is Coherent.</p>
+<table>
+  <thead>
+  <tr><th>ID</th><th>Step pair</th><th>Change</th><th>Severity</th><th>Rules @line</th><th>COAs</th></tr>
+  </thead>
+  <tr><td>IT-0001</td><td>A-B</td><td>tightened</td><td>info</td><td>A:R-AK-002 @54 / B:R-AK-002 @54 / C:R-AK-002 @54</td><td>1 c1|v1</td></tr>
+  <tr><td>IT-0002</td><td>A-B</td><td>relaxed</td><td>warning</td><td>A:R-AK-004 @64 / B:R-AK-004 @59 / C:R-AK-004 @59</td><td>1 c1|v5 recommended; 1 c2|v4</td></tr>
+  <tr><td>IT-0003</td><td>A-B</td><td>removed</td><td>warning</td><td>A:R-AK-003 @60</td><td>1 c1|v4</td></tr>
+  <tr><td>IT-0004</td><td>B-C</td><td>moved</td><td>info</td><td>B:R-AK-005 @63 / C:R-AK-005 @63</td><td>1 c1|v3</td></tr>
+</table>
+
+<h2>11.4 Samples that are not in this repository</h2>
+<p>The December 14 logic model used GB- sample files that are not in this repository. Those rows were not re-run on December 18. The code paths they were written to isolate are still present: Normalize XPath can be turned off, Per rulesContext can be turned off in the window, an additive lower rule is still named in the step 6 reason, and undecided patterns still become a partial conflict at step 8.</p>
+
+<h2>11.5 Tests</h2>
+<p><span class="mono">tests/test_gui.py</span> has 28 functions named <span class="mono">def test_</span>. <span class="mono">tests/test_app.py</span> has 55. The counts were taken from the definitions on December 18, 2026. This check did not treat a full suite run as a pass.</p>
+
+<h1 class="sec" id="s12"><span class="n">12</span>Limits of this logic model</h1>
+<ul>
+  <li>The GB- sample files from the December 14 evaluation are not in this repository and were not re-run.</li>
+  <li>No course of action was applied to a BREX file during this check.</li>
+  <li>The window pictures in sections 10 and 11 are from the December 14 evaluation-host run. The captions state the current Layers button and the current Apply dialogs.</li>
+  <li>The design documents the code cites were not re-read for this revision. Where a code comment cites them, only the code's behavior is described here.</li>
+  <li>This model covers the evaluation the window and the command line run, and the reports that Export writes. It stays in the repository for intended readers. It is not part of the local package, the setup, C:\IPS\able, or pugeda.guides_able_v1.0.0.zip.</li>
+  <li>A fresh record hash changes with the generated time, the duration, and the absolute paths. The sample hash in section 10.3 is the stable hash of the stored sample file.</li>
+  <li>ABLE does not record that a hardening or a narrowing was intentional, and it does not record a risk acceptance for a course of action that does not change the XML. Those findings stay Coherent, or they stay the category the engine detected. They do not become Cohesive. ABLE does not detect orphan references or coverage gaps, so Layers mode does not emit Disjointed. It has no reconciliation record, so it does not emit Normalized. Section 6.3.</li>
+</ul>
+
+</body>
+</html>

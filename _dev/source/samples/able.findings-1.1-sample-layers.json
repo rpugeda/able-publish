@@ -1,0 +1,1383 @@
+{
+  "schema": "able.findings/1.1",
+  "run": {
+    "generated": "2026-12-04T02:58:51-08:00",
+    "app": "Analytic BREX Layer Evaluator",
+    "app_version": "1.0.0",
+    "revision": "A",
+    "issue": "S1000D Issue 4.1.A",
+    "duration_s": 0.014,
+    "options": {
+      "rule_kinds": [
+        "structureObjectRule"
+      ],
+      "normalize_xpath": true,
+      "per_rules_context": true
+    },
+    "mode": "layers",
+    "layers": [
+      {
+        "layer": "L1",
+        "dmc": "DMC-S1000D-A-00-00-00-00A-022A-D",
+        "issue": "001-00",
+        "issued": "2026-12-03",
+        "file": "/workspace/bae-pack/app/tests/fixtures/answer-key/L1-DMC-S1000D-F-04-10-0301-00A-022A-D_001-00_EN-US.XML",
+        "sha256": "dccf575e4f33faadfd21dad27d4124e767418dbd9d1ab7223ad918b68f6bed5a",
+        "marking": "securityClassification=01"
+      },
+      {
+        "layer": "L2",
+        "dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+        "issue": "004-00",
+        "issued": "2026-12-03",
+        "file": "/workspace/bae-pack/app/tests/fixtures/answer-key/L2-DMC-RONIN-A-00-00-00-00A-022A-D_004-00_EN-US.XML",
+        "sha256": "aa8d7bfcbac31151d84d53bae90e4388acea69dd0d23536d9b4bf267922bcb8b",
+        "marking": "securityClassification=01"
+      },
+      {
+        "layer": "L3",
+        "dmc": "DMC-AQ27-A-00-00-00-00A-022A-D",
+        "issue": "002-00",
+        "issued": "2026-12-03",
+        "file": "/workspace/bae-pack/app/tests/fixtures/answer-key/L3-DMC-AQ27-A-00-00-00-00A-022A-D_002-00_EN-US.XML",
+        "sha256": "bf0282bf36b6c71de60fceb4514f0073db64ce6d81283db8f09ccb2258fa4020",
+        "marking": "securityClassification=01"
+      }
+    ],
+    "highest_marking": "securityClassification=01",
+    "counts": {
+      "conflict_partial": 2,
+      "narrowing": 1,
+      "duplicate": 2,
+      "loosening": 1,
+      "conflict_full": 1,
+      "overlap": 1
+    },
+    "pairs": {
+      "L1-L2": 3,
+      "L2-L3": 2,
+      "L1-L3 (L2 silent)": 3
+    },
+    "aligned_or_single": 2,
+    "sample_note": "",
+    "aligned_rules": [
+      {
+        "layer": "L1",
+        "brex_dmc": "DMC-S1000D-A-00-00-00-00A-022A-D",
+        "brex_issue": "001-00",
+        "rule_id": "S1-AK-007",
+        "source_line": 81,
+        "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+        "rule_kind": "structureObjectRule",
+        "object_path": "//warning/@vitalWarningFlag",
+        "allowed_object_flag": "0",
+        "object_value": [],
+        "value_tailoring": [],
+        "object_use": "Do not use vitalWarningFlag.",
+        "status": "Only in L1"
+      },
+      {
+        "layer": "L3",
+        "brex_dmc": "DMC-AQ27-A-00-00-00-00A-022A-D",
+        "brex_issue": "002-00",
+        "rule_id": "A-AK-006",
+        "source_line": 74,
+        "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+        "rule_kind": "structureObjectRule",
+        "object_path": "//figure/graphic/@infoEntityIdent",
+        "allowed_object_flag": "2",
+        "object_value": [
+          "ICN-AQ27-.*"
+        ],
+        "value_tailoring": [
+          "omitted"
+        ],
+        "object_use": "AQ27 ICNs only.",
+        "status": "Only in L3"
+      }
+    ],
+    "record": {
+      "algorithm": "sha256",
+      "canonicalization": "Canonical JSON per RFC 8785: JSON with sorted keys, no whitespace, UTF-8; hashed object = {'run': stored run object without its 'record' member, 'findings': stored findings array}",
+      "record_hash": "9138c07fead9b72746c55403986eecef53381879e570983a4312cdcad35083a5"
+    }
+  },
+  "findings": [
+    {
+      "id": "BA-0001",
+      "category": "conflict",
+      "conflict_scope": "partial",
+      "category_export": "conflict_partial",
+      "severity": "error",
+      "severity_label": "Critical",
+      "direction_type": "Mutually Exclusive",
+      "recommended_fix": "Resolve the conflict. Change the Layer 2 rule so that its allowed values are within the Layer 1 set and its allowedObjectFlag does not contradict the Layer 1 flag, or delete the Layer 2 rule and inherit Layer 1. If Layer 2 must keep its values, raise a change request with the Layer 1 owner.",
+      "decision_step": "8",
+      "scope_relation": "equal",
+      "layers": [
+        "L1",
+        "L2"
+      ],
+      "pair": "L1-L2",
+      "l2_silent": false,
+      "governing_layer": "L1",
+      "inheritance_path": "L1 governs",
+      "violating_values": [
+        "03"
+      ],
+      "object": "//@securityClassification",
+      "rules": [
+        {
+          "layer": "L1",
+          "brex_dmc": "DMC-S1000D-A-00-00-00-00A-022A-D",
+          "brex_issue": "001-00",
+          "rule_id": "S1-AK-002",
+          "source_line": 55,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//@securityClassification",
+          "allowed_object_flag": "2",
+          "object_value": [
+            "01",
+            "02"
+          ],
+          "value_tailoring": [
+            "omitted",
+            "omitted"
+          ],
+          "object_use": "Classify 01 or 02.",
+          "excerpt": [
+            {
+              "line": 55,
+              "text": "      <structureObjectRule id=\"S1-AK-002\">",
+              "focus": false
+            },
+            {
+              "line": 56,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//@securityClassification</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 57,
+              "text": "        <objectUse>Classify 01 or 02.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 58,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"01\"/>",
+              "focus": false
+            },
+            {
+              "line": 59,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"02\"/>",
+              "focus": false
+            },
+            {
+              "line": 60,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        },
+        {
+          "layer": "L2",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "004-00",
+          "rule_id": "R-AK-001",
+          "source_line": 48,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//@securityClassification",
+          "allowed_object_flag": "2",
+          "object_value": [
+            "01",
+            "03"
+          ],
+          "value_tailoring": [
+            "omitted",
+            "omitted"
+          ],
+          "object_use": "Classify 01 or 03.",
+          "excerpt": [
+            {
+              "line": 48,
+              "text": "      <structureObjectRule id=\"R-AK-001\">",
+              "focus": false
+            },
+            {
+              "line": 49,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//@securityClassification</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 50,
+              "text": "        <objectUse>Classify 01 or 03.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 51,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"01\"/>",
+              "focus": false
+            },
+            {
+              "line": 52,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"03\"/>",
+              "focus": false
+            },
+            {
+              "line": 53,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        }
+      ],
+      "xpath_diff": {
+        "a": "//@securityClassification",
+        "b": "//@securityClassification",
+        "equivalent_target": true
+      },
+      "stronger_rule": {
+        "layer": "L1",
+        "rule_id": "S1-AK-002"
+      },
+      "rationale": "Step 8: share values, neither inside the other. Layer 1 is the upper layer, so Layer 1 governs.",
+      "summary": "Layer 1 allows {01, 02} and Layer 2 allows {01, 03} for //@securityClassification. The sets share values, but neither contains the other.",
+      "coa": [
+        {
+          "rank": 1,
+          "text": "Remove 03 from the Layer 2 objectValue.",
+          "complexity": 1,
+          "value": 5,
+          "rating": "c1|v5",
+          "recommended": true,
+          "change_markup": {
+            "rfu_id": "rfu-0001",
+            "urt": "urt02",
+            "rfu_text": "Remove 03 from the Layer 2 objectValue. Finding BA-0001.",
+            "change_type": "modify+delete",
+            "target_dm": "DMC-RONIN-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0001\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Remove 03 from the Layer 2 objectValue. Finding\n    BA-0001.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"R-AK-001\">\n  <objectPath allowedObjectFlag=\"2\">\n    //@securityClassification\n  </objectPath>\n  <objectUse\n      changeMark=\"1\"\n      changeType=\"modify\"\n      reasonForUpdateRefIds=\"rfu-0001\">\n    Classify 01 only.\n  </objectUse>\n  <objectValue valueForm=\"single\" valueAllowed=\"01\"/>\n  <objectValue\n      valueForm=\"single\"\n      valueAllowed=\"03\"\n      changeMark=\"1\"\n      changeType=\"delete\"\n      reasonForUpdateRefIds=\"rfu-0001\"/>\n</structureObjectRule>",
+            "note": null
+          }
+        },
+        {
+          "rank": 2,
+          "text": "Raise a change request with the Layer 1 owner to add 03.",
+          "complexity": 4,
+          "value": 2,
+          "rating": "c4|v2",
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0001",
+            "urt": "urt02",
+            "rfu_text": "Raise a change request with the Layer 1 owner to add 03. Finding BA-0001. Proposed markup; apply only if the owner approves.",
+            "change_type": "add",
+            "target_dm": "DMC-S1000D-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0001\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Raise a change request with the Layer 1 owner to add\n    03. Finding BA-0001. Proposed markup; apply only if\n    the owner approves.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"S1-AK-002\">\n  <objectPath allowedObjectFlag=\"2\">\n    //@securityClassification\n  </objectPath>\n  <objectUse>Classify 01 or 02.</objectUse>\n  <objectValue valueForm=\"single\" valueAllowed=\"01\"/>\n  <objectValue valueForm=\"single\" valueAllowed=\"02\"/>\n  <objectValue\n      valueForm=\"single\"\n      valueAllowed=\"03\"\n      changeMark=\"1\"\n      changeType=\"add\"\n      reasonForUpdateRefIds=\"rfu-0001\"/>\n</structureObjectRule>",
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "BA-0002",
+      "category": "narrowing",
+      "conflict_scope": null,
+      "category_export": "narrowing",
+      "severity": "info",
+      "severity_label": "Info / Positive",
+      "direction_type": "Scope Restriction",
+      "recommended_fix": "No change needed. Keep the Layer 2 restriction; it is legitimate tailoring within what Layer 1 allows.",
+      "decision_step": "5",
+      "scope_relation": "equal",
+      "layers": [
+        "L1",
+        "L2"
+      ],
+      "pair": "L1-L2",
+      "l2_silent": false,
+      "governing_layer": "L1",
+      "inheritance_path": "L1 governs",
+      "violating_values": [],
+      "object": "//emphasis/@emphasisType",
+      "rules": [
+        {
+          "layer": "L1",
+          "brex_dmc": "DMC-S1000D-A-00-00-00-00A-022A-D",
+          "brex_issue": "001-00",
+          "rule_id": "S1-AK-005",
+          "source_line": 72,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//emphasis/@emphasisType",
+          "allowed_object_flag": "2",
+          "object_value": [
+            "em01~em05"
+          ],
+          "value_tailoring": [
+            "omitted"
+          ],
+          "object_use": "Emphasis types em01 to em05.",
+          "excerpt": [
+            {
+              "line": 72,
+              "text": "      <structureObjectRule id=\"S1-AK-005\">",
+              "focus": false
+            },
+            {
+              "line": 73,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//emphasis/@emphasisType</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 74,
+              "text": "        <objectUse>Emphasis types em01 to em05.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 75,
+              "text": "        <objectValue valueForm=\"range\" valueAllowed=\"em01~em05\"/>",
+              "focus": false
+            },
+            {
+              "line": 76,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        },
+        {
+          "layer": "L2",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "004-00",
+          "rule_id": "R-AK-002",
+          "source_line": 54,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//emphasis/@emphasisType",
+          "allowed_object_flag": "2",
+          "object_value": [
+            "em01",
+            "em02"
+          ],
+          "value_tailoring": [
+            "omitted",
+            "omitted"
+          ],
+          "object_use": "Use em01 or em02.",
+          "excerpt": [
+            {
+              "line": 54,
+              "text": "      <structureObjectRule id=\"R-AK-002\">",
+              "focus": false
+            },
+            {
+              "line": 55,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//emphasis/@emphasisType</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 56,
+              "text": "        <objectUse>Use em01 or em02.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 57,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"em01\"/>",
+              "focus": false
+            },
+            {
+              "line": 58,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"em02\"/>",
+              "focus": false
+            },
+            {
+              "line": 59,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        }
+      ],
+      "xpath_diff": {
+        "a": "//emphasis/@emphasisType",
+        "b": "//emphasis/@emphasisType",
+        "equivalent_target": true
+      },
+      "stronger_rule": {
+        "layer": "L2",
+        "rule_id": "R-AK-002"
+      },
+      "rationale": "Step 5: L inside U. The lower rule adds a restriction Layer 1 allows.",
+      "summary": "The Layer 2 allowed set {em01, em02} is inside the Layer 1 set {em01, em02, em03, em04, em05} for //emphasis/@emphasisType. Legitimate tailoring.",
+      "coa": [
+        {
+          "rank": 1,
+          "text": "No change needed. Keep the narrowing.",
+          "complexity": 1,
+          "value": 1,
+          "rating": "c1|v1",
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": null,
+            "urt": null,
+            "rfu_text": null,
+            "change_type": null,
+            "target_dm": null,
+            "markup_snippet": null,
+            "note": "No change to the BREX, so no change markup is written."
+          }
+        }
+      ]
+    },
+    {
+      "id": "BA-0003",
+      "category": "duplicate",
+      "conflict_scope": null,
+      "category_export": "duplicate",
+      "severity": "warning",
+      "severity_label": "Low / Cleanup",
+      "direction_type": "1:1 Redundancy",
+      "recommended_fix": "Safe to prune from the child layer. Delete the Layer 2 copy; Layer 2 inherits Layer 1.",
+      "decision_step": "2",
+      "scope_relation": "equal",
+      "layers": [
+        "L1",
+        "L2"
+      ],
+      "pair": "L1-L2",
+      "l2_silent": false,
+      "governing_layer": "L1",
+      "inheritance_path": "L1 governs",
+      "violating_values": [],
+      "object": "//@noteType",
+      "rules": [
+        {
+          "layer": "L1",
+          "brex_dmc": "DMC-S1000D-A-00-00-00-00A-022A-D",
+          "brex_issue": "001-00",
+          "rule_id": "S1-AK-006",
+          "source_line": 77,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//@noteType",
+          "allowed_object_flag": "0",
+          "object_value": [],
+          "value_tailoring": [],
+          "object_use": "Do not use noteType.",
+          "excerpt": [
+            {
+              "line": 77,
+              "text": "      <structureObjectRule id=\"S1-AK-006\">",
+              "focus": false
+            },
+            {
+              "line": 78,
+              "text": "        <objectPath allowedObjectFlag=\"0\">//@noteType</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 79,
+              "text": "        <objectUse>Do not use noteType.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 80,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        },
+        {
+          "layer": "L2",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "004-00",
+          "rule_id": "R-AK-003",
+          "source_line": 60,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//@noteType",
+          "allowed_object_flag": "0",
+          "object_value": [],
+          "value_tailoring": [],
+          "object_use": "Do not use noteType.",
+          "excerpt": [
+            {
+              "line": 60,
+              "text": "      <structureObjectRule id=\"R-AK-003\">",
+              "focus": false
+            },
+            {
+              "line": 61,
+              "text": "        <objectPath allowedObjectFlag=\"0\">//@noteType</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 62,
+              "text": "        <objectUse>Do not use noteType.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 63,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        }
+      ],
+      "xpath_diff": {
+        "a": "//@noteType",
+        "b": "//@noteType",
+        "equivalent_target": true
+      },
+      "stronger_rule": "Equal",
+      "rationale": "Step 2: equivalent paths, same flag, equal value sets. Identical objectPath, flag and objectValue.",
+      "summary": "Layer 2 repeats the Layer 1 rule for //@noteType: same objectPath, flag and values.",
+      "coa": [
+        {
+          "rank": 1,
+          "text": "Delete the Layer 2 copy; Layer 2 inherits Layer 1.",
+          "complexity": 1,
+          "value": 3,
+          "rating": "c1|v3",
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0002",
+            "urt": "urt02",
+            "rfu_text": "Delete the Layer 2 copy; Layer 2 inherits Layer 1. Finding BA-0003.",
+            "change_type": "delete",
+            "target_dm": "DMC-RONIN-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0002\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Delete the Layer 2 copy; Layer 2 inherits Layer 1.\n    Finding BA-0003.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule\n    id=\"R-AK-003\"\n    changeMark=\"1\"\n    changeType=\"delete\"\n    reasonForUpdateRefIds=\"rfu-0002\">\n  <objectPath\n      allowedObjectFlag=\"0\"\n      changeMark=\"1\"\n      changeType=\"delete\"\n      reasonForUpdateRefIds=\"rfu-0002\">\n    //@noteType\n  </objectPath>\n  <objectUse>Do not use noteType.</objectUse>\n</structureObjectRule>",
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "BA-0004",
+      "category": "loosening",
+      "conflict_scope": null,
+      "category_export": "loosening",
+      "severity": "error",
+      "severity_label": "Warning",
+      "direction_type": "Governance Weakening",
+      "recommended_fix": "Restore the Layer 2 restriction in Layer 3. Remove the values Layer 3 adds beyond the Layer 2 set, set the Layer 3 allowedObjectFlag back to the Layer 2 flag, or delete the Layer 3 rule.",
+      "decision_step": "3",
+      "scope_relation": "equal",
+      "layers": [
+        "L2",
+        "L3"
+      ],
+      "pair": "L2-L3",
+      "l2_silent": false,
+      "governing_layer": "L2",
+      "inheritance_path": "L2 governs",
+      "violating_values": [],
+      "object": "//qualityAssurance/unverified",
+      "rules": [
+        {
+          "layer": "L2",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "004-00",
+          "rule_id": "R-AK-004",
+          "source_line": 64,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//qualityAssurance/unverified",
+          "allowed_object_flag": "0",
+          "object_value": [],
+          "value_tailoring": [],
+          "object_use": "Do not release unverified DMs.",
+          "excerpt": [
+            {
+              "line": 64,
+              "text": "      <structureObjectRule id=\"R-AK-004\">",
+              "focus": false
+            },
+            {
+              "line": 65,
+              "text": "        <objectPath allowedObjectFlag=\"0\">//qualityAssurance/unverified</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 66,
+              "text": "        <objectUse>Do not release unverified DMs.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 67,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        },
+        {
+          "layer": "L3",
+          "brex_dmc": "DMC-AQ27-A-00-00-00-00A-022A-D",
+          "brex_issue": "002-00",
+          "rule_id": "A-AK-004",
+          "source_line": 64,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//qualityAssurance/unverified",
+          "allowed_object_flag": "2",
+          "object_value": [],
+          "value_tailoring": [],
+          "object_use": "Unverified DMs may go to review.",
+          "excerpt": [
+            {
+              "line": 64,
+              "text": "      <structureObjectRule id=\"A-AK-004\">",
+              "focus": false
+            },
+            {
+              "line": 65,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//qualityAssurance/unverified</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 66,
+              "text": "        <objectUse>Unverified DMs may go to review.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 67,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        }
+      ],
+      "xpath_diff": {
+        "a": "//qualityAssurance/unverified",
+        "b": "//qualityAssurance/unverified",
+        "equivalent_target": true
+      },
+      "stronger_rule": {
+        "layer": "L2",
+        "rule_id": "R-AK-004"
+      },
+      "rationale": "Step 3: flag relaxation: upper flag 0, lower flag 2. The lower layer relaxes an upper requirement; Layer 2 governs.",
+      "summary": "Layer 2 prohibits //qualityAssurance/unverified (flag 0); Layer 3 allows it (flag 2). The lower layer relaxes an upper requirement.",
+      "coa": [
+        {
+          "rank": 1,
+          "text": "Delete the Layer 3 rule, or restore the Layer 2 allowedObjectFlag and values in Layer 3.",
+          "complexity": 1,
+          "value": 5,
+          "rating": "c1|v5",
+          "recommended": true,
+          "change_markup": {
+            "rfu_id": "rfu-0001",
+            "urt": "urt02",
+            "rfu_text": "Delete the Layer 3 rule, or restore the Layer 2 allowedObjectFlag and values in Layer 3. Finding BA-0004.",
+            "change_type": "modify",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0001\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Delete the Layer 3 rule, or restore the Layer 2\n    allowedObjectFlag and values in Layer 3. Finding\n    BA-0004.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"A-AK-004\">\n  <objectPath\n      allowedObjectFlag=\"0\"\n      changeMark=\"1\"\n      changeType=\"modify\"\n      reasonForUpdateRefIds=\"rfu-0001\">\n    //qualityAssurance/unverified\n  </objectPath>\n  <objectUse>Unverified DMs may go to review.</objectUse>\n</structureObjectRule>",
+            "note": null
+          }
+        },
+        {
+          "rank": 2,
+          "text": "Raise a change request with the Layer 2 owner to allow it.",
+          "complexity": 4,
+          "value": 3,
+          "rating": "c4|v3",
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0003",
+            "urt": "urt02",
+            "rfu_text": "Raise a change request with the Layer 2 owner to allow it. Finding BA-0004. Proposed markup; apply only if the owner approves.",
+            "change_type": "modify",
+            "target_dm": "DMC-RONIN-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0003\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Raise a change request with the Layer 2 owner to allow\n    it. Finding BA-0004. Proposed markup; apply only if\n    the owner approves.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"R-AK-004\">\n  <objectPath\n      allowedObjectFlag=\"2\"\n      changeMark=\"1\"\n      changeType=\"modify\"\n      reasonForUpdateRefIds=\"rfu-0003\">\n    //qualityAssurance/unverified\n  </objectPath>\n  <objectUse>Do not release unverified DMs.</objectUse>\n</structureObjectRule>",
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "BA-0005",
+      "category": "duplicate",
+      "conflict_scope": null,
+      "category_export": "duplicate",
+      "severity": "warning",
+      "severity_label": "Low / Cleanup",
+      "direction_type": "1:1 Redundancy",
+      "recommended_fix": "Safe to prune from the child layer. Delete the Layer 3 copy; Layer 3 inherits Layer 2.",
+      "decision_step": "2",
+      "scope_relation": "equal",
+      "layers": [
+        "L2",
+        "L3"
+      ],
+      "pair": "L2-L3",
+      "l2_silent": false,
+      "governing_layer": "L2",
+      "inheritance_path": "L2 governs",
+      "violating_values": [],
+      "object": "//emphasis/@emphasisType",
+      "rules": [
+        {
+          "layer": "L2",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "004-00",
+          "rule_id": "R-AK-002",
+          "source_line": 54,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//emphasis/@emphasisType",
+          "allowed_object_flag": "2",
+          "object_value": [
+            "em01",
+            "em02"
+          ],
+          "value_tailoring": [
+            "omitted",
+            "omitted"
+          ],
+          "object_use": "Use em01 or em02.",
+          "excerpt": [
+            {
+              "line": 54,
+              "text": "      <structureObjectRule id=\"R-AK-002\">",
+              "focus": false
+            },
+            {
+              "line": 55,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//emphasis/@emphasisType</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 56,
+              "text": "        <objectUse>Use em01 or em02.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 57,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"em01\"/>",
+              "focus": false
+            },
+            {
+              "line": 58,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"em02\"/>",
+              "focus": false
+            },
+            {
+              "line": 59,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        },
+        {
+          "layer": "L3",
+          "brex_dmc": "DMC-AQ27-A-00-00-00-00A-022A-D",
+          "brex_issue": "002-00",
+          "rule_id": "A-AK-005",
+          "source_line": 68,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//emphasis/@emphasisType",
+          "allowed_object_flag": "2",
+          "object_value": [
+            "em01",
+            "em02"
+          ],
+          "value_tailoring": [
+            "omitted",
+            "omitted"
+          ],
+          "object_use": "Use em01 or em02.",
+          "excerpt": [
+            {
+              "line": 68,
+              "text": "      <structureObjectRule id=\"A-AK-005\">",
+              "focus": false
+            },
+            {
+              "line": 69,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//emphasis/@emphasisType</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 70,
+              "text": "        <objectUse>Use em01 or em02.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 71,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"em01\"/>",
+              "focus": false
+            },
+            {
+              "line": 72,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"em02\"/>",
+              "focus": false
+            },
+            {
+              "line": 73,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        }
+      ],
+      "xpath_diff": {
+        "a": "//emphasis/@emphasisType",
+        "b": "//emphasis/@emphasisType",
+        "equivalent_target": true
+      },
+      "stronger_rule": "Equal",
+      "rationale": "Step 2: equivalent paths, same flag, equal value sets. Identical objectPath, flag and objectValue.",
+      "summary": "Layer 3 repeats the Layer 2 rule for //emphasis/@emphasisType: same objectPath, flag and values.",
+      "coa": [
+        {
+          "rank": 1,
+          "text": "Delete the Layer 3 copy; Layer 3 inherits Layer 2.",
+          "complexity": 1,
+          "value": 3,
+          "rating": "c1|v3",
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0002",
+            "urt": "urt02",
+            "rfu_text": "Delete the Layer 3 copy; Layer 3 inherits Layer 2. Finding BA-0005.",
+            "change_type": "delete",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0002\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Delete the Layer 3 copy; Layer 3 inherits Layer 2.\n    Finding BA-0005.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule\n    id=\"A-AK-005\"\n    changeMark=\"1\"\n    changeType=\"delete\"\n    reasonForUpdateRefIds=\"rfu-0002\">\n  <objectPath\n      allowedObjectFlag=\"2\"\n      changeMark=\"1\"\n      changeType=\"delete\"\n      reasonForUpdateRefIds=\"rfu-0002\">\n    //emphasis/@emphasisType\n  </objectPath>\n  <objectUse>Use em01 or em02.</objectUse>\n  <objectValue valueForm=\"single\" valueAllowed=\"em01\"/>\n  <objectValue valueForm=\"single\" valueAllowed=\"em02\"/>\n</structureObjectRule>",
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "BA-0006",
+      "category": "conflict",
+      "conflict_scope": "partial",
+      "category_export": "conflict_partial",
+      "severity": "error",
+      "severity_label": "Critical",
+      "direction_type": "Mutually Exclusive",
+      "recommended_fix": "Resolve the conflict. Change the Layer 3 rule so that its allowed values are within the Layer 1 set and its allowedObjectFlag does not contradict the Layer 1 flag, or delete the Layer 3 rule and inherit Layer 1. If Layer 3 must keep its values, raise a change request with the Layer 1 owner.",
+      "decision_step": "8",
+      "scope_relation": "equal",
+      "layers": [
+        "L1",
+        "L3"
+      ],
+      "pair": "L1-L3",
+      "l2_silent": true,
+      "governing_layer": "L1",
+      "inheritance_path": "L1 governs; L2 silent",
+      "violating_values": [
+        "9Z0"
+      ],
+      "object": "//dmCode/@infoCode",
+      "rules": [
+        {
+          "layer": "L1",
+          "brex_dmc": "DMC-S1000D-A-00-00-00-00A-022A-D",
+          "brex_issue": "001-00",
+          "rule_id": "S1-AK-001",
+          "source_line": 48,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//dmCode/@infoCode",
+          "allowed_object_flag": "2",
+          "object_value": [
+            "001",
+            "002",
+            "003"
+          ],
+          "value_tailoring": [
+            "omitted",
+            "omitted",
+            "omitted"
+          ],
+          "object_use": "Use information codes 001 to 003.",
+          "excerpt": [
+            {
+              "line": 48,
+              "text": "      <structureObjectRule id=\"S1-AK-001\">",
+              "focus": false
+            },
+            {
+              "line": 49,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//dmCode/@infoCode</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 50,
+              "text": "        <objectUse>Use information codes 001 to 003.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 51,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"001\"/>",
+              "focus": false
+            },
+            {
+              "line": 52,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"002\"/>",
+              "focus": false
+            },
+            {
+              "line": 53,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"003\"/>",
+              "focus": false
+            },
+            {
+              "line": 54,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        },
+        {
+          "layer": "L3",
+          "brex_dmc": "DMC-AQ27-A-00-00-00-00A-022A-D",
+          "brex_issue": "002-00",
+          "rule_id": "A-AK-001",
+          "source_line": 48,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//dmCode/@infoCode",
+          "allowed_object_flag": "2",
+          "object_value": [
+            "002",
+            "9Z0"
+          ],
+          "value_tailoring": [
+            "omitted",
+            "omitted"
+          ],
+          "object_use": "Allow 9Z0 for AQ27 mission data.",
+          "excerpt": [
+            {
+              "line": 48,
+              "text": "      <structureObjectRule id=\"A-AK-001\">",
+              "focus": false
+            },
+            {
+              "line": 49,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//dmCode/@infoCode</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 50,
+              "text": "        <objectUse>Allow 9Z0 for AQ27 mission data.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 51,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"002\"/>",
+              "focus": false
+            },
+            {
+              "line": 52,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"9Z0\"/>",
+              "focus": false
+            },
+            {
+              "line": 53,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        }
+      ],
+      "xpath_diff": {
+        "a": "//dmCode/@infoCode",
+        "b": "//dmCode/@infoCode",
+        "equivalent_target": true
+      },
+      "stronger_rule": {
+        "layer": "L1",
+        "rule_id": "S1-AK-001"
+      },
+      "rationale": "Step 8: share values, neither inside the other. Layer 1 is the upper layer, so Layer 1 governs.",
+      "summary": "Layer 1 allows {001, 002, 003} and Layer 3 allows {002, 9Z0} for //dmCode/@infoCode. The sets share values, but neither contains the other.",
+      "coa": [
+        {
+          "rank": 1,
+          "text": "Remove 9Z0 from the Layer 3 objectValue.",
+          "complexity": 1,
+          "value": 5,
+          "rating": "c1|v5",
+          "recommended": true,
+          "change_markup": {
+            "rfu_id": "rfu-0003",
+            "urt": "urt02",
+            "rfu_text": "Remove 9Z0 from the Layer 3 objectValue. Finding BA-0006.",
+            "change_type": "modify+delete",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0003\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Remove 9Z0 from the Layer 3 objectValue. Finding\n    BA-0006.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"A-AK-001\">\n  <objectPath allowedObjectFlag=\"2\">\n    //dmCode/@infoCode\n  </objectPath>\n  <objectUse\n      changeMark=\"1\"\n      changeType=\"modify\"\n      reasonForUpdateRefIds=\"rfu-0003\">\n    Use the values allowed by Layer 1.\n  </objectUse>\n  <objectValue valueForm=\"single\" valueAllowed=\"002\"/>\n  <objectValue\n      valueForm=\"single\"\n      valueAllowed=\"9Z0\"\n      changeMark=\"1\"\n      changeType=\"delete\"\n      reasonForUpdateRefIds=\"rfu-0003\"/>\n</structureObjectRule>",
+            "note": null
+          }
+        },
+        {
+          "rank": 2,
+          "text": "Raise a change request with the Layer 1 owner to add 9Z0.",
+          "complexity": 4,
+          "value": 2,
+          "rating": "c4|v2",
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0002",
+            "urt": "urt02",
+            "rfu_text": "Raise a change request with the Layer 1 owner to add 9Z0. Finding BA-0006. Proposed markup; apply only if the owner approves.",
+            "change_type": "add",
+            "target_dm": "DMC-S1000D-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0002\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Raise a change request with the Layer 1 owner to add\n    9Z0. Finding BA-0006. Proposed markup; apply only if\n    the owner approves.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"S1-AK-001\">\n  <objectPath allowedObjectFlag=\"2\">\n    //dmCode/@infoCode\n  </objectPath>\n  <objectUse>Use information codes 001 to 003.</objectUse>\n  <objectValue valueForm=\"single\" valueAllowed=\"001\"/>\n  <objectValue valueForm=\"single\" valueAllowed=\"002\"/>\n  <objectValue valueForm=\"single\" valueAllowed=\"003\"/>\n  <objectValue\n      valueForm=\"single\"\n      valueAllowed=\"9Z0\"\n      changeMark=\"1\"\n      changeType=\"add\"\n      reasonForUpdateRefIds=\"rfu-0002\"/>\n</structureObjectRule>",
+            "note": null
+          }
+        }
+      ],
+      "l2_silent_evidence": {
+        "l2_issue": "004-00",
+        "l2_rules_searched": 4,
+        "related_l2_rules": []
+      }
+    },
+    {
+      "id": "BA-0007",
+      "category": "conflict",
+      "conflict_scope": "full",
+      "category_export": "conflict_full",
+      "severity": "error",
+      "severity_label": "Critical",
+      "direction_type": "Mutually Exclusive",
+      "recommended_fix": "Resolve the conflict. Change the Layer 3 rule so that its allowed values are within the Layer 1 set and its allowedObjectFlag does not contradict the Layer 1 flag, or delete the Layer 3 rule and inherit Layer 1. If Layer 3 must keep its values, raise a change request with the Layer 1 owner.",
+      "decision_step": "7",
+      "scope_relation": "equal",
+      "layers": [
+        "L1",
+        "L3"
+      ],
+      "pair": "L1-L3",
+      "l2_silent": true,
+      "governing_layer": "L1",
+      "inheritance_path": "L1 governs; L2 silent",
+      "violating_values": [
+        "X",
+        "Z"
+      ],
+      "object": "//dmCode/@learnEventCode",
+      "rules": [
+        {
+          "layer": "L1",
+          "brex_dmc": "DMC-S1000D-A-00-00-00-00A-022A-D",
+          "brex_issue": "001-00",
+          "rule_id": "S1-AK-003",
+          "source_line": 61,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//dmCode/@learnEventCode",
+          "allowed_object_flag": "2",
+          "object_value": [
+            "A",
+            "B",
+            "C"
+          ],
+          "value_tailoring": [
+            "omitted",
+            "omitted",
+            "omitted"
+          ],
+          "object_use": "Learn event codes A to C.",
+          "excerpt": [
+            {
+              "line": 61,
+              "text": "      <structureObjectRule id=\"S1-AK-003\">",
+              "focus": false
+            },
+            {
+              "line": 62,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//dmCode/@learnEventCode</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 63,
+              "text": "        <objectUse>Learn event codes A to C.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 64,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"A\"/>",
+              "focus": false
+            },
+            {
+              "line": 65,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"B\"/>",
+              "focus": false
+            },
+            {
+              "line": 66,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"C\"/>",
+              "focus": false
+            },
+            {
+              "line": 67,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        },
+        {
+          "layer": "L3",
+          "brex_dmc": "DMC-AQ27-A-00-00-00-00A-022A-D",
+          "brex_issue": "002-00",
+          "rule_id": "A-AK-002",
+          "source_line": 54,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//dmCode/@learnEventCode",
+          "allowed_object_flag": "2",
+          "object_value": [
+            "X",
+            "Z"
+          ],
+          "value_tailoring": [
+            "omitted",
+            "omitted"
+          ],
+          "object_use": "Project learn events use X or Z.",
+          "excerpt": [
+            {
+              "line": 54,
+              "text": "      <structureObjectRule id=\"A-AK-002\">",
+              "focus": false
+            },
+            {
+              "line": 55,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//dmCode/@learnEventCode</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 56,
+              "text": "        <objectUse>Project learn events use X or Z.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 57,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"X\"/>",
+              "focus": false
+            },
+            {
+              "line": 58,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"Z\"/>",
+              "focus": false
+            },
+            {
+              "line": 59,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        }
+      ],
+      "xpath_diff": {
+        "a": "//dmCode/@learnEventCode",
+        "b": "//dmCode/@learnEventCode",
+        "equivalent_target": true
+      },
+      "stronger_rule": {
+        "layer": "L1",
+        "rule_id": "S1-AK-003"
+      },
+      "rationale": "Step 7: L and U disjoint. Layer 1 is the upper layer, so Layer 1 governs.",
+      "summary": "Layer 1 allows {A, B, C} and Layer 3 allows {X, Z} for //dmCode/@learnEventCode. The sets share no values.",
+      "coa": [
+        {
+          "rank": 1,
+          "text": "Change the Layer 3 rule so that it does not contradict Layer 1.",
+          "complexity": 2,
+          "value": 5,
+          "rating": "c2|v5",
+          "recommended": true,
+          "change_markup": {
+            "rfu_id": "rfu-0004",
+            "urt": "urt02",
+            "rfu_text": "Change the Layer 3 rule so that it does not contradict Layer 1. Finding BA-0007.",
+            "change_type": "delete+add",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0004\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Change the Layer 3 rule so that it does not contradict\n    Layer 1. Finding BA-0007.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"A-AK-002\">\n  <objectPath allowedObjectFlag=\"2\">\n    //dmCode/@learnEventCode\n  </objectPath>\n  <objectUse>Project learn events use X or Z.</objectUse>\n  <objectValue\n      valueForm=\"single\"\n      valueAllowed=\"X\"\n      changeMark=\"1\"\n      changeType=\"delete\"\n      reasonForUpdateRefIds=\"rfu-0004\"/>\n  <objectValue\n      valueForm=\"single\"\n      valueAllowed=\"Z\"\n      changeMark=\"1\"\n      changeType=\"delete\"\n      reasonForUpdateRefIds=\"rfu-0004\"/>\n  <objectValue\n      valueForm=\"single\"\n      valueAllowed=\"A\"\n      changeMark=\"1\"\n      changeType=\"add\"\n      reasonForUpdateRefIds=\"rfu-0004\"/>\n  <objectValue\n      valueForm=\"single\"\n      valueAllowed=\"B\"\n      changeMark=\"1\"\n      changeType=\"add\"\n      reasonForUpdateRefIds=\"rfu-0004\"/>\n  <objectValue\n      valueForm=\"single\"\n      valueAllowed=\"C\"\n      changeMark=\"1\"\n      changeType=\"add\"\n      reasonForUpdateRefIds=\"rfu-0004\"/>\n</structureObjectRule>",
+            "note": null
+          }
+        },
+        {
+          "rank": 2,
+          "text": "Delete the Layer 3 rule and inherit Layer 1.",
+          "complexity": 1,
+          "value": 4,
+          "rating": "c1|v4",
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0005",
+            "urt": "urt02",
+            "rfu_text": "Delete the Layer 3 rule and inherit Layer 1. Finding BA-0007.",
+            "change_type": "delete",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0005\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Delete the Layer 3 rule and inherit Layer 1. Finding\n    BA-0007.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule\n    id=\"A-AK-002\"\n    changeMark=\"1\"\n    changeType=\"delete\"\n    reasonForUpdateRefIds=\"rfu-0005\">\n  <objectPath\n      allowedObjectFlag=\"2\"\n      changeMark=\"1\"\n      changeType=\"delete\"\n      reasonForUpdateRefIds=\"rfu-0005\">\n    //dmCode/@learnEventCode\n  </objectPath>\n  <objectUse>Project learn events use X or Z.</objectUse>\n  <objectValue valueForm=\"single\" valueAllowed=\"X\"/>\n  <objectValue valueForm=\"single\" valueAllowed=\"Z\"/>\n</structureObjectRule>",
+            "note": null
+          }
+        }
+      ],
+      "l2_silent_evidence": {
+        "l2_issue": "004-00",
+        "l2_rules_searched": 4,
+        "related_l2_rules": []
+      }
+    },
+    {
+      "id": "BA-0008",
+      "category": "overlap",
+      "conflict_scope": null,
+      "category_export": "overlap",
+      "severity": "warning",
+      "severity_label": "Neutral",
+      "direction_type": "Partial Intersection",
+      "recommended_fix": "Candidate for rule consolidation. Delete the Layer 3 restatement, which Layer 1 already covers, or align the Layer 3 objectPath to the Layer 1 objectPath.",
+      "decision_step": "1",
+      "scope_relation": "lower_narrower",
+      "layers": [
+        "L1",
+        "L3"
+      ],
+      "pair": "L1-L3",
+      "l2_silent": true,
+      "governing_layer": "L1",
+      "inheritance_path": "L1 governs; L2 silent",
+      "violating_values": [],
+      "object": "//para/@applicRefId",
+      "rules": [
+        {
+          "layer": "L1",
+          "brex_dmc": "DMC-S1000D-A-00-00-00-00A-022A-D",
+          "brex_issue": "001-00",
+          "rule_id": "S1-AK-004",
+          "source_line": 68,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//para/@applicRefId",
+          "allowed_object_flag": "2",
+          "object_value": [],
+          "value_tailoring": [],
+          "object_use": "Reference applicability by id.",
+          "excerpt": [
+            {
+              "line": 68,
+              "text": "      <structureObjectRule id=\"S1-AK-004\">",
+              "focus": false
+            },
+            {
+              "line": 69,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//para/@applicRefId</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 70,
+              "text": "        <objectUse>Reference applicability by id.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 71,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        },
+        {
+          "layer": "L3",
+          "brex_dmc": "DMC-AQ27-A-00-00-00-00A-022A-D",
+          "brex_issue": "002-00",
+          "rule_id": "A-AK-003",
+          "source_line": 60,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//para[//dmCode/@infoCode='040']/@applicRefId",
+          "allowed_object_flag": "2",
+          "object_value": [],
+          "value_tailoring": [],
+          "object_use": "Reference applicability by id in descriptions.",
+          "excerpt": [
+            {
+              "line": 60,
+              "text": "      <structureObjectRule id=\"A-AK-003\">",
+              "focus": false
+            },
+            {
+              "line": 61,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//para[//dmCode/@infoCode='040']/@applicRefId</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 62,
+              "text": "        <objectUse>Reference applicability by id in descriptions.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 63,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        }
+      ],
+      "xpath_diff": {
+        "a": "//para/@applicRefId",
+        "b": "//para[//dmCode/@infoCode='040']/@applicRefId",
+        "equivalent_target": false
+      },
+      "stronger_rule": {
+        "layer": "L1",
+        "rule_id": "S1-AK-004"
+      },
+      "rationale": "Step 1: related paths, same flag, equal value sets. Same intent through a different objectPath; Layer 1 governs.",
+      "summary": "Layer 3 restates the Layer 1 rule for //para/@applicRefId through a different objectPath, with the same flag and values.",
+      "coa": [
+        {
+          "rank": 1,
+          "text": "Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers.",
+          "complexity": 1,
+          "value": 4,
+          "rating": "c1|v4",
+          "recommended": true,
+          "change_markup": {
+            "rfu_id": "rfu-0006",
+            "urt": "urt02",
+            "rfu_text": "Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding BA-0008.",
+            "change_type": "delete",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0006\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Merge into Layer 1: delete the Layer 3 rule, which\n    Layer 1 already covers. Finding BA-0008.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule\n    id=\"A-AK-003\"\n    changeMark=\"1\"\n    changeType=\"delete\"\n    reasonForUpdateRefIds=\"rfu-0006\">\n  <objectPath\n      allowedObjectFlag=\"2\"\n      changeMark=\"1\"\n      changeType=\"delete\"\n      reasonForUpdateRefIds=\"rfu-0006\">\n    //para[//dmCode/@infoCode='040']/@applicRefId\n  </objectPath>\n  <objectUse>\n    Reference applicability by id in descriptions.\n  </objectUse>\n</structureObjectRule>",
+            "note": null
+          }
+        },
+        {
+          "rank": 2,
+          "text": "Align the Layer 3 objectPath to the Layer 1 objectPath.",
+          "complexity": 2,
+          "value": 3,
+          "rating": "c2|v3",
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0007",
+            "urt": "urt02",
+            "rfu_text": "Align the Layer 3 objectPath to the Layer 1 objectPath. Finding BA-0008.",
+            "change_type": "modify",
+            "target_dm": "DMC-AQ27-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0007\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    Align the Layer 3 objectPath to the Layer 1\n    objectPath. Finding BA-0008.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"A-AK-003\">\n  <objectPath\n      allowedObjectFlag=\"2\"\n      changeMark=\"1\"\n      changeType=\"modify\"\n      reasonForUpdateRefIds=\"rfu-0007\">\n    //para/@applicRefId\n  </objectPath>\n  <objectUse>\n    Reference applicability by id in descriptions.\n  </objectUse>\n</structureObjectRule>",
+            "note": null
+          }
+        }
+      ],
+      "l2_silent_evidence": {
+        "l2_issue": "004-00",
+        "l2_rules_searched": 4,
+        "related_l2_rules": []
+      }
+    }
+  ]
+}

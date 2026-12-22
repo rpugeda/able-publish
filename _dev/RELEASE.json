@@ -1,0 +1,11 @@
+{
+    "app":  "Analytic BREX Layer Evaluator",
+    "short_name":  "ABLE",
+    "version":  "1.0.0",
+    "revision":  "F",
+    "status":  "Revision F guides and installer; Release-App follows the Windows build",
+    "packaged":  "2026-12-18",
+    "layout":  "able_v1.0.0",
+    "main_deliverable":  "setup_able_v1.0.0.exe",
+    "note":  "Version stamp for ABLE 1.0.0 Revision F. Default install C:\\IPS\\able. The setup does not request administrator rights. Theme fade 350 ms with slot-card lag; no switch tooltip. Shipped built-ins are the S1000D 010-00 default, the USAF BREX, and the GA-ASI BREX. Claim matrix: _dev/docs/REVISION_F.md."
+}

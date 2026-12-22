@@ -1,0 +1,1308 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://datum.suite/schemas/able.findings-1.1.json",
+  "title": "Analytic BREX Layer Evaluator findings (able.findings/1.1: seven Layers categories)",
+  "type": "object",
+  "required": [
+    "schema",
+    "run",
+    "findings"
+  ],
+  "properties": {
+    "schema": {
+      "enum": [
+        "able.findings/1",
+        "able.findings/1.1"
+      ],
+      "description": "able.findings/1 is the five-category schema. able.findings/1.1 adds the Layers categories widening and hardening (the architect, 2026-12-04 1:56 AM) and optional finding fields severity_label, direction_type, recommended_fix, decision_step, scope_relation and l2_silent_evidence. Every able.findings/1 document is valid against able.findings/1.1."
+    },
+    "run": {
+      "type": "object",
+      "required": [
+        "app",
+        "app_version",
+        "counts",
+        "generated",
+        "highest_marking",
+        "issue",
+        "layers",
+        "mode",
+        "record",
+        "revision",
+        "sample_note"
+      ],
+      "properties": {
+        "generated": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "app": {
+          "type": "string"
+        },
+        "app_version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[A-HJ-NP-Z]$"
+        },
+        "release_date": {
+          "type": "string",
+          "description": "Application release date shown under Revision in the run record."
+        },
+        "issue": {
+          "type": "string"
+        },
+        "duration_s": {
+          "type": "number"
+        },
+        "mode": {
+          "enum": [
+            "layers",
+            "iterations"
+          ]
+        },
+        "options": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "rule_kinds": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "structureObjectRule",
+                  "notationRule",
+                  "snsRules",
+                  "nonContextRule"
+                ]
+              }
+            },
+            "normalize_xpath": {
+              "type": "boolean"
+            },
+            "per_rules_context": {
+              "type": "boolean"
+            }
+          }
+        },
+        "counts": {
+          "type": "object",
+          "description": "Findings per category (Layers) or rules per change type (Iterations). The keys depend on run.mode; see the oneOf in run.allOf."
+        },
+        "pairs": {
+          "type": "object",
+          "description": "Findings per layer pair (Layers) or changed rules per step (Iterations). The keys depend on run.mode; see the oneOf in run.allOf."
+        },
+        "layers": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 3,
+          "items": {
+            "type": "object",
+            "required": [
+              "layer",
+              "dmc",
+              "issue",
+              "file",
+              "sha256",
+              "marking"
+            ],
+            "properties": {
+              "layer": {
+                "type": "string"
+              },
+              "dmc": {
+                "type": "string"
+              },
+              "issue": {
+                "type": "string"
+              },
+              "issued": {
+                "type": "string"
+              },
+              "file": {
+                "type": "string"
+              },
+              "sha256": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{64}$"
+              },
+              "marking": {
+                "type": "string",
+                "description": "Security / distribution marking carried on the source BREX data module. Placeholder text in samples."
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "record": {
+          "type": "object",
+          "required": [
+            "algorithm",
+            "canonicalization",
+            "record_hash"
+          ],
+          "properties": {
+            "algorithm": {
+              "const": "sha256"
+            },
+            "canonicalization": {
+              "const": "Canonical JSON per RFC 8785: JSON with sorted keys, no whitespace, UTF-8; hashed object = {'run': stored run object without its 'record' member, 'findings': stored findings array}"
+            },
+            "record_hash": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{64}$"
+            }
+          },
+          "additionalProperties": false
+        },
+        "aligned_or_single": {
+          "type": "integer"
+        },
+        "aligned_rules": {
+          "type": "array",
+          "description": "Optional (compatible addition). The aligned and single-layer rules: every compared rule that is in no finding. Written to the HTML, XLSX and CSV exports when 'Also list the N aligned and single-layer rules' is selected. status is 'Aligned' when the rule was paired with a rule in another layer, otherwise 'Only in L1', 'Only in L2' or 'Only in L3' (Iterations: 'Aligned').",
+          "items": {
+            "type": "object",
+            "required": [
+              "layer",
+              "brex_dmc",
+              "rule_id",
+              "source_line",
+              "rules_context",
+              "rule_kind",
+              "object_path",
+              "allowed_object_flag",
+              "object_value",
+              "value_tailoring",
+              "object_use"
+            ],
+            "properties": {
+              "layer": {
+                "enum": [
+                  "L1",
+                  "L2",
+                  "L3",
+                  "A",
+                  "B",
+                  "C"
+                ]
+              },
+              "brex_dmc": {
+                "type": "string"
+              },
+              "brex_issue": {
+                "type": "string",
+                "pattern": "^\\d{3}-\\d{2}$"
+              },
+              "rule_id": {
+                "type": "string",
+                "description": "The @id of the rule element in the BREX, if present; otherwise the XPath of the rule element."
+              },
+              "source_line": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "rules_context": {
+                "type": "string"
+              },
+              "rule_kind": {
+                "enum": [
+                  "structureObjectRule",
+                  "notationRule",
+                  "snsRules",
+                  "nonContextRule"
+                ]
+              },
+              "object_path": {
+                "type": "string"
+              },
+              "allowed_object_flag": {
+                "enum": [
+                  "0",
+                  "1",
+                  "2"
+                ]
+              },
+              "object_value": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "value_tailoring": {
+                "type": "array",
+                "description": "valueTailoring of each objectValue as written in the BREX, in the same order as object_value: restrictable, lexical, closed, or omitted when the attribute is not written. The S1000D 4.1 schema default for an omitted attribute is closed, but ABLE records it as omitted and does not treat it as a closed catalog for the additive test (Developer Guide 6.7). Empty when the rule has no objectValue.",
+                "items": {
+                  "enum": [
+                    "restrictable",
+                    "lexical",
+                    "closed",
+                    "omitted"
+                  ]
+                }
+              },
+              "object_use": {
+                "type": "string"
+              },
+              "excerpt": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "line",
+                    "text"
+                  ],
+                  "properties": {
+                    "line": {
+                      "type": "integer"
+                    },
+                    "text": {
+                      "type": "string"
+                    },
+                    "focus": {
+                      "type": "boolean"
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "status": {
+                "enum": [
+                  "Aligned",
+                  "Only in L1",
+                  "Only in L2",
+                  "Only in L3",
+                  "Only in A",
+                  "Only in B",
+                  "Only in C"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "highest_marking": {
+          "type": "string",
+          "description": "The most restrictive marking of the compared inputs; repeated in every export (HTML header and footer, XLSX Run sheet, CSV column, JSON run)."
+        },
+        "sample_note": {
+          "type": "string",
+          "description": "Discloses when an export holds only part of the run, e.g. 'Sample: 11 of 128 findings are included in this file.'"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "oneOf": [
+            {
+              "properties": {
+                "mode": {
+                  "const": "layers"
+                },
+                "counts": {
+                  "$ref": "#/$defs/counts_layers"
+                },
+                "pairs": {
+                  "$ref": "#/$defs/pairs_layers"
+                }
+              },
+              "required": [
+                "mode"
+              ]
+            },
+            {
+              "properties": {
+                "mode": {
+                  "const": "iterations"
+                },
+                "counts": {
+                  "$ref": "#/$defs/counts_iterations"
+                },
+                "pairs": {
+                  "$ref": "#/$defs/pairs_iterations"
+                }
+              },
+              "required": [
+                "mode"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "category",
+          "severity",
+          "layers",
+          "object",
+          "rules",
+          "stronger_rule",
+          "rationale",
+          "summary",
+          "coa",
+          "governing_layer",
+          "inheritance_path",
+          "l2_silent"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "(BA|IT)-\\d{4}$",
+            "description": "Stable within one report; cross-reference key between GUI, HTML, XLSX, CSV and JSON."
+          },
+          "category": {
+            "enum": [
+              "conflict",
+              "loosening",
+              "widening",
+              "hardening",
+              "narrowing",
+              "overlap",
+              "duplicate",
+              "added",
+              "removed",
+              "tightened",
+              "relaxed",
+              "moved"
+            ]
+          },
+          "severity": {
+            "enum": [
+              "error",
+              "warning",
+              "info"
+            ]
+          },
+          "layers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 1,
+            "maxItems": 3
+          },
+          "pair": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string"
+          },
+          "rules": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 3,
+            "items": {
+              "type": "object",
+              "required": [
+                "layer",
+                "brex_dmc",
+                "rule_id",
+                "source_line",
+                "rules_context",
+                "rule_kind",
+                "object_path",
+                "allowed_object_flag",
+                "object_value",
+                "value_tailoring",
+                "object_use"
+              ],
+              "properties": {
+                "layer": {
+                  "enum": [
+                    "L1",
+                    "L2",
+                    "L3",
+                    "A",
+                    "B",
+                    "C"
+                  ]
+                },
+                "brex_dmc": {
+                  "type": "string"
+                },
+                "brex_issue": {
+                  "type": "string",
+                  "pattern": "^\\d{3}-\\d{2}$"
+                },
+                "rule_id": {
+                  "type": "string",
+                  "description": "The @id of the rule element in the BREX, if present; otherwise the XPath of the rule element."
+                },
+                "source_line": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "rules_context": {
+                  "type": "string"
+                },
+                "rule_kind": {
+                  "enum": [
+                    "structureObjectRule",
+                    "notationRule",
+                    "snsRules",
+                    "nonContextRule"
+                  ]
+                },
+                "object_path": {
+                  "type": "string"
+                },
+                "allowed_object_flag": {
+                  "enum": [
+                    "0",
+                    "1",
+                    "2"
+                  ]
+                },
+                "object_value": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "value_tailoring": {
+                  "type": "array",
+                  "description": "valueTailoring of each objectValue as written in the BREX, in the same order as object_value: restrictable, lexical, closed, or omitted when the attribute is not written. The S1000D 4.1 schema default for an omitted attribute is closed, but ABLE records it as omitted and does not treat it as a closed catalog for the additive test (Developer Guide 6.7). Empty when the rule has no objectValue.",
+                  "items": {
+                    "enum": [
+                      "restrictable",
+                      "lexical",
+                      "closed",
+                      "omitted"
+                    ]
+                  }
+                },
+                "object_use": {
+                  "type": "string"
+                },
+                "excerpt": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": [
+                      "line",
+                      "text"
+                    ],
+                    "properties": {
+                      "line": {
+                        "type": "integer"
+                      },
+                      "text": {
+                        "type": "string"
+                      },
+                      "focus": {
+                        "type": "boolean"
+                      }
+                    },
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "xpath_diff": {
+            "type": "object",
+            "properties": {
+              "a": {
+                "type": "string"
+              },
+              "b": {
+                "type": "string"
+              },
+              "equivalent_target": {
+                "type": "boolean"
+              }
+            },
+            "additionalProperties": false
+          },
+          "stronger_rule": {
+            "description": "The more restrictive rule within what the governing (upper) layer allows. The string 'Equal' for Duplicate; an object naming the layer and rule otherwise; null only if not applicable.",
+            "oneOf": [
+              {
+                "type": "object",
+                "required": [
+                  "layer"
+                ],
+                "properties": {
+                  "layer": {
+                    "enum": [
+                      "L1",
+                      "L2",
+                      "L3",
+                      "A",
+                      "B",
+                      "C"
+                    ]
+                  },
+                  "rule_id": {
+                    "type": "string"
+                  }
+                },
+                "additionalProperties": false
+              },
+              {
+                "const": "Equal"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "rationale": {
+            "type": "string",
+            "description": "One line: why the stronger rule is stronger."
+          },
+          "summary": {
+            "type": "string"
+          },
+          "coa": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "rank",
+                "text",
+                "complexity",
+                "value",
+                "rating",
+                "recommended",
+                "change_markup"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "rank": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "complexity": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "value": {
+                  "type": "integer",
+                  "minimum": 1,
+                  "maximum": 5
+                },
+                "rating": {
+                  "type": "string",
+                  "pattern": "^c[1-5]\\|v[1-5]$"
+                },
+                "recommended": {
+                  "type": "boolean",
+                  "description": "true on exactly one COA when the finding has 2 or more COAs; false on all COAs when it has 1."
+                },
+                "change_markup": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "rfu_id",
+                    "urt",
+                    "rfu_text",
+                    "change_type",
+                    "target_dm",
+                    "markup_snippet",
+                    "note"
+                  ],
+                  "description": "S1000D Issue 4.1 change markup for this COA (the architect, 2026-12-03 1:35 PM). rfu_id is unique within target_dm. All fields are null when the COA changes nothing; note then says why. changeMark is \"1\" for add, modify and delete. When a COA deletes a rule, the structureObjectRule and its required child objectPath are both tagged out with changeMark=\"1\" changeType=\"delete\" and the same reasonForUpdateRefIds; optional children (objectValue, objectUse) are left as they are (the architect, 2026-12-03 2:00 PM).",
+                  "properties": {
+                    "rfu_id": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "pattern": "^rfu-[0-9]{4}$",
+                      "description": "id of the reasonForUpdate added to dmStatus of target_dm."
+                    },
+                    "urt": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "enum": [
+                        "urt02",
+                        "urt04",
+                        "urt05",
+                        "urt51",
+                        "urt52",
+                        "urt53",
+                        "urt54",
+                        "urt55",
+                        "urt56",
+                        "urt57",
+                        "urt58",
+                        "urt59",
+                        "urt60",
+                        "urt61",
+                        "urt62",
+                        "urt63",
+                        "urt64",
+                        "urt65",
+                        "urt66",
+                        "urt67",
+                        "urt68",
+                        "urt69",
+                        "urt70",
+                        "urt71",
+                        "urt72",
+                        "urt73",
+                        "urt74",
+                        "urt75",
+                        "urt76",
+                        "urt77",
+                        "urt78",
+                        "urt79",
+                        "urt80",
+                        "urt81",
+                        "urt82",
+                        "urt83",
+                        "urt84",
+                        "urt85",
+                        "urt86",
+                        "urt87",
+                        "urt88",
+                        "urt89",
+                        "urt90",
+                        "urt91",
+                        "urt92",
+                        "urt93",
+                        "urt94",
+                        "urt95",
+                        "urt96",
+                        "urt97",
+                        "urt98",
+                        "urt99",
+                        null
+                      ],
+                      "description": "updateReasonType on that reasonForUpdate. Permitted values are urt02, urt04, urt05, and urt51 through urt99. ABLE writes urt02 with updateHighlight 1 for every change."
+                    },
+                    "rfu_text": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Text of the simplePara inside reasonForUpdate."
+                    },
+                    "change_type": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "changeType of the marked elements in markup_snippet, in snippet order, joined with '+' when more than one kind is marked (a value swap that deletes X and Z and adds A to E reads 'delete+add'). A whole-rule deletion reads 'delete' (rule and objectPath both 0/delete).",
+                      "pattern": "^(add|modify|delete)(\\+(add|modify|delete))*$"
+                    },
+                    "target_dm": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "DMC of the BREX data module the COA changes."
+                    },
+                    "markup_snippet": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Copyable XML: the reasonForUpdate declaration and the changed element with changeMark, changeType and reasonForUpdateRefIds. Lines break only between attributes."
+                    },
+                    "note": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  }
+                }
+              }
+            },
+            "description": "Courses of action, ranked. Exactly one COA has recommended=true when there are 2 or more COAs; a single-COA finding marks none (schema-enforced with contains/minContains/maxContains)."
+          },
+          "conflict_scope": {
+            "enum": [
+              "full",
+              "partial",
+              null
+            ],
+            "description": "Only for category conflict."
+          },
+          "category_export": {
+            "enum": [
+              "conflict_full",
+              "conflict_partial",
+              "loosening",
+              "widening",
+              "hardening",
+              "narrowing",
+              "overlap",
+              "duplicate",
+              "added",
+              "removed",
+              "tightened",
+              "relaxed",
+              "moved"
+            ],
+            "description": "Flat export value; one of the five categories (conflict split full/partial) or an iteration change."
+          },
+          "governing_layer": {
+            "enum": [
+              "L1",
+              "L2",
+              "L3",
+              "A",
+              "B"
+            ],
+            "description": "The upper layer of the compared pair. A lower-layer BREX may only define or add to an upper-layer rule, never override it."
+          },
+          "inheritance_path": {
+            "type": "string",
+            "description": "e.g. 'L2 governs' or 'L1 governs; L2 silent'."
+          },
+          "l2_silent": {
+            "type": "boolean",
+            "description": "true when an L1-L3 pair is compared directly because L2 does not specify the rule."
+          },
+          "violating_values": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Values the lower layer adds beyond the governing layer's allowed set (partial Conflict, Loosening)."
+          },
+          "change_types": {
+            "type": "array",
+            "description": "Iterations mode only. Every change type that applies to the rule, in decision-order of DG 7.2. category and category_export must equal the first entry. A rule with two change types is counted once in run.counts, under the first entry. Design 3:34 AM: a path-scope change (Widening, 1W/3W) is Moved, not Relaxed; when the flag or values also changed, change_types lists [\"moved\", \"tightened\"] or [\"moved\", \"relaxed\"]. step_changes lists the change types of each issue step (A to B, B to C) for the row. Design 3:53 AM: Iterations change types are Added, Removed, Tightened, Relaxed and Moved.",
+            "oneOf": [
+              {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1,
+                "items": {
+                  "enum": [
+                    "added",
+                    "removed",
+                    "tightened",
+                    "relaxed",
+                    "moved"
+                  ]
+                },
+                "uniqueItems": true
+              },
+              {
+                "const": [
+                  "moved",
+                  "tightened"
+                ]
+              },
+              {
+                "const": [
+                  "moved",
+                  "relaxed"
+                ]
+              }
+            ]
+          },
+          "severity_label": {
+            "enum": [
+              "Critical",
+              "Warning",
+              "Warning / Info",
+              "Info / Positive",
+              "Neutral",
+              "Low / Cleanup"
+            ],
+            "description": "Display severity label (the architect's t52u seven-category map). The stored severity (error, warning, info) is unchanged."
+          },
+          "direction_type": {
+            "enum": [
+              "Mutually Exclusive",
+              "Governance Weakening",
+              "Scope Expansion",
+              "Governance Strengthening",
+              "Scope Restriction",
+              "Partial Intersection",
+              "1:1 Redundancy"
+            ],
+            "description": "Direction type from the developer's t52u seven-category map."
+          },
+          "recommended_fix": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Recommended-fix text for the category, with the layer names filled in."
+          },
+          "decision_step": {
+            "type": "string",
+            "description": "Decision-order step that classified the pair: 1, 1W, 2, 3, 3W, 3H, 4, 5, 6, 7 or 8 (CATEGORY_RULES.md)."
+          },
+          "scope_relation": {
+            "enum": [
+              "lower_broader",
+              "lower_narrower",
+              "equal",
+              "incomparable"
+            ],
+            "description": "Structural scope relation of the lower objectPath to the upper objectPath."
+          },
+          "l2_silent_evidence": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "l2_issue": {
+                "type": "string"
+              },
+              "l2_rules_searched": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "related_l2_rules": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "For an L1-L3 finding: the Layer 2 issue searched, the number of Layer 2 rules searched and any related Layer 2 rules."
+          },
+          "step_changes": {
+            "type": "array",
+            "description": "Iterations mode only. One entry per issue step in which this row changed, oldest first. A rule added in B and moved in C lists [{step: A-B, change_types: [added]}, {step: B-C, change_types: [moved]}].",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "step",
+                "change_types"
+              ],
+              "properties": {
+                "step": {
+                  "type": "string",
+                  "enum": [
+                    "A-B",
+                    "B-C"
+                  ]
+                },
+                "change_types": {
+                  "type": "array",
+                  "minItems": 1,
+                  "items": {
+                    "enum": [
+                      "added",
+                      "removed",
+                      "tightened",
+                      "relaxed",
+                      "moved"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "coa": {
+                  "minItems": 2
+                }
+              },
+              "required": [
+                "coa"
+              ]
+            },
+            "then": {
+              "properties": {
+                "coa": {
+                  "contains": {
+                    "type": "object",
+                    "properties": {
+                      "recommended": {
+                        "const": true
+                      }
+                    },
+                    "required": [
+                      "recommended"
+                    ]
+                  },
+                  "minContains": 1,
+                  "maxContains": 1
+                }
+              }
+            },
+            "else": {
+              "properties": {
+                "coa": {
+                  "items": {
+                    "properties": {
+                      "recommended": {
+                        "const": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$defs": {
+    "counts_layers": {
+      "type": "object",
+      "description": "Layers mode: findings per category. Only these eight keys are allowed (six in able.findings/1).",
+      "properties": {
+        "conflict_full": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "conflict_partial": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "loosening": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "narrowing": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "overlap": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "duplicate": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "widening": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "hardening": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "pairs_layers": {
+      "type": "object",
+      "description": "Layers mode: findings per layer pair. Only these three keys are allowed.",
+      "properties": {
+        "L1-L2": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "L1-L3 (L2 silent)": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "L2-L3": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "counts_iterations": {
+      "type": "object",
+      "description": "Iterations mode: rules per change type. Only these five keys are allowed.",
+      "properties": {
+        "added": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "removed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "tightened": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "relaxed": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "moved": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    },
+    "pairs_iterations": {
+      "type": "object",
+      "description": "Iterations mode: changed rules per step between consecutive issues (A to B, and B to C when three issues are compared). Only these keys are allowed.",
+      "properties": {
+        "A-B": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "B-C": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "run": {
+            "properties": {
+              "mode": {
+                "const": "layers"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          }
+        },
+        "required": [
+          "run"
+        ]
+      },
+      "then": {
+        "properties": {
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "enum": [
+                    "conflict",
+                    "loosening",
+                    "widening",
+                    "hardening",
+                    "narrowing",
+                    "overlap",
+                    "duplicate"
+                  ]
+                },
+                "category_export": {
+                  "enum": [
+                    "conflict_full",
+                    "conflict_partial",
+                    "loosening",
+                    "widening",
+                    "hardening",
+                    "narrowing",
+                    "overlap",
+                    "duplicate"
+                  ]
+                }
+              },
+              "not": {
+                "required": [
+                  "change_types"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "run": {
+            "properties": {
+              "mode": {
+                "const": "iterations"
+              }
+            },
+            "required": [
+              "mode"
+            ]
+          }
+        },
+        "required": [
+          "run"
+        ]
+      },
+      "then": {
+        "properties": {
+          "findings": {
+            "items": {
+              "properties": {
+                "category": {
+                  "enum": [
+                    "added",
+                    "removed",
+                    "tightened",
+                    "relaxed",
+                    "moved"
+                  ]
+                },
+                "category_export": {
+                  "enum": [
+                    "added",
+                    "removed",
+                    "tightened",
+                    "relaxed",
+                    "moved"
+                  ]
+                }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "required": [
+                      "change_types"
+                    ],
+                    "properties": {
+                      "change_types": {
+                        "prefixItems": [
+                          {
+                            "const": "added"
+                          }
+                        ],
+                        "minItems": 1
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "category": {
+                        "const": "added"
+                      },
+                      "category_export": {
+                        "const": "added"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "change_types"
+                    ],
+                    "properties": {
+                      "change_types": {
+                        "prefixItems": [
+                          {
+                            "const": "removed"
+                          }
+                        ],
+                        "minItems": 1
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "category": {
+                        "const": "removed"
+                      },
+                      "category_export": {
+                        "const": "removed"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "change_types"
+                    ],
+                    "properties": {
+                      "change_types": {
+                        "prefixItems": [
+                          {
+                            "const": "tightened"
+                          }
+                        ],
+                        "minItems": 1
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "category": {
+                        "const": "tightened"
+                      },
+                      "category_export": {
+                        "const": "tightened"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "change_types"
+                    ],
+                    "properties": {
+                      "change_types": {
+                        "prefixItems": [
+                          {
+                            "const": "relaxed"
+                          }
+                        ],
+                        "minItems": 1
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "category": {
+                        "const": "relaxed"
+                      },
+                      "category_export": {
+                        "const": "relaxed"
+                      }
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "required": [
+                      "change_types"
+                    ],
+                    "properties": {
+                      "change_types": {
+                        "prefixItems": [
+                          {
+                            "const": "moved"
+                          }
+                        ],
+                        "minItems": 1
+                      }
+                    }
+                  },
+                  "then": {
+                    "properties": {
+                      "category": {
+                        "const": "moved"
+                      },
+                      "category_export": {
+                        "const": "moved"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

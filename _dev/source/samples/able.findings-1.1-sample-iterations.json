@@ -1,0 +1,716 @@
+{
+  "schema": "able.findings/1.1",
+  "run": {
+    "generated": "2026-12-04T02:58:51-08:00",
+    "app": "Analytic BREX Layer Evaluator",
+    "app_version": "1.0.0",
+    "revision": "A",
+    "issue": "S1000D Issue 4.1.A",
+    "duration_s": 0.004,
+    "options": {
+      "rule_kinds": [
+        "structureObjectRule"
+      ],
+      "normalize_xpath": true,
+      "per_rules_context": true
+    },
+    "mode": "iterations",
+    "layers": [
+      {
+        "layer": "A",
+        "dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+        "issue": "004-00",
+        "issued": "2026-12-03",
+        "file": "/workspace/bae-pack/app/tests/fixtures/iterations/A.XML",
+        "sha256": "aa8d7bfcbac31151d84d53bae90e4388acea69dd0d23536d9b4bf267922bcb8b",
+        "marking": "securityClassification=01"
+      },
+      {
+        "layer": "B",
+        "dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+        "issue": "005-00",
+        "issued": "2026-12-03",
+        "file": "/workspace/bae-pack/app/tests/fixtures/iterations/B.XML",
+        "sha256": "b9e9af41d6e1d26bf1fe55a6e81da7b033d06d36e6884dfa2554be4a095d2eb3",
+        "marking": "securityClassification=01"
+      },
+      {
+        "layer": "C",
+        "dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+        "issue": "006-00",
+        "issued": "2026-12-03",
+        "file": "/workspace/bae-pack/app/tests/fixtures/iterations/C.XML",
+        "sha256": "37cdc8e3b344fa5058c7aa07d56749856059e98813e47a18398900201c917fc9",
+        "marking": "securityClassification=01"
+      }
+    ],
+    "highest_marking": "securityClassification=01",
+    "counts": {
+      "added": 0,
+      "removed": 1,
+      "tightened": 1,
+      "relaxed": 1,
+      "moved": 1
+    },
+    "pairs": {
+      "A-B": 4,
+      "B-C": 1
+    },
+    "aligned_or_single": 1,
+    "sample_note": "",
+    "aligned_rules": [
+      {
+        "layer": "A",
+        "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+        "brex_issue": "004-00",
+        "rule_id": "R-AK-001",
+        "source_line": 48,
+        "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+        "rule_kind": "structureObjectRule",
+        "object_path": "//@securityClassification",
+        "allowed_object_flag": "2",
+        "object_value": [
+          "01",
+          "03"
+        ],
+        "value_tailoring": [
+          "omitted",
+          "omitted"
+        ],
+        "object_use": "Classify 01 or 03.",
+        "status": "Aligned"
+      },
+      {
+        "layer": "B",
+        "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+        "brex_issue": "005-00",
+        "rule_id": "R-AK-001",
+        "source_line": 48,
+        "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+        "rule_kind": "structureObjectRule",
+        "object_path": "//@securityClassification",
+        "allowed_object_flag": "2",
+        "object_value": [
+          "01",
+          "03"
+        ],
+        "value_tailoring": [
+          "omitted",
+          "omitted"
+        ],
+        "object_use": "Security classification 01 or 03 only.",
+        "status": "Aligned"
+      },
+      {
+        "layer": "C",
+        "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+        "brex_issue": "006-00",
+        "rule_id": "R-AK-001",
+        "source_line": 48,
+        "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+        "rule_kind": "structureObjectRule",
+        "object_path": "//@securityClassification",
+        "allowed_object_flag": "2",
+        "object_value": [
+          "01",
+          "03"
+        ],
+        "value_tailoring": [
+          "omitted",
+          "omitted"
+        ],
+        "object_use": "Security classification 01 or 03 only.",
+        "status": "Aligned"
+      }
+    ],
+    "record": {
+      "algorithm": "sha256",
+      "canonicalization": "Canonical JSON per RFC 8785: JSON with sorted keys, no whitespace, UTF-8; hashed object = {'run': stored run object without its 'record' member, 'findings': stored findings array}",
+      "record_hash": "2fbd1be530532b496c65f274ddc56f480cb66d418713f109199453754f85f7d3"
+    }
+  },
+  "findings": [
+    {
+      "id": "IT-0001",
+      "category": "tightened",
+      "category_export": "tightened",
+      "change_types": [
+        "tightened"
+      ],
+      "severity": "info",
+      "layers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "pair": "A-B",
+      "l2_silent": false,
+      "governing_layer": "A",
+      "inheritance_path": "Iteration A 004-00 is the older issue",
+      "violating_values": [],
+      "object": "//emphasis/@emphasisType",
+      "rules": [
+        {
+          "layer": "A",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "004-00",
+          "rule_id": "R-AK-002",
+          "source_line": 54,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//emphasis/@emphasisType",
+          "allowed_object_flag": "2",
+          "object_value": [
+            "em01",
+            "em02"
+          ],
+          "value_tailoring": [
+            "omitted",
+            "omitted"
+          ],
+          "object_use": "Use em01 or em02.",
+          "excerpt": [
+            {
+              "line": 54,
+              "text": "      <structureObjectRule id=\"R-AK-002\">",
+              "focus": false
+            },
+            {
+              "line": 55,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//emphasis/@emphasisType</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 56,
+              "text": "        <objectUse>Use em01 or em02.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 57,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"em01\"/>",
+              "focus": false
+            },
+            {
+              "line": 58,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"em02\"/>",
+              "focus": false
+            },
+            {
+              "line": 59,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        },
+        {
+          "layer": "B",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "005-00",
+          "rule_id": "R-AK-002",
+          "source_line": 54,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//emphasis/@emphasisType",
+          "allowed_object_flag": "2",
+          "object_value": [
+            "em01"
+          ],
+          "value_tailoring": [
+            "omitted"
+          ],
+          "object_use": "Use em01 or em02.",
+          "excerpt": [
+            {
+              "line": 54,
+              "text": "      <structureObjectRule id=\"R-AK-002\">",
+              "focus": false
+            },
+            {
+              "line": 55,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//emphasis/@emphasisType</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 56,
+              "text": "        <objectUse>Use em01 or em02.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 57,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"em01\"/>",
+              "focus": false
+            },
+            {
+              "line": 58,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        },
+        {
+          "layer": "C",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "006-00",
+          "rule_id": "R-AK-002",
+          "source_line": 54,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//emphasis/@emphasisType",
+          "allowed_object_flag": "2",
+          "object_value": [
+            "em01"
+          ],
+          "value_tailoring": [
+            "omitted"
+          ],
+          "object_use": "Use em01 or em02.",
+          "excerpt": [
+            {
+              "line": 54,
+              "text": "      <structureObjectRule id=\"R-AK-002\">",
+              "focus": false
+            },
+            {
+              "line": 55,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//emphasis/@emphasisType</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 56,
+              "text": "        <objectUse>Use em01 or em02.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 57,
+              "text": "        <objectValue valueForm=\"single\" valueAllowed=\"em01\"/>",
+              "focus": false
+            },
+            {
+              "line": 58,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        }
+      ],
+      "xpath_diff": {
+        "a": "//emphasis/@emphasisType",
+        "b": "//emphasis/@emphasisType",
+        "equivalent_target": true
+      },
+      "stronger_rule": null,
+      "rationale": "DG 7.2: Tightened.",
+      "summary": "Tightened from Iteration A (004-00) to Iteration B (005-00): values em01|em02 to em01.",
+      "coa": [
+        {
+          "rank": 1,
+          "text": "No change needed if the tightening is intentional.",
+          "complexity": 1,
+          "value": 1,
+          "rating": "c1|v1",
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": null,
+            "urt": null,
+            "rfu_text": null,
+            "change_type": null,
+            "target_dm": null,
+            "markup_snippet": null,
+            "note": "No change to the BREX, so no change markup is written."
+          }
+        }
+      ]
+    },
+    {
+      "id": "IT-0002",
+      "category": "relaxed",
+      "category_export": "relaxed",
+      "change_types": [
+        "relaxed"
+      ],
+      "severity": "warning",
+      "layers": [
+        "A",
+        "B",
+        "C"
+      ],
+      "pair": "A-B",
+      "l2_silent": false,
+      "governing_layer": "A",
+      "inheritance_path": "Iteration A 004-00 is the older issue",
+      "violating_values": [],
+      "object": "//qualityAssurance/unverified",
+      "rules": [
+        {
+          "layer": "A",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "004-00",
+          "rule_id": "R-AK-004",
+          "source_line": 64,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//qualityAssurance/unverified",
+          "allowed_object_flag": "0",
+          "object_value": [],
+          "value_tailoring": [],
+          "object_use": "Do not release unverified DMs.",
+          "excerpt": [
+            {
+              "line": 64,
+              "text": "      <structureObjectRule id=\"R-AK-004\">",
+              "focus": false
+            },
+            {
+              "line": 65,
+              "text": "        <objectPath allowedObjectFlag=\"0\">//qualityAssurance/unverified</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 66,
+              "text": "        <objectUse>Do not release unverified DMs.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 67,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        },
+        {
+          "layer": "B",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "005-00",
+          "rule_id": "R-AK-004",
+          "source_line": 59,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//qualityAssurance/unverified",
+          "allowed_object_flag": "2",
+          "object_value": [],
+          "value_tailoring": [],
+          "object_use": "Do not release unverified DMs.",
+          "excerpt": [
+            {
+              "line": 59,
+              "text": "      <structureObjectRule id=\"R-AK-004\">",
+              "focus": false
+            },
+            {
+              "line": 60,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//qualityAssurance/unverified</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 61,
+              "text": "        <objectUse>Do not release unverified DMs.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 62,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        },
+        {
+          "layer": "C",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "006-00",
+          "rule_id": "R-AK-004",
+          "source_line": 59,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//qualityAssurance/unverified",
+          "allowed_object_flag": "2",
+          "object_value": [],
+          "value_tailoring": [],
+          "object_use": "Do not release unverified DMs.",
+          "excerpt": [
+            {
+              "line": 59,
+              "text": "      <structureObjectRule id=\"R-AK-004\">",
+              "focus": false
+            },
+            {
+              "line": 60,
+              "text": "        <objectPath allowedObjectFlag=\"2\">//qualityAssurance/unverified</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 61,
+              "text": "        <objectUse>Do not release unverified DMs.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 62,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        }
+      ],
+      "xpath_diff": {
+        "a": "//qualityAssurance/unverified",
+        "b": "//qualityAssurance/unverified",
+        "equivalent_target": true
+      },
+      "stronger_rule": null,
+      "rationale": "DG 7.2: Relaxed.",
+      "summary": "Relaxed from Iteration A (004-00) to Iteration B (005-00): allowedObjectFlag 0 to 2.",
+      "coa": [
+        {
+          "rank": 1,
+          "text": "Confirm with the BREX owner that the relaxation in the issue 005-00 was intended.",
+          "complexity": 1,
+          "value": 5,
+          "rating": "c1|v5",
+          "recommended": true,
+          "change_markup": {
+            "rfu_id": null,
+            "urt": null,
+            "rfu_text": null,
+            "change_type": null,
+            "target_dm": null,
+            "markup_snippet": null,
+            "note": "No change to the BREX, so no change markup is written."
+          }
+        },
+        {
+          "rank": 1,
+          "text": "If it was not intended, restore the issue 004-00 constraint in the issue 005-00.",
+          "complexity": 2,
+          "value": 4,
+          "rating": "c2|v4",
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": "rfu-0001",
+            "urt": "urt02",
+            "rfu_text": "If it was not intended, restore the issue 004-00 constraint in the issue 005-00. Finding IT-0002.",
+            "change_type": "modify",
+            "target_dm": "DMC-RONIN-A-00-00-00-00A-022A-D",
+            "markup_snippet": "<!-- 1. dmStatus: add to this BREX -->\n<reasonForUpdate\n    id=\"rfu-0001\"\n    updateReasonType=\"urt02\"\n    updateHighlight=\"1\">\n  <simplePara>\n    If it was not intended, restore the issue 004-00\n    constraint in the issue 005-00. Finding IT-0002.\n  </simplePara>\n</reasonForUpdate>\n<!-- 2. Changed element in the same BREX -->\n<structureObjectRule id=\"R-AK-004\">\n  <objectPath\n      allowedObjectFlag=\"0\"\n      changeMark=\"1\"\n      changeType=\"modify\"\n      reasonForUpdateRefIds=\"rfu-0001\">\n    //qualityAssurance/unverified\n  </objectPath>\n  <objectUse>Do not release unverified DMs.</objectUse>\n</structureObjectRule>",
+            "note": null
+          }
+        }
+      ]
+    },
+    {
+      "id": "IT-0003",
+      "category": "removed",
+      "category_export": "removed",
+      "change_types": [
+        "removed"
+      ],
+      "severity": "warning",
+      "layers": [
+        "A"
+      ],
+      "pair": "A-B",
+      "l2_silent": false,
+      "governing_layer": "A",
+      "inheritance_path": "Iteration A 004-00 is the older issue",
+      "violating_values": [],
+      "object": "//@noteType",
+      "rules": [
+        {
+          "layer": "A",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "004-00",
+          "rule_id": "R-AK-003",
+          "source_line": 60,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//@noteType",
+          "allowed_object_flag": "0",
+          "object_value": [],
+          "value_tailoring": [],
+          "object_use": "Do not use noteType.",
+          "excerpt": [
+            {
+              "line": 60,
+              "text": "      <structureObjectRule id=\"R-AK-003\">",
+              "focus": false
+            },
+            {
+              "line": 61,
+              "text": "        <objectPath allowedObjectFlag=\"0\">//@noteType</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 62,
+              "text": "        <objectUse>Do not use noteType.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 63,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        }
+      ],
+      "xpath_diff": {
+        "a": "//@noteType",
+        "b": "//@noteType",
+        "equivalent_target": true
+      },
+      "stronger_rule": null,
+      "rationale": "DG 7.2: Removed.",
+      "summary": "Rule present in Iteration A (004-00) only.",
+      "coa": [
+        {
+          "rank": 1,
+          "text": "Confirm with the BREX owner that removing this rule in the issue 005-00 was intended.",
+          "complexity": 1,
+          "value": 4,
+          "rating": "c1|v4",
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": null,
+            "urt": null,
+            "rfu_text": null,
+            "change_type": null,
+            "target_dm": null,
+            "markup_snippet": null,
+            "note": "No change to the BREX, so no change markup is written."
+          }
+        }
+      ]
+    },
+    {
+      "id": "IT-0004",
+      "category": "moved",
+      "category_export": "moved",
+      "change_types": [
+        "moved"
+      ],
+      "severity": "info",
+      "layers": [
+        "B",
+        "C"
+      ],
+      "pair": "B-C",
+      "l2_silent": false,
+      "governing_layer": "B",
+      "inheritance_path": "Iteration B 005-00 is the older issue",
+      "violating_values": [],
+      "object": "//caution/@cautionType",
+      "rules": [
+        {
+          "layer": "B",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "005-00",
+          "rule_id": "R-AK-005",
+          "source_line": 63,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//@cautionType",
+          "allowed_object_flag": "1",
+          "object_value": [],
+          "value_tailoring": [],
+          "object_use": "Use cautionType on every caution.",
+          "excerpt": [
+            {
+              "line": 63,
+              "text": "      <structureObjectRule id=\"R-AK-005\">",
+              "focus": false
+            },
+            {
+              "line": 64,
+              "text": "        <objectPath allowedObjectFlag=\"1\">//@cautionType</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 65,
+              "text": "        <objectUse>Use cautionType on every caution.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 66,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        },
+        {
+          "layer": "C",
+          "brex_dmc": "DMC-RONIN-A-00-00-00-00A-022A-D",
+          "brex_issue": "006-00",
+          "rule_id": "R-AK-005",
+          "source_line": 63,
+          "rules_context": "http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd",
+          "rule_kind": "structureObjectRule",
+          "object_path": "//caution/@cautionType",
+          "allowed_object_flag": "1",
+          "object_value": [],
+          "value_tailoring": [],
+          "object_use": "Use cautionType on every caution.",
+          "excerpt": [
+            {
+              "line": 63,
+              "text": "      <structureObjectRule id=\"R-AK-005\">",
+              "focus": false
+            },
+            {
+              "line": 64,
+              "text": "        <objectPath allowedObjectFlag=\"1\">//caution/@cautionType</objectPath>",
+              "focus": true
+            },
+            {
+              "line": 65,
+              "text": "        <objectUse>Use cautionType on every caution.</objectUse>",
+              "focus": false
+            },
+            {
+              "line": 66,
+              "text": "      </structureObjectRule>",
+              "focus": false
+            }
+          ]
+        }
+      ],
+      "xpath_diff": {
+        "a": "//@cautionType",
+        "b": "//caution/@cautionType",
+        "equivalent_target": false
+      },
+      "stronger_rule": null,
+      "rationale": "DG 7.2: Moved.",
+      "summary": "Moved from Iteration B (005-00) to Iteration C (006-00): objectPath //@cautionType to //caution/@cautionType.",
+      "coa": [
+        {
+          "rank": 1,
+          "text": "Check that the moved objectPath in the issue 006-00 still addresses the intended nodes.",
+          "complexity": 1,
+          "value": 3,
+          "rating": "c1|v3",
+          "recommended": false,
+          "change_markup": {
+            "rfu_id": null,
+            "urt": null,
+            "rfu_text": null,
+            "change_type": null,
+            "target_dm": null,
+            "markup_snippet": null,
+            "note": "No change to the BREX, so no change markup is written."
+          }
+        }
+      ],
+      "step_changes": [
+        {
+          "step": "A-B",
+          "change_types": [
+            "added"
+          ]
+        },
+        {
+          "step": "B-C",
+          "change_types": [
+            "moved"
+          ]
+        }
+      ]
+    }
+  ]
+}

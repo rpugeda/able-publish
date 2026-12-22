@@ -1,0 +1,1256 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE dmodule>
+<dmodule xmlns:dc="http://www.purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.s1000d.org/S1000D_4-1-A/xml_schema_flat/brex.xsd">
+<identAndStatusSection>
+<dmAddress>
+<dmIdent>
+<dmCode assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D" modelIdentCode="USAF" subSubSystemCode="0" subSystemCode="0" systemCode="00" systemDiffCode="0A00"/>
+<language countryIsoCode="US" languageIsoCode="en"/>
+<issueInfo inWork="00" issueNumber="004"/>
+</dmIdent>
+<dmAddressItems>
+<issueDate day="15" month="06" year="2023"/>
+<dmTitle>
+<techName>United States Air Force</techName>
+<infoName>Business rules exchange data module</infoName>
+</dmTitle>
+</dmAddressItems>
+</dmAddress>
+<dmStatus issueType="revised">
+<security securityClassification="01" caveat="cv51"/>
+<dataRestrictions>
+<restrictionInstructions>
+<dataDistribution>Distribution authorized to the Department of Defense (DOD) and U.S. DOD contractors only; Other requests for this document shall be referred to AFLCMC/WII, 2640 Loop Rd W. Bldg. 560, WPAFB, OH 45433.</dataDistribution>
+<exportControl>
+<exportRegistrationStmt>
+<simplePara>WARNING: This document contains technical data whose export is restricted by the Arms Export Control Act (Title 22, U.S.C., Sec 2751 et seq.) or the Export Administration Act of 1979, as amended, Title 50, U.S.C., App. 2401, et seq. Violation of these export-control laws is subject to severe criminal penalties. Dissemination of this document is controlled under DoD Directive 5230.25.</simplePara>
+</exportRegistrationStmt>
+</exportControl>
+<dataDestruction>Comply with distribution statement and destroy by any method that will prevent disclosure of the contents or reconstruction of the document.</dataDestruction>
+<dataDisclosure>This information is furnished upon the condition that it not be released to another nation without the specific authority of AFLCMC/WII Det 3, 14100 Danielson St., Poway, CA 92064 or higher DoD authority, that it will be used for military purposes only, that individual or corporate rights originating in the information, whether patented or not, will be respected, that the recipient will report promptly to the United States any known or suspected compromises, and that the information will be provided substantially the same degree of security afforded it by the Department of Defense of the United States. Also, regardless of any other markings on the document, it will not be downgraded or declassified without written approval of the originating United States agency.</dataDisclosure>
+</restrictionInstructions>
+</dataRestrictions>
+<dataRestrictions>
+<restrictionInstructions>
+<dataDistribution>DISTRIBUTION STATEMENT A - Approved for public release: distribution is unlimited.</dataDistribution>
+</restrictionInstructions>
+</dataRestrictions>
+<responsiblePartnerCompany enterpriseCode="KA296">
+<enterpriseName/>
+</responsiblePartnerCompany>
+<originator enterpriseCode="83007">
+<enterpriseName/>
+</originator>
+<applicCrossRefTableRef>
+<dmRef>
+<dmRefIdent>
+<dmCode assyCode="00" disassyCode="00" disassyCodeVariant="AAA" infoCode="00W" infoCodeVariant="A" itemLocationCode="A" modelIdentCode="GAASIB0" subSubSystemCode="0" subSystemCode="0" systemCode="00" systemDiffCode="00"/>
+</dmRefIdent>
+</dmRef>
+</applicCrossRefTableRef>
+<applic>
+<displayText>
+<simplePara>All</simplePara>
+</displayText>
+</applic>
+<brexDmRef>
+<dmRef>
+<dmRefIdent>
+<dmCode assyCode="0301" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D" modelIdentCode="S1000D" subSubSystemCode="0" subSystemCode="1" systemCode="04" systemDiffCode="E"/>
+</dmRefIdent>
+<dmRefAddressItems>
+<dmTitle>
+<techName>S1000D</techName>
+<infoName>Default business rules exchange data module</infoName>
+</dmTitle>
+</dmRefAddressItems>
+</dmRef>
+</brexDmRef>
+<qualityAssurance>
+<firstVerification verificationType="tabtop"/>
+</qualityAssurance>
+<reasonForUpdate id="rfu-001-1" updateReasonType="urt05" updateHighlight="1">
+<simplePara>Global BREX RC</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0000" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 2 copy; Layer 2 inherits Layer 1. Finding BA-0064.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0001" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 2 copy; Layer 2 inherits Layer 1. Finding BA-0062.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0002" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0061.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0003" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0059.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0004" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0056.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0005" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0053.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0006" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0051.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0007" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0049.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0008" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0048.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0009" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0047.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0010" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0046.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0011" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0045.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0012" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0044.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0013" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0043.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0014" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0042.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0015" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0041.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0016" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0040.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0017" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0039.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0018" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0038.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0019" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0037.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0020" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0036.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0021" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0035.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0022" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0034.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0023" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0033.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0024" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0032.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0025" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0031.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0026" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0029.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0027" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0028.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0028" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0027.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0029" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0026.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0030" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0025.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0031" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0024.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0032" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0023.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0033" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0022.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0034" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0021.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0035" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0020.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0036" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0019.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0037" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0018.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0038" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0017.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0039" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0016.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0040" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0015.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0041" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0014.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0042" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0013.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0043" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0012.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0044" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0011.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0045" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Remove the values Layer 2 adds from its objectValue. Finding BA-0006.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0046" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0005.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0047" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 2 rule, which Layer 1 already covers. Finding BA-0004.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0048" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Remove the values Layer 2 adds from its objectValue. Finding BA-0002.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0049" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Remove the values Layer 2 adds from its objectValue. Finding BA-0002.</simplePara>
+</reasonForUpdate>
+</dmStatus>
+</identAndStatusSection>
+<content>
+<refs>
+<externalPubRef>
+<externalPubRefIdent>
+<externalPubCode>MIL-STD-3048C</externalPubCode>
+<externalPubTitle>AIR FORCE BUSINESS RULES FOR THE IMPLEMENTATION OF S1000D</externalPubTitle>
+</externalPubRefIdent>
+<externalPubRefAddressItems>
+<externalPubIssueDate>15 May 2023</externalPubIssueDate>
+</externalPubRefAddressItems>
+</externalPubRef>
+</refs>
+<referencedApplicGroup>
+<applic id="USAF">
+<displayText>
+<simplePara>USAF Only</simplePara>
+</displayText>
+<assert applicPropertyIdent="custid" applicPropertyType="prodattr" applicPropertyValues="USAF"/>
+</applic>
+<applic id="FRAF">
+<displayText>
+<simplePara>FRAF Only</simplePara>
+</displayText>
+<assert applicPropertyIdent="custid" applicPropertyType="prodattr" applicPropertyValues="FRAF"/>
+</applic>
+<applic id="ITAF">
+<displayText>
+<simplePara>ITAF Only</simplePara>
+</displayText>
+<assert applicPropertyIdent="custid" applicPropertyType="prodattr" applicPropertyValues="ITAF"/>
+</applic>
+<applic id="NEAF">
+<displayText>
+<simplePara>NEAF Only</simplePara>
+</displayText>
+<assert applicPropertyIdent="custid" applicPropertyType="prodattr" applicPropertyValues="NEAF"/>
+</applic>
+<applic id="SPAF">
+<displayText>
+<simplePara>SPAF Only</simplePara>
+</displayText>
+<assert applicPropertyIdent="custid" applicPropertyType="prodattr" applicPropertyValues="SPAF"/>
+</applic>
+<applic id="UK">
+<displayText>
+<simplePara>UK Only</simplePara>
+</displayText>
+<assert applicPropertyIdent="custid" applicPropertyType="prodattr" applicPropertyValues="UK"/>
+</applic>
+</referencedApplicGroup>
+<brex>
+<commonInfo>
+<para>This <acronym>
+<acronymTerm>BREX</acronymTerm>
+<acronymDefinition id="acr-001">Business Rules EXchange</acronymDefinition>
+</acronym> data module contains United States Air Force business rules from <externalPubRef>
+<externalPubRefIdent>
+<externalPubCode>MIL-STD-3048C</externalPubCode>
+<externalPubTitle>AIR FORCE BUSINESS RULES FOR THE IMPLEMENTATION OF S1000D</externalPubTitle>
+</externalPubRefIdent>
+<externalPubRefAddressItems>
+<externalPubIssueDate>15 May 2023</externalPubIssueDate>
+</externalPubRefAddressItems>
+</externalPubRef> which can be verified by software (i.e. <acronymTerm internalRefId="acr-001">BREX</acronymTerm> checker).</para>
+<para>Please send any comments, questions, or corrections regarding this <acronymTerm internalRefId="acr-001">BREX</acronymTerm> data module to SGMLSUPPORT@us.af.mil.</para>
+</commonInfo>
+<contextRules>
+<structureObjectRuleGroup>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//qualityAssurance/unverified[//dmIdent/issueInfo[@inWork="00"]]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of element /unverified/ within element /qualityAssurance/ when attribute "inWork" is set to "00".) Business Rule - Final delivery to the customer shall not include unverified data modules. At a minimum, /qualityAssurance/ must be /firstVerification/ (first verification or validation). [MIL-STD-3048C, para 5.6.1.1]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//multimedia/@securityClassification</objectPath>
+<objectUse>ERROR - Value not allowed: (Allowed values for the attribute "securityClassification" within element /multimedia/ are: "01".) Business Rule - Multimedia shall not have a classification higher than "Unclassified". [MIL-STD-3048C, para 5.10.1.1]</objectUse>
+<objectValue valueAllowed="01" valueForm="single">Unclassified</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//description//*[self::warning | self::caution][not(//dmIdent/dmCode[@infoCode="012"])]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the /warning/ or /caution/ element.)  Business Rule - Warnings and cautions shall not be used in descriptive data, except in the case of a publication's safety summary (e.g., IC 012). [MIL-STD-3048C, para 5.12.1.1]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//@vitalWarningFlag</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute "vitalWarningFlag".) Business Rule - Projects shall not use the attribute "vitalWarningFlag". [MIL-STD-3048C, para 5.12.1.8]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//@warningType</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute "warningType".) Business Rule - Projects shall not use the attribute "warningType". [MIL-STD-3048C, para 5.12.1.9]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//@cautionType</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute "cautionType".) Business Rule - Projects shall not use the attribute "cautionType". [MIL-STD-3048C, para 5.12.1.10]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//@noteType</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute "noteType".) Business Rule - Projects shall not use the attribute "noteType". [MIL-STD-3048C, para 5.12.1.11]</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0049">
+<objectPath allowedObjectFlag="2" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0049">//dmAddress/dmIdent/dmCode/@infoCode</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved Information Code, attribute "infoCode" within the structure /dmAddress/dmIdent/dmCode.) Business Rule - The Joint Service information codes and information names shall be used. Projects or organizations shall assign a Schema(s) for each information code used. [MIL-STD-3048C, para 5.14.1.1]</objectUse>
+<objectValue valueAllowed="000" valueForm="single">Function, data for plans and description</objectValue>
+<objectValue valueAllowed="001" valueForm="single">Title page</objectValue>
+<objectValue valueAllowed="002" valueForm="single">List of pages or data modules</objectValue>
+<objectValue valueAllowed="003" valueForm="single">Change record and highlights</objectValue>
+<objectValue valueAllowed="004" valueForm="single">Access illustration</objectValue>
+<objectValue valueAllowed="005" valueForm="single">List of abbreviations</objectValue>
+<objectValue valueAllowed="006" valueForm="single">List of terms</objectValue>
+<objectValue valueAllowed="007" valueForm="single">List of symbols</objectValue>
+<objectValue valueAllowed="008" valueForm="single">Technical standard record</objectValue>
+<objectValue valueAllowed="009" valueForm="single">Table of contents</objectValue>
+<objectValue valueAllowed="010" valueForm="single">General data</objectValue>
+<objectValue valueAllowed="011" valueForm="single">Function</objectValue>
+<objectValue valueAllowed="012" valueForm="single">General warnings and cautions and related safety data</objectValue>
+<objectValue valueAllowed="013" valueForm="single">Numeric index</objectValue>
+<objectValue valueAllowed="014" valueForm="single">Alphabetic and alphanumeric index</objectValue>
+<objectValue valueAllowed="015" valueForm="single">List of special materials</objectValue>
+<objectValue valueAllowed="016" valueForm="single">List of dangerous materials</objectValue>
+<objectValue valueAllowed="017" valueForm="single">List of related data</objectValue>
+<objectValue valueAllowed="018" valueForm="single">Introduction</objectValue>
+<objectValue valueAllowed="019" valueForm="single">Supplier list</objectValue>
+<objectValue valueAllowed="020" valueForm="single">Configuration</objectValue>
+<objectValue valueAllowed="021" valueForm="single">Copyright</objectValue>
+<objectValue valueAllowed="022" valueForm="single">Business rule exchange (BREX)</objectValue>
+<objectValue valueAllowed="023" valueForm="single">Administrative forms and data</objectValue>
+<objectValue valueAllowed="024" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0048">Business rules document</objectValue>
+<objectValue valueAllowed="028" valueForm="single">General</objectValue>
+<objectValue valueAllowed="029" valueForm="single">Data structure</objectValue>
+<objectValue valueAllowed="030" valueForm="single">Technical data</objectValue>
+<objectValue valueAllowed="031" valueForm="single">Electrical standard parts data</objectValue>
+<objectValue valueAllowed="033" valueForm="single">Technical data (functional breakdown)</objectValue>
+<objectValue valueAllowed="034" valueForm="single">Technical data (physical breakdown)</objectValue>
+<objectValue valueAllowed="040" valueForm="single">Description</objectValue>
+<objectValue valueAllowed="041" valueForm="single">Description of how it is made</objectValue>
+<objectValue valueAllowed="042" valueForm="single">Description of function</objectValue>
+<objectValue valueAllowed="043" valueForm="single">Description of function attributed to crew (functional breakdown)</objectValue>
+<objectValue valueAllowed="044" valueForm="single">Description of function (physical breakdown)</objectValue>
+<objectValue valueAllowed="045" valueForm="single">Designated use</objectValue>
+<objectValue valueAllowed="046" valueForm="single">Dependence on peripheral systems/equipment</objectValue>
+<objectValue valueAllowed="050" valueForm="single">Diagram/List</objectValue>
+<objectValue valueAllowed="051" valueForm="single">Wiring diagram</objectValue>
+<objectValue valueAllowed="052" valueForm="single">Routing diagram</objectValue>
+<objectValue valueAllowed="053" valueForm="single">Connection list</objectValue>
+<objectValue valueAllowed="054" valueForm="single">Schematic diagram</objectValue>
+<objectValue valueAllowed="055" valueForm="single">Location diagram</objectValue>
+<objectValue valueAllowed="056" valueForm="single">Equipment list</objectValue>
+<objectValue valueAllowed="057" valueForm="single">Wire list</objectValue>
+<objectValue valueAllowed="058" valueForm="single">Harness list</objectValue>
+<objectValue valueAllowed="059" valueForm="single">Maintenance envelope diagram</objectValue>
+<objectValue valueAllowed="060" valueForm="single">Product support equipment, tools and software</objectValue>
+<objectValue valueAllowed="061" valueForm="single">Special support equipment and tools</objectValue>
+<objectValue valueAllowed="062" valueForm="single">Standard support equipment and tools</objectValue>
+<objectValue valueAllowed="063" valueForm="single">Government supplied support equipment and tools</objectValue>
+<objectValue valueAllowed="064" valueForm="single">Locally made support equipment and tools</objectValue>
+<objectValue valueAllowed="065" valueForm="single">Software</objectValue>
+<objectValue valueAllowed="066" valueForm="single">Support equipment and tools data</objectValue>
+<objectValue valueAllowed="067" valueForm="single">Decals and instruction plates</objectValue>
+<objectValue valueAllowed="070" valueForm="single">Consumables, materials and expendables</objectValue>
+<objectValue valueAllowed="071" valueForm="single">Consumables</objectValue>
+<objectValue valueAllowed="072" valueForm="single">Materials</objectValue>
+<objectValue valueAllowed="073" valueForm="single">Expendables</objectValue>
+<objectValue valueAllowed="074" valueForm="single">Data sheet for dangerous consumables and materials</objectValue>
+<objectValue valueAllowed="075" valueForm="single">Parts list</objectValue>
+<objectValue valueAllowed="076" valueForm="single">Fluid</objectValue>
+<objectValue valueAllowed="077" valueForm="single">Data sheet for consumables and materials</objectValue>
+<objectValue valueAllowed="078" valueForm="single">Fasteners</objectValue>
+<objectValue valueAllowed="080" valueForm="single">Mixture and solution</objectValue>
+<objectValue valueAllowed="081" valueForm="single">Chemical solution</objectValue>
+<objectValue valueAllowed="082" valueForm="single">Chemical mixture</objectValue>
+<objectValue valueAllowed="090" valueForm="single">Software documentation</objectValue>
+<objectValue valueAllowed="096" valueForm="single">Safety critical items and parts</objectValue>
+<objectValue valueAllowed="00A" valueForm="single">List of illustrations</objectValue>
+<objectValue valueAllowed="00B" valueForm="single">List of support equipment</objectValue>
+<objectValue valueAllowed="00C" valueForm="single">List of supplies</objectValue>
+<objectValue valueAllowed="00D" valueForm="single">List of spares</objectValue>
+<objectValue valueAllowed="00E" valueForm="single">Functional item numbers common information repository</objectValue>
+<objectValue valueAllowed="00F" valueForm="single">Circuit breakers common information repository</objectValue>
+<objectValue valueAllowed="00G" valueForm="single">Parts common information repository</objectValue>
+<objectValue valueAllowed="00H" valueForm="single">Zones common information repository</objectValue>
+<objectValue valueAllowed="00J" valueForm="single">Access panels and doors common information repository</objectValue>
+<objectValue valueAllowed="00K" valueForm="single">Organizations common information repository</objectValue>
+<objectValue valueAllowed="00L" valueForm="single">Supplies - List of products common information repository</objectValue>
+<objectValue valueAllowed="00M" valueForm="single">Supplies - List of requirements common information repository</objectValue>
+<objectValue valueAllowed="00N" valueForm="single">Support equipment common information repository</objectValue>
+<objectValue valueAllowed="00P" valueForm="single">Product Cross-reference Table (PCT)</objectValue>
+<objectValue valueAllowed="00Q" valueForm="single">Conditions Cross-reference Table (CCT)</objectValue>
+<objectValue valueAllowed="00R" valueForm="single">List of effective pages</objectValue>
+<objectValue valueAllowed="00S" valueForm="single">List of effective data modules</objectValue>
+<objectValue valueAllowed="00T" valueForm="single">Change record</objectValue>
+<objectValue valueAllowed="00U" valueForm="single">Highlights</objectValue>
+<objectValue valueAllowed="00V" valueForm="single">List of applicable specifications and documentation</objectValue>
+<objectValue valueAllowed="00W" valueForm="single">Applicability Cross-reference Table (ACT)</objectValue>
+<objectValue valueAllowed="00X" valueForm="single">Controls and indicators common information repository</objectValue>
+<objectValue valueAllowed="00Y" valueForm="single">List of charts and forms</objectValue>
+<objectValue valueAllowed="00Z" valueForm="single">List of tables</objectValue>
+<objectValue valueAllowed="0A1" valueForm="single">Functional and/or physical areas repository</objectValue>
+<objectValue valueAllowed="0A2" valueForm="single">Applicability repository</objectValue>
+<objectValue valueAllowed="0A3" valueForm="single">Applicability cross-reference table catalog</objectValue>
+<objectValue valueAllowed="0A4" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0048">Warnings - List of warnings in the common information repository</objectValue>
+<objectValue valueAllowed="0A5" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0048">Cautions - List of cautions in the common information repository</objectValue>
+<objectValue valueAllowed="0B0" valueForm="single">Maintenance planning information</objectValue>
+<objectValue valueAllowed="0B1" valueForm="single">Time limits</objectValue>
+<objectValue valueAllowed="0B2" valueForm="single">System maintenance/inspection tasks list</objectValue>
+<objectValue valueAllowed="0B3" valueForm="single">Structure maintenance/inspection tasks list</objectValue>
+<objectValue valueAllowed="0B4" valueForm="single">Zonal maintenance/inspection tasks list</objectValue>
+<objectValue valueAllowed="0B5" valueForm="single">Unscheduled check</objectValue>
+<objectValue valueAllowed="100" valueForm="single">Operation</objectValue>
+<objectValue valueAllowed="101" valueForm="single">List of consumables associated with operation</objectValue>
+<objectValue valueAllowed="102" valueForm="single">List of materials associated with operation</objectValue>
+<objectValue valueAllowed="103" valueForm="single">List of expendables associated with operation</objectValue>
+<objectValue valueAllowed="104" valueForm="single">List of special support equipment and tools associated with operation</objectValue>
+<objectValue valueAllowed="105" valueForm="single">List of support equipment and tools associated with operation</objectValue>
+<objectValue valueAllowed="106" valueForm="single">List of software associated with operation</objectValue>
+<objectValue valueAllowed="107" valueForm="single">Parts list associated with operation</objectValue>
+<objectValue valueAllowed="110" valueForm="single">Controls and indicators</objectValue>
+<objectValue valueAllowed="111" valueForm="single">Controls and indicators</objectValue>
+<objectValue valueAllowed="112" valueForm="single">Modes of operation</objectValue>
+<objectValue valueAllowed="115" valueForm="single">Displays and alerts</objectValue>
+<objectValue valueAllowed="120" valueForm="single">Pre-operation</objectValue>
+<objectValue valueAllowed="121" valueForm="single">Pre-operation procedure</objectValue>
+<objectValue valueAllowed="122" valueForm="single">Siting</objectValue>
+<objectValue valueAllowed="123" valueForm="single">Shelter</objectValue>
+<objectValue valueAllowed="125" valueForm="single">Pre-operation procedures checklist</objectValue>
+<objectValue valueAllowed="126" valueForm="single">Conditions of readiness</objectValue>
+<objectValue valueAllowed="127" valueForm="single">Establish operating position</objectValue>
+<objectValue valueAllowed="130" valueForm="single">Normal operation</objectValue>
+<objectValue valueAllowed="131" valueForm="single">Normal operation procedure</objectValue>
+<objectValue valueAllowed="132" valueForm="single">Start-up procedure for maintenance</objectValue>
+<objectValue valueAllowed="133" valueForm="single">Shutdown procedure for maintenance</objectValue>
+<objectValue valueAllowed="134" valueForm="single">Aviation checklist</objectValue>
+<objectValue valueAllowed="135" valueForm="single">Normal operation procedures checklist</objectValue>
+<objectValue valueAllowed="136" valueForm="single">Ground running check</objectValue>
+<objectValue valueAllowed="138" valueForm="single">Ground running performance adjustment</objectValue>
+<objectValue valueAllowed="139" valueForm="single">Nuclear, biological and chemical procedures</objectValue>
+<objectValue valueAllowed="140" valueForm="single">Emergency procedure</objectValue>
+<objectValue valueAllowed="141" valueForm="single">Emergency operation procedure</objectValue>
+<objectValue valueAllowed="142" valueForm="single">Operation under unusual conditions</objectValue>
+<objectValue valueAllowed="143" valueForm="single">Radio interference suppression</objectValue>
+<objectValue valueAllowed="144" valueForm="single">Jamming and electronic countermeasures (ECM)</objectValue>
+<objectValue valueAllowed="145" valueForm="single">Emergency operation procedures checklist</objectValue>
+<objectValue valueAllowed="146" valueForm="single">Emergency shutdown operation procedure</objectValue>
+<objectValue valueAllowed="150" valueForm="single">Post-operation</objectValue>
+<objectValue valueAllowed="151" valueForm="single">Post-operation procedure</objectValue>
+<objectValue valueAllowed="155" valueForm="single">Post-operation procedure checklist</objectValue>
+<objectValue valueAllowed="157" valueForm="single">Establish maintenance position</objectValue>
+<objectValue valueAllowed="160" valueForm="single">Loading/Unloading procedure</objectValue>
+<objectValue valueAllowed="161" valueForm="single">Special operation</objectValue>
+<objectValue valueAllowed="162" valueForm="single">Non-tactical operation</objectValue>
+<objectValue valueAllowed="169" valueForm="single">Weight and balance</objectValue>
+<objectValue valueAllowed="170" valueForm="single">Handling</objectValue>
+<objectValue valueAllowed="171" valueForm="single">Lifting</objectValue>
+<objectValue valueAllowed="172" valueForm="single">Jacking</objectValue>
+<objectValue valueAllowed="173" valueForm="single">Shoring</objectValue>
+<objectValue valueAllowed="174" valueForm="single">Towing</objectValue>
+<objectValue valueAllowed="175" valueForm="single">Taxiing</objectValue>
+<objectValue valueAllowed="176" valueForm="single">Lowering</objectValue>
+<objectValue valueAllowed="177" valueForm="single">Stabilizing</objectValue>
+<objectValue valueAllowed="178" valueForm="single">Tethering</objectValue>
+<objectValue valueAllowed="179" valueForm="single">Debogging</objectValue>
+<objectValue valueAllowed="17A" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0048">Mooring</objectValue>
+<objectValue valueAllowed="180" valueForm="single">Dispatch deviation</objectValue>
+<objectValue valueAllowed="181" valueForm="single">Deactivate for dispatch deviation</objectValue>
+<objectValue valueAllowed="200" valueForm="single">Servicing</objectValue>
+<objectValue valueAllowed="201" valueForm="single">List of consumables associated with servicing</objectValue>
+<objectValue valueAllowed="202" valueForm="single">List of materials associated with servicing</objectValue>
+<objectValue valueAllowed="203" valueForm="single">List of expendables associated with servicing</objectValue>
+<objectValue valueAllowed="204" valueForm="single">List of special support equipment and tools associated with servicing</objectValue>
+<objectValue valueAllowed="205" valueForm="single">List of support equipment and tools associated with servicing</objectValue>
+<objectValue valueAllowed="206" valueForm="single">List of software associated with servicing</objectValue>
+<objectValue valueAllowed="207" valueForm="single">Parts list associated with servicing</objectValue>
+<objectValue valueAllowed="210" valueForm="single">Fill</objectValue>
+<objectValue valueAllowed="211" valueForm="single">Refuel</objectValue>
+<objectValue valueAllowed="212" valueForm="single">Fill with oil</objectValue>
+<objectValue valueAllowed="213" valueForm="single">Fill with oxygen</objectValue>
+<objectValue valueAllowed="214" valueForm="single">Fill with nitrogen</objectValue>
+<objectValue valueAllowed="215" valueForm="single">Fill with air</objectValue>
+<objectValue valueAllowed="216" valueForm="single">Fill with water</objectValue>
+<objectValue valueAllowed="217" valueForm="single">Fill with hydrogen</objectValue>
+<objectValue valueAllowed="218" valueForm="single">Fill with other liquid</objectValue>
+<objectValue valueAllowed="219" valueForm="single">Fill with other gas</objectValue>
+<objectValue valueAllowed="220" valueForm="single">Drain liquid and release pressure</objectValue>
+<objectValue valueAllowed="221" valueForm="single">Defuel and drain fuel</objectValue>
+<objectValue valueAllowed="222" valueForm="single">Drain oil</objectValue>
+<objectValue valueAllowed="223" valueForm="single">Release oxygen pressure</objectValue>
+<objectValue valueAllowed="224" valueForm="single">Release nitrogen pressure</objectValue>
+<objectValue valueAllowed="225" valueForm="single">Release air pressure</objectValue>
+<objectValue valueAllowed="226" valueForm="single">Drain water</objectValue>
+<objectValue valueAllowed="227" valueForm="single">Release hydrogen pressure</objectValue>
+<objectValue valueAllowed="228" valueForm="single">Drain other liquid</objectValue>
+<objectValue valueAllowed="229" valueForm="single">Release other gas pressure</objectValue>
+<objectValue valueAllowed="230" valueForm="single">Bleed and prime</objectValue>
+<objectValue valueAllowed="231" valueForm="single">Bleed</objectValue>
+<objectValue valueAllowed="232" valueForm="single">Prime</objectValue>
+<objectValue valueAllowed="233" valueForm="single">Dry</objectValue>
+<objectValue valueAllowed="234" valueForm="single">Facility requirements associated with servicing</objectValue>
+<objectValue valueAllowed="236" valueForm="single">Fill with inert gas/inert liquid</objectValue>
+<objectValue valueAllowed="237" valueForm="single">Evacuate</objectValue>
+<objectValue valueAllowed="240" valueForm="single">Lubrication</objectValue>
+<objectValue valueAllowed="241" valueForm="single">Oil</objectValue>
+<objectValue valueAllowed="242" valueForm="single">Grease</objectValue>
+<objectValue valueAllowed="243" valueForm="single">Dry film</objectValue>
+<objectValue valueAllowed="250" valueForm="single">Clean and apply surface protection</objectValue>
+<objectValue valueAllowed="251" valueForm="single">Clean with chemical agent</objectValue>
+<objectValue valueAllowed="252" valueForm="single">Clean by abrasive blast</objectValue>
+<objectValue valueAllowed="253" valueForm="single">Clean by ultrasonics</objectValue>
+<objectValue valueAllowed="254" valueForm="single">Clean mechanically</objectValue>
+<objectValue valueAllowed="255" valueForm="single">Purge</objectValue>
+<objectValue valueAllowed="256" valueForm="single">Polish and apply wax</objectValue>
+<objectValue valueAllowed="257" valueForm="single">Paint and apply marking</objectValue>
+<objectValue valueAllowed="258" valueForm="single">Other procedures to clean</objectValue>
+<objectValue valueAllowed="259" valueForm="single">Other procedures to protect surfaces</objectValue>
+<objectValue valueAllowed="260" valueForm="single">Remove and prevent ice and remove contamination</objectValue>
+<objectValue valueAllowed="261" valueForm="single">Remove ice</objectValue>
+<objectValue valueAllowed="262" valueForm="single">Prevent ice</objectValue>
+<objectValue valueAllowed="263" valueForm="single">Use disinfectant/Sanitize</objectValue>
+<objectValue valueAllowed="264" valueForm="single">Remove contamination</objectValue>
+<objectValue valueAllowed="270" valueForm="single">Adjust, align and calibrate</objectValue>
+<objectValue valueAllowed="271" valueForm="single">Adjust</objectValue>
+<objectValue valueAllowed="272" valueForm="single">Align</objectValue>
+<objectValue valueAllowed="273" valueForm="single">Calibrate</objectValue>
+<objectValue valueAllowed="274" valueForm="single">Harmonize</objectValue>
+<objectValue valueAllowed="275" valueForm="single">Grooming</objectValue>
+<objectValue valueAllowed="276" valueForm="single">Rigging</objectValue>
+<objectValue valueAllowed="277" valueForm="single">Compensate</objectValue>
+<objectValue valueAllowed="278" valueForm="single">Easily and quickly adjust after a battle damage repair</objectValue>
+<objectValue valueAllowed="279" valueForm="single">Easily and quickly align after a battle damage repair</objectValue>
+<objectValue valueAllowed="280" valueForm="single">Inspection</objectValue>
+<objectValue valueAllowed="281" valueForm="single">Scheduled inspection</objectValue>
+<objectValue valueAllowed="282" valueForm="single">Unscheduled inspection</objectValue>
+<objectValue valueAllowed="283" valueForm="single">Special regular inspection</objectValue>
+<objectValue valueAllowed="284" valueForm="single">Special irregular inspection</objectValue>
+<objectValue valueAllowed="285" valueForm="single">Structure inspections for allowable damage limits</objectValue>
+<objectValue valueAllowed="286" valueForm="single">Structure inspections for repair</objectValue>
+<objectValue valueAllowed="288" valueForm="single">Overhaul and retirement schedule</objectValue>
+<objectValue valueAllowed="289" valueForm="single">Check filling quantity</objectValue>
+<objectValue valueAllowed="290" valueForm="single">Change of liquid/gas</objectValue>
+<objectValue valueAllowed="292" valueForm="single">Change of oil</objectValue>
+<objectValue valueAllowed="293" valueForm="single">Change of oxygen</objectValue>
+<objectValue valueAllowed="294" valueForm="single">Change of nitrogen</objectValue>
+<objectValue valueAllowed="295" valueForm="single">Change of air</objectValue>
+<objectValue valueAllowed="296" valueForm="single">Change of water</objectValue>
+<objectValue valueAllowed="297" valueForm="single">Change of hydrogen</objectValue>
+<objectValue valueAllowed="298" valueForm="single">Change of other liquid</objectValue>
+<objectValue valueAllowed="299" valueForm="single">Change of other gas</objectValue>
+<objectValue valueAllowed="300" valueForm="single">Examinations, tests and checks</objectValue>
+<objectValue valueAllowed="301" valueForm="single">List of consumables associated with examinations, tests and checks</objectValue>
+<objectValue valueAllowed="302" valueForm="single">List of materials associated with examinations, tests and checks</objectValue>
+<objectValue valueAllowed="303" valueForm="single">List of expendables associated with examinations, tests and checks</objectValue>
+<objectValue valueAllowed="304" valueForm="single">List of special support equipment and tools associated with examinations, tests and checks</objectValue>
+<objectValue valueAllowed="305" valueForm="single">List of support equipment and tools associated with examinations, tests and checks</objectValue>
+<objectValue valueAllowed="306" valueForm="single">List of software associated with examinations, tests and checks</objectValue>
+<objectValue valueAllowed="307" valueForm="single">Parts list associated with examinations, tests and checks</objectValue>
+<objectValue valueAllowed="310" valueForm="single">Visual examination</objectValue>
+<objectValue valueAllowed="311" valueForm="single">Visual examination without special equipment</objectValue>
+<objectValue valueAllowed="312" valueForm="single">Examination with a borescope</objectValue>
+<objectValue valueAllowed="315" valueForm="single">QA requirements</objectValue>
+<objectValue valueAllowed="320" valueForm="single">Operation test</objectValue>
+<objectValue valueAllowed="321" valueForm="single">Unit break-in</objectValue>
+<objectValue valueAllowed="322" valueForm="single">Test and inspection</objectValue>
+<objectValue valueAllowed="330" valueForm="single">Test preparation</objectValue>
+<objectValue valueAllowed="331" valueForm="single">Connection of test equipment</objectValue>
+<objectValue valueAllowed="332" valueForm="single">Removal of test equipment</objectValue>
+<objectValue valueAllowed="333" valueForm="single">Installation of the unit before the test</objectValue>
+<objectValue valueAllowed="334" valueForm="single">Removal of the unit after the test</objectValue>
+<objectValue valueAllowed="335" valueForm="single">Final measures</objectValue>
+<objectValue valueAllowed="340" valueForm="single">Function test</objectValue>
+<objectValue valueAllowed="341" valueForm="single">Manual test</objectValue>
+<objectValue valueAllowed="342" valueForm="single">Automatic test</objectValue>
+<objectValue valueAllowed="343" valueForm="single">BIT</objectValue>
+<objectValue valueAllowed="344" valueForm="single">Compatibility test</objectValue>
+<objectValue valueAllowed="345" valueForm="single">System test</objectValue>
+<objectValue valueAllowed="346" valueForm="single">Other check</objectValue>
+<objectValue valueAllowed="347" valueForm="single">Start-up procedure for test</objectValue>
+<objectValue valueAllowed="348" valueForm="single">Final acceptance test (FAT)</objectValue>
+<objectValue valueAllowed="350" valueForm="single">Structure test</objectValue>
+<objectValue valueAllowed="351" valueForm="single">Test for surface cracks with dye penetrant</objectValue>
+<objectValue valueAllowed="352" valueForm="single">Test for surface cracks with magnetic particles</objectValue>
+<objectValue valueAllowed="353" valueForm="single">Test for cracks and other defects with eddy current</objectValue>
+<objectValue valueAllowed="354" valueForm="single">Test for cracks and other defects with X-rays</objectValue>
+<objectValue valueAllowed="355" valueForm="single">Test for cracks and other defects with ultrasonics</objectValue>
+<objectValue valueAllowed="356" valueForm="single">Hardness test</objectValue>
+<objectValue valueAllowed="357" valueForm="single">Gamma-ray test</objectValue>
+<objectValue valueAllowed="358" valueForm="single">Resonance frequency test</objectValue>
+<objectValue valueAllowed="359" valueForm="single">Thermographic test</objectValue>
+<objectValue valueAllowed="360" valueForm="single">Design data/tolerances check</objectValue>
+<objectValue valueAllowed="361" valueForm="single">Dimensions check</objectValue>
+<objectValue valueAllowed="362" valueForm="single">Pressure check</objectValue>
+<objectValue valueAllowed="363" valueForm="single">Flow check</objectValue>
+<objectValue valueAllowed="364" valueForm="single">Leak check</objectValue>
+<objectValue valueAllowed="365" valueForm="single">Continuity check</objectValue>
+<objectValue valueAllowed="366" valueForm="single">Resistance check</objectValue>
+<objectValue valueAllowed="367" valueForm="single">Electrical power check</objectValue>
+<objectValue valueAllowed="368" valueForm="single">Signal strength check</objectValue>
+<objectValue valueAllowed="369" valueForm="single">Other check</objectValue>
+<objectValue valueAllowed="370" valueForm="single">Monitor the condition</objectValue>
+<objectValue valueAllowed="371" valueForm="single">Oil analysis</objectValue>
+<objectValue valueAllowed="372" valueForm="single">Vibration analysis</objectValue>
+<objectValue valueAllowed="373" valueForm="single">Tracking check</objectValue>
+<objectValue valueAllowed="374" valueForm="single">Fuel analysis</objectValue>
+<objectValue valueAllowed="375" valueForm="single">Shooting accidental discharge analysis</objectValue>
+<objectValue valueAllowed="376" valueForm="single">Check post application of adhesive</objectValue>
+<objectValue valueAllowed="377" valueForm="single">Contamination analysis</objectValue>
+<objectValue valueAllowed="390" valueForm="single">Sample test</objectValue>
+<objectValue valueAllowed="396" valueForm="single">Flight control surface movement</objectValue>
+<objectValue valueAllowed="397" valueForm="single">Landing gear movement</objectValue>
+<objectValue valueAllowed="398" valueForm="single">Product configuration</objectValue>
+<objectValue valueAllowed="400" valueForm="single">Fault reports and isolation procedures</objectValue>
+<objectValue valueAllowed="401" valueForm="single">List of consumables associated with fault diagnosis</objectValue>
+<objectValue valueAllowed="402" valueForm="single">List of materials associated with fault diagnosis</objectValue>
+<objectValue valueAllowed="403" valueForm="single">List of expendables associated with fault diagnosis</objectValue>
+<objectValue valueAllowed="404" valueForm="single">List of special support equipment and tools associated with fault diagnosis</objectValue>
+<objectValue valueAllowed="405" valueForm="single">List of support equipment and tools associated with fault diagnosis</objectValue>
+<objectValue valueAllowed="406" valueForm="single">List of software associated with fault diagnosis</objectValue>
+<objectValue valueAllowed="407" valueForm="single">Parts list associated with fault diagnosis</objectValue>
+<objectValue valueAllowed="410" valueForm="single">General fault description</objectValue>
+<objectValue valueAllowed="411" valueForm="single">Isolated fault</objectValue>
+<objectValue valueAllowed="412" valueForm="single">Detected fault</objectValue>
+<objectValue valueAllowed="413" valueForm="single">Observed fault</objectValue>
+<objectValue valueAllowed="414" valueForm="single">Correlated fault</objectValue>
+<objectValue valueAllowed="415" valueForm="single">Impact of fault</objectValue>
+<objectValue valueAllowed="420" valueForm="single">General fault isolation procedure</objectValue>
+<objectValue valueAllowed="421" valueForm="single">Fault isolation procedure</objectValue>
+<objectValue valueAllowed="422" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0048">Fault isolation procedure</objectValue>
+<objectValue valueAllowed="423" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0048">Fault isolation procedure</objectValue>
+<objectValue valueAllowed="424" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0048">Fault isolation procedure</objectValue>
+<objectValue valueAllowed="425" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0048">Fault isolation procedure</objectValue>
+<objectValue valueAllowed="426" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0048">Fault isolation procedure</objectValue>
+<objectValue valueAllowed="427" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0048">Fault isolation procedure</objectValue>
+<objectValue valueAllowed="428" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0048">Fault isolation procedure</objectValue>
+<objectValue valueAllowed="429" valueForm="single">Diagnostics</objectValue>
+<objectValue valueAllowed="430" valueForm="single">Fault isolation task supporting data</objectValue>
+<objectValue valueAllowed="440" valueForm="single">Index</objectValue>
+<objectValue valueAllowed="441" valueForm="single">Fault code index</objectValue>
+<objectValue valueAllowed="442" valueForm="single">Maintenance message index</objectValue>
+<objectValue valueAllowed="443" valueForm="single">Post-troubleshooting shutdown procedure</objectValue>
+<objectValue valueAllowed="500" valueForm="single">Disconnect, remove and disassemble procedures</objectValue>
+<objectValue valueAllowed="501" valueForm="single">List of consumables associated with removal</objectValue>
+<objectValue valueAllowed="502" valueForm="single">List of materials associated with removal</objectValue>
+<objectValue valueAllowed="503" valueForm="single">List of expendables associated with removal</objectValue>
+<objectValue valueAllowed="504" valueForm="single">List of special support equipment and tools associated with removal</objectValue>
+<objectValue valueAllowed="505" valueForm="single">List of support equipment and tools associated with removal</objectValue>
+<objectValue valueAllowed="506" valueForm="single">List of software associated with removal</objectValue>
+<objectValue valueAllowed="507" valueForm="single">Parts list associated with removal</objectValue>
+<objectValue valueAllowed="510" valueForm="single">Disconnect procedure</objectValue>
+<objectValue valueAllowed="520" valueForm="single">Remove procedure</objectValue>
+<objectValue valueAllowed="521" valueForm="single">Return to basic configuration</objectValue>
+<objectValue valueAllowed="522" valueForm="single">Remove support equipment/Remove from support equipment</objectValue>
+<objectValue valueAllowed="523" valueForm="single">Preparation before removal</objectValue>
+<objectValue valueAllowed="524" valueForm="single">Follow-on maintenance</objectValue>
+<objectValue valueAllowed="525" valueForm="single">Ammunition unloading</objectValue>
+<objectValue valueAllowed="526" valueForm="single">Deactivate launching device</objectValue>
+<objectValue valueAllowed="530" valueForm="single">Disassemble procedure</objectValue>
+<objectValue valueAllowed="531" valueForm="single">Disassemble on operation site</objectValue>
+<objectValue valueAllowed="540" valueForm="single">Open for access procedure</objectValue>
+<objectValue valueAllowed="550" valueForm="single">Unload software procedure</objectValue>
+<objectValue valueAllowed="551" valueForm="single">Fault monitoring storage readout (downloading)</objectValue>
+<objectValue valueAllowed="552" valueForm="single">Data erasing</objectValue>
+<objectValue valueAllowed="553" valueForm="single">Display, copy and print of data</objectValue>
+<objectValue valueAllowed="560" valueForm="single">Deactivation procedure</objectValue>
+<objectValue valueAllowed="561" valueForm="single">De-energize electrical network</objectValue>
+<objectValue valueAllowed="562" valueForm="single">Depressurize hydraulics</objectValue>
+<objectValue valueAllowed="563" valueForm="single">Deactivation maintenance practice</objectValue>
+<objectValue valueAllowed="600" valueForm="single">Repairs and locally make procedures and data</objectValue>
+<objectValue valueAllowed="601" valueForm="single">List of consumables associated with repairs</objectValue>
+<objectValue valueAllowed="602" valueForm="single">List of materials associated with repairs</objectValue>
+<objectValue valueAllowed="603" valueForm="single">List of expendables associated with repairs</objectValue>
+<objectValue valueAllowed="604" valueForm="single">List of special support equipment and tools associated with repairs</objectValue>
+<objectValue valueAllowed="605" valueForm="single">List of support equipment and tools associated with repairs</objectValue>
+<objectValue valueAllowed="606" valueForm="single">List of software associated with repairs</objectValue>
+<objectValue valueAllowed="607" valueForm="single">Parts list associated with repairs</objectValue>
+<objectValue valueAllowed="610" valueForm="single">Add material</objectValue>
+<objectValue valueAllowed="611" valueForm="single">Insulation</objectValue>
+<objectValue valueAllowed="612" valueForm="single">Metalize</objectValue>
+<objectValue valueAllowed="613" valueForm="single">Pot</objectValue>
+<objectValue valueAllowed="614" valueForm="single">Remetal</objectValue>
+<objectValue valueAllowed="615" valueForm="single">Retread</objectValue>
+<objectValue valueAllowed="620" valueForm="single">Attach material</objectValue>
+<objectValue valueAllowed="621" valueForm="single">Bond</objectValue>
+<objectValue valueAllowed="622" valueForm="single">Crimp</objectValue>
+<objectValue valueAllowed="623" valueForm="single">Braze</objectValue>
+<objectValue valueAllowed="624" valueForm="single">Rivet</objectValue>
+<objectValue valueAllowed="625" valueForm="single">Solder</objectValue>
+<objectValue valueAllowed="626" valueForm="single">Splice</objectValue>
+<objectValue valueAllowed="627" valueForm="single">Weld</objectValue>
+<objectValue valueAllowed="630" valueForm="single">Change the mechanical strength/structure of material</objectValue>
+<objectValue valueAllowed="631" valueForm="single">Anneal</objectValue>
+<objectValue valueAllowed="632" valueForm="single">Case harden</objectValue>
+<objectValue valueAllowed="633" valueForm="single">Cure</objectValue>
+<objectValue valueAllowed="634" valueForm="single">Normalize</objectValue>
+<objectValue valueAllowed="635" valueForm="single">Shot-peen</objectValue>
+<objectValue valueAllowed="636" valueForm="single">Temper</objectValue>
+<objectValue valueAllowed="638" valueForm="single">Other treatment</objectValue>
+<objectValue valueAllowed="639" valueForm="single">Other process to change the mechanical strength/structure of material</objectValue>
+<objectValue valueAllowed="640" valueForm="single">Change the surface finish of material</objectValue>
+<objectValue valueAllowed="641" valueForm="single">Anodize</objectValue>
+<objectValue valueAllowed="642" valueForm="single">Buff</objectValue>
+<objectValue valueAllowed="643" valueForm="single">Burnish</objectValue>
+<objectValue valueAllowed="644" valueForm="single">Chromate</objectValue>
+<objectValue valueAllowed="645" valueForm="single">Hone</objectValue>
+<objectValue valueAllowed="646" valueForm="single">Lap</objectValue>
+<objectValue valueAllowed="647" valueForm="single">Plate</objectValue>
+<objectValue valueAllowed="648" valueForm="single">Polish</objectValue>
+<objectValue valueAllowed="649" valueForm="single">Clean up of dents, cracks and scratches</objectValue>
+<objectValue valueAllowed="650" valueForm="single">Remove material</objectValue>
+<objectValue valueAllowed="651" valueForm="single">Abrasive blast</objectValue>
+<objectValue valueAllowed="652" valueForm="single">Bore/drill/ream</objectValue>
+<objectValue valueAllowed="653" valueForm="single">Electrical/electrochemical/chemical etch</objectValue>
+<objectValue valueAllowed="654" valueForm="single">Broach</objectValue>
+<objectValue valueAllowed="655" valueForm="single">Grind</objectValue>
+<objectValue valueAllowed="656" valueForm="single">Mill</objectValue>
+<objectValue valueAllowed="657" valueForm="single">Thread/tap</objectValue>
+<objectValue valueAllowed="658" valueForm="single">Turn</objectValue>
+<objectValue valueAllowed="659" valueForm="single">Other process to remove material</objectValue>
+<objectValue valueAllowed="660" valueForm="single">Structure repair procedure and data</objectValue>
+<objectValue valueAllowed="661" valueForm="single">Allowable damage</objectValue>
+<objectValue valueAllowed="662" valueForm="single">Temporary repair procedure</objectValue>
+<objectValue valueAllowed="663" valueForm="single">Standard repair procedure</objectValue>
+<objectValue valueAllowed="664" valueForm="single">Special repair procedure</objectValue>
+<objectValue valueAllowed="665" valueForm="single">Fly-in repair procedure</objectValue>
+<objectValue valueAllowed="666" valueForm="single">Material classification</objectValue>
+<objectValue valueAllowed="667" valueForm="single">Structure classification</objectValue>
+<objectValue valueAllowed="668" valueForm="single">Allowable damage to composite structures</objectValue>
+<objectValue valueAllowed="669" valueForm="single">Allowable damage of mixed structures</objectValue>
+<objectValue valueAllowed="670" valueForm="single">Locally make procedure and data</objectValue>
+<objectValue valueAllowed="671" valueForm="single">Making of parts</objectValue>
+<objectValue valueAllowed="680" valueForm="single">Battle-damage repair procedure and data</objectValue>
+<objectValue valueAllowed="681" valueForm="single">Damage repair symbol marking</objectValue>
+<objectValue valueAllowed="682" valueForm="single">Identification of damaged hardware</objectValue>
+<objectValue valueAllowed="683" valueForm="single">Damage assessment</objectValue>
+<objectValue valueAllowed="684" valueForm="single">Utilization degradation</objectValue>
+<objectValue valueAllowed="685" valueForm="single">Repair procedure</objectValue>
+<objectValue valueAllowed="686" valueForm="single">Isolation procedure</objectValue>
+<objectValue valueAllowed="687" valueForm="single">Function test after battle damage repair</objectValue>
+<objectValue valueAllowed="688" valueForm="single">Battle damage repair kit</objectValue>
+<objectValue valueAllowed="689" valueForm="single">Damage repair</objectValue>
+<objectValue valueAllowed="690" valueForm="single">Miscellaneous</objectValue>
+<objectValue valueAllowed="691" valueForm="single">Marking</objectValue>
+<objectValue valueAllowed="692" valueForm="single">Connector repair</objectValue>
+<objectValue valueAllowed="693" valueForm="single">Varnish</objectValue>
+<objectValue valueAllowed="700" valueForm="single">Assemble, install and connect procedures</objectValue>
+<objectValue valueAllowed="701" valueForm="single">List of consumables associated with installation</objectValue>
+<objectValue valueAllowed="702" valueForm="single">List of materials associated with installation</objectValue>
+<objectValue valueAllowed="703" valueForm="single">List of expendables associated with installation</objectValue>
+<objectValue valueAllowed="704" valueForm="single">List of special support equipment and tools associated with installation</objectValue>
+<objectValue valueAllowed="705" valueForm="single">List of support equipment and tools associated with installation</objectValue>
+<objectValue valueAllowed="706" valueForm="single">List of software associated with installation</objectValue>
+<objectValue valueAllowed="707" valueForm="single">Parts list associated with installation</objectValue>
+<objectValue valueAllowed="710" valueForm="single">Assemble procedure</objectValue>
+<objectValue valueAllowed="711" valueForm="single">Tighten procedure</objectValue>
+<objectValue valueAllowed="712" valueForm="single">Lock procedure</objectValue>
+<objectValue valueAllowed="713" valueForm="single">Pack procedure</objectValue>
+<objectValue valueAllowed="714" valueForm="single">Assemble on operation site</objectValue>
+<objectValue valueAllowed="720" valueForm="single">Install procedure</objectValue>
+<objectValue valueAllowed="721" valueForm="single">Build up to usable configuration</objectValue>
+<objectValue valueAllowed="722" valueForm="single">Install support equipment/Install on support equipment</objectValue>
+<objectValue valueAllowed="723" valueForm="single">Preparation before installation</objectValue>
+<objectValue valueAllowed="724" valueForm="single">Follow-on maintenance</objectValue>
+<objectValue valueAllowed="725" valueForm="single">Ammunition loading</objectValue>
+<objectValue valueAllowed="726" valueForm="single">Activate launching device</objectValue>
+<objectValue valueAllowed="727" valueForm="single">Site location plans</objectValue>
+<objectValue valueAllowed="728" valueForm="single">Foundation preparation</objectValue>
+<objectValue valueAllowed="730" valueForm="single">Connect procedure</objectValue>
+<objectValue valueAllowed="740" valueForm="single">Close after access procedure</objectValue>
+<objectValue valueAllowed="750" valueForm="single">Load software procedure</objectValue>
+<objectValue valueAllowed="752" valueForm="single">Data loading</objectValue>
+<objectValue valueAllowed="760" valueForm="single">Reactivation procedure</objectValue>
+<objectValue valueAllowed="761" valueForm="single">Energize electrical network</objectValue>
+<objectValue valueAllowed="762" valueForm="single">Pressurize hydraulics</objectValue>
+<objectValue valueAllowed="800" valueForm="single">Package, handling, storage and transportation</objectValue>
+<objectValue valueAllowed="801" valueForm="single">List of consumables associated with storage</objectValue>
+<objectValue valueAllowed="802" valueForm="single">List of materials associated with storage</objectValue>
+<objectValue valueAllowed="803" valueForm="single">List of expendables associated with storage</objectValue>
+<objectValue valueAllowed="804" valueForm="single">List of special support equipment and tools associated with storage</objectValue>
+<objectValue valueAllowed="805" valueForm="single">List of support equipment and tools associated with storage</objectValue>
+<objectValue valueAllowed="806" valueForm="single">List of software associated with storage</objectValue>
+<objectValue valueAllowed="807" valueForm="single">Parts list associated with storage</objectValue>
+<objectValue valueAllowed="810" valueForm="single">Preservation procedure</objectValue>
+<objectValue valueAllowed="811" valueForm="single">Preparation for vehicle transportation</objectValue>
+<objectValue valueAllowed="812" valueForm="single">Shipping and storage - General</objectValue>
+<objectValue valueAllowed="820" valueForm="single">Procedure to remove preservation material</objectValue>
+<objectValue valueAllowed="830" valueForm="single">Procedure to put items in containers</objectValue>
+<objectValue valueAllowed="831" valueForm="single">Vehicle loading</objectValue>
+<objectValue valueAllowed="832" valueForm="single">Procedure to pack items</objectValue>
+<objectValue valueAllowed="840" valueForm="single">Procedure to remove item from containers</objectValue>
+<objectValue valueAllowed="841" valueForm="single">Vehicle unloading</objectValue>
+<objectValue valueAllowed="842" valueForm="single">Procedure to unpack items</objectValue>
+<objectValue valueAllowed="850" valueForm="single">Procedure to keep item serviceable when in storage</objectValue>
+<objectValue valueAllowed="860" valueForm="single">Procedure to move item when in storage</objectValue>
+<objectValue valueAllowed="870" valueForm="single">Procedure to prepare item for use after storage</objectValue>
+<objectValue valueAllowed="871" valueForm="single">Set on condition</objectValue>
+<objectValue valueAllowed="880" valueForm="single">Procedure when item got out of storage</objectValue>
+<objectValue valueAllowed="890" valueForm="single">Life data of item when in storage</objectValue>
+<objectValue valueAllowed="900" valueForm="single">Miscellaneous</objectValue>
+<objectValue valueAllowed="901" valueForm="single">Miscellaneous list of consumables</objectValue>
+<objectValue valueAllowed="902" valueForm="single">Miscellaneous list of materials</objectValue>
+<objectValue valueAllowed="903" valueForm="single">Miscellaneous list of expendables</objectValue>
+<objectValue valueAllowed="904" valueForm="single">Miscellaneous list of special support equipment and tools</objectValue>
+<objectValue valueAllowed="905" valueForm="single">Miscellaneous list of support equipment and tools</objectValue>
+<objectValue valueAllowed="906" valueForm="single">Miscellaneous list of software</objectValue>
+<objectValue valueAllowed="907" valueForm="single">Miscellaneous parts list</objectValue>
+<objectValue valueAllowed="910" valueForm="single">Miscellaneous</objectValue>
+<objectValue valueAllowed="911" valueForm="single">Illustration</objectValue>
+<objectValue valueAllowed="913" valueForm="single">General maintenance procedure</objectValue>
+<objectValue valueAllowed="914" valueForm="single">Container data module</objectValue>
+<objectValue valueAllowed="915" valueForm="single">Facilities</objectValue>
+<objectValue valueAllowed="916" valueForm="single">MAC</objectValue>
+<objectValue valueAllowed="917" valueForm="single">Non-S1000D publication</objectValue>
+<objectValue valueAllowed="920" valueForm="single">Change = Remove and install</objectValue>
+<objectValue valueAllowed="921" valueForm="single">Change = Remove and install a new item</objectValue>
+<objectValue valueAllowed="922" valueForm="single">Change = Remove and install the removed item</objectValue>
+<objectValue valueAllowed="923" valueForm="single">Change = Disconnect and connect an item</objectValue>
+<objectValue valueAllowed="930" valueForm="single">Service bulletin</objectValue>
+<objectValue valueAllowed="931" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0048">Service bulletin data</objectValue>
+<objectValue valueAllowed="932" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0048">Planning information</objectValue>
+<objectValue valueAllowed="933" valueForm="single">Accomplishment procedure - Task set</objectValue>
+<objectValue valueAllowed="934" valueForm="single">Material information</objectValue>
+<objectValue valueAllowed="940" valueForm="single">Provisioning data</objectValue>
+<objectValue valueAllowed="941" valueForm="single">Illustrated parts data</objectValue>
+<objectValue valueAllowed="942" valueForm="single">Numerical index</objectValue>
+<objectValue valueAllowed="950" valueForm="single">Composite information</objectValue>
+<objectValue valueAllowed="951" valueForm="single">Generic process</objectValue>
+<objectValue valueAllowed="952" valueForm="single">Generic learning content</objectValue>
+<objectValue valueAllowed="961" valueForm="single">Calculation worksheets</objectValue>
+<objectValue valueAllowed="970" valueForm="single">Approved vendor process</objectValue>
+<objectValue valueAllowed="980" valueForm="single">Environmental protection, fire-fighting and rescue</objectValue>
+<objectValue valueAllowed="981" valueForm="single">Air cleaning</objectValue>
+<objectValue valueAllowed="982" valueForm="single">Sewage treatment</objectValue>
+<objectValue valueAllowed="989" valueForm="single">Fire-fighting and rescue</objectValue>
+<objectValue valueAllowed="990" valueForm="single">Neutralization and disposal</objectValue>
+<objectValue valueAllowed="991" valueForm="single">Neutralization of ordnance</objectValue>
+<objectValue valueAllowed="992" valueForm="single">Neutralization of substance</objectValue>
+<objectValue valueAllowed="996" valueForm="single">Disposal of ordnance</objectValue>
+<objectValue valueAllowed="997" valueForm="single">Disposal of Product</objectValue>
+<objectValue valueAllowed="998" valueForm="single">Disposal of substance</objectValue>
+<objectValue valueAllowed="C00" valueForm="single">Computer systems, software and data</objectValue>
+<objectValue valueAllowed="C01" valueForm="single">Miscellaneous list of consumables associated with computer systems, software and data</objectValue>
+<objectValue valueAllowed="C02" valueForm="single">Miscellaneous list of materials associated with computer systems, software and data</objectValue>
+<objectValue valueAllowed="C03" valueForm="single">Miscellaneous list of expendables associated with computer systems, software and data</objectValue>
+<objectValue valueAllowed="C04" valueForm="single">Miscellaneous list of special support equipment and tools associated with computer systems, software and data</objectValue>
+<objectValue valueAllowed="C05" valueForm="single">Miscellaneous list of support equipment and tools associated with computer systems, software and data</objectValue>
+<objectValue valueAllowed="C06" valueForm="single">Miscellaneous list of software associated with computer systems, software and data</objectValue>
+<objectValue valueAllowed="C07" valueForm="single">Miscellaneous parts list associated with computer systems, software and data</objectValue>
+<objectValue valueAllowed="C13" valueForm="single">Notes</objectValue>
+<objectValue valueAllowed="C14" valueForm="single">Problem handling</objectValue>
+<objectValue valueAllowed="C15" valueForm="single">Summary of content</objectValue>
+<objectValue valueAllowed="C20" valueForm="single">System administration</objectValue>
+<objectValue valueAllowed="C21" valueForm="single">System monitoring</objectValue>
+<objectValue valueAllowed="C22" valueForm="single">Description of command</objectValue>
+<objectValue valueAllowed="C23" valueForm="single">Connect hardware</objectValue>
+<objectValue valueAllowed="C25" valueForm="single">System recovery</objectValue>
+<objectValue valueAllowed="C26" valueForm="single">Backup and restore</objectValue>
+<objectValue valueAllowed="C27" valueForm="single">Reboot</objectValue>
+<objectValue valueAllowed="C30" valueForm="single">Coordinate</objectValue>
+<objectValue valueAllowed="C31" valueForm="single">Defragmentation</objectValue>
+<objectValue valueAllowed="C32" valueForm="single">Input/Output media</objectValue>
+<objectValue valueAllowed="C33" valueForm="single">Disk mirroring</objectValue>
+<objectValue valueAllowed="C34" valueForm="single">Clear interference</objectValue>
+<objectValue valueAllowed="C35" valueForm="single">Time check</objectValue>
+<objectValue valueAllowed="C36" valueForm="single">Compatibility check</objectValue>
+<objectValue valueAllowed="C50" valueForm="single">Manage data</objectValue>
+<objectValue valueAllowed="C51" valueForm="single">Move data</objectValue>
+<objectValue valueAllowed="C52" valueForm="single">Manipulate/Use data</objectValue>
+<objectValue valueAllowed="C53" valueForm="single">Description of data storage</objectValue>
+<objectValue valueAllowed="C60" valueForm="single">Programming information</objectValue>
+<objectValue valueAllowed="C61" valueForm="single">Program flow chart</objectValue>
+<objectValue valueAllowed="C62" valueForm="single">Processing reference guide</objectValue>
+<objectValue valueAllowed="C70" valueForm="single">Security and privacy</objectValue>
+<objectValue valueAllowed="C72" valueForm="single">Security information</objectValue>
+<objectValue valueAllowed="C73" valueForm="single">Security procedures</objectValue>
+<objectValue valueAllowed="C74" valueForm="single">List of security/classification codes</objectValue>
+<objectValue valueAllowed="C75" valueForm="single">Access control</objectValue>
+<objectValue valueAllowed="C90" valueForm="single">Miscellaneous</objectValue>
+<objectValue valueAllowed="C91" valueForm="single">Quality assurance</objectValue>
+<objectValue valueAllowed="C92" valueForm="single">Vendor information</objectValue>
+<objectValue valueAllowed="C95" valueForm="single">Naming conventions</objectValue>
+<objectValue valueAllowed="C96" valueForm="single">Technical requirements</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//dmIdent/language/@languageIsoCode</objectPath>
+<objectUse>ERROR - Value not allowed: (Allowed values for the attribute "languageIsoCode" within element /language/ within element /dmIdent/ are: "en" or "sx".) Business Rule - The value of the attribute "languageIsoCode" shall be set	to English ("en") or, for Simplified Technical English, ("sx") and the value of the attribute "countryIsoCode" shall be set to the United States ("US"). [MIL-STD-3048C, para 5.14.1.2]</objectUse>
+<objectValue valueAllowed="en" valueForm="single">English</objectValue>
+<objectValue valueAllowed="sx" valueForm="single">Simplified Technical English</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//dmIdent/language/@countryIsoCode</objectPath>
+<objectUse>ERROR - Value not allowed: (Allowed values for the attribute "countryIsoCode" within element /language/ within element /dmIdent/ are: "US".) Business Rule - The value of the attribute "languageIsoCode" shall be set to English ("en") or, for Simplified Technical English, ("sx") and the value of the attribute "countryIsoCode" shall be set to the United States ("US"). [MIL-STD-3048C, para 5.14.1.2]</objectUse>
+<objectValue valueAllowed="US" valueForm="single">United States</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmAddressItems/dmTitle[not(infoName)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the required element /infoName/ within the parent element /dmTitle/, within element /dmAddressItems/.) Business Rule - Use of the element /infoName/ is mandatory. [MIL-STD-3048C, para 5.14.1.4]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//@commercialClassification</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute @commercialClassification.) Business Rule - Projects shall not use the attribute "commercialClassification". [MIL-STD-3048C, para 5.14.1.6]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//pmStatus[not(dataRestrictions)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the element /dataRestrictions/ within element /pmStatus/.)  Business Rule - The optional element /dataRestrictions/ shall be used for all publication modules and data modules. [MIL-STD-3048C, para 5.14.1.7]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmStatus[not(dataRestrictions)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the element /dataRestrictions/ within element /dmStatus/.)  Business Rule - The optional element /dataRestrictions/ shall be used for all publication modules and data modules. [MIL-STD-3048C, para 5.14.1.7]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmStatus/techStandard/authorityNotes[not(text())]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited use of the empty element /authorityNotes/ within element /techStandard/.) Business Rule - If /techStandard/ is used, and there are no notes, projects shall populate the element /authorityNotes/ in /techStandard/ with the following text: "None." [MIL-STD-3048C, para 5.14.1.17]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmStatus/logo</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /logo/ within element /dmStatus/.) Business Rule - The use of /logo/ is prohibited. [MIL-STD-3048C, para 5.14.1.18]</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0047">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0047">//dmStatus/responsiblePartnerCompany[not(@enterpriseCode) and not(enterpriseName)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of both the attribute "enterpriseCode" or the element /enterpriseName/ within element /responsiblePartnerCompany/.) Business Rule - Projects shall populate either the element /enterpriseName/ or the attribute "enterpriseCode" consistently within both of the elements /responsiblePartnerCompany/ and /originator/. [MIL-STD-3048C, para 5.14.1.19]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmStatus/originator[not(@enterpriseCode) and not(enterpriseName)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of both the attribute "enterpriseCode" or the element /enterpriseName/ within element /originator/.) Business Rule - Projects shall populate either the element /enterpriseName/ or the attribute "enterpriseCode" consistently within both of the elements /responsiblePartnerCompany/ and /originator/. [MIL-STD-3048C, para 5.14.1.19]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmStatus/functionalItemRef[//dmIdent/issueInfo[@inWork="00"]]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /functionalItemRef/ within element /dmStatus/ when attribute "inWork" is set to "00".) Business Rule - The element /functionalItemRef/ shall not be included in published deliverables. [MIL-STD-3048C, para 5.14.1.24]</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0046">
+<objectPath allowedObjectFlag="2" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0046">//skillLevel/@skillLevelCode</objectPath>
+<objectUse>ERROR - Value out of range: (Allowed values for attribute "skillLevelCode" in element /skillLevel/ are: "sk01"-"sk03", "sk51"-"sk99".) Business Rule - When used, the value of the attribute "skillLevelCode" of the element /skillLevel/ in the identification and status section shall be set to the overall skill level appropriate to the content of the data module. Values shall be selected as defined in AFMAN 36-2100. Projects requiring maintenance skill level codes not listed, shall use the range of values "sk58" through "sk69" and shall coordinate the allocation of definitions to the values with AFMC/A4FI. Projects requiring crew/operator skill level codes not listed, shall use the range of values "sk85" through "sk99" and shall coordinate the allocation of definitions to the values with AFMC/A3V.[MIL-STD-3048C, para 5.14.1.25]</objectUse>
+<objectValue valueAllowed="sk01" valueForm="single">Basic</objectValue>
+<objectValue valueAllowed="sk02" valueForm="single">Intermediate</objectValue>
+<objectValue valueAllowed="sk03" valueForm="single">Advanced</objectValue>
+<objectValue valueAllowed="sk51" valueForm="single">Helper</objectValue>
+<objectValue valueAllowed="sk52" valueForm="single">Apprentice</objectValue>
+<objectValue valueAllowed="sk53" valueForm="single">Journeyman</objectValue>
+<objectValue valueAllowed="sk54" valueForm="single">Craftsman</objectValue>
+<objectValue valueAllowed="sk55" valueForm="single">Superintendent</objectValue>
+<objectValue valueAllowed="sk56" valueForm="single">Chief Enlisted Manager (CEM)</objectValue>
+<objectValue valueAllowed="sk57" valueForm="single">Maintenance Officer/Supervisor</objectValue>
+<objectValue valueAllowed="sk58~sk69" valueForm="range">Available for projects (maintenance skill levels)</objectValue>
+<objectValue valueAllowed="sk70" valueForm="single">Pilot</objectValue>
+<objectValue valueAllowed="sk71" valueForm="single">Defense System Officer</objectValue>
+<objectValue valueAllowed="sk72" valueForm="single">Navigator</objectValue>
+<objectValue valueAllowed="sk73" valueForm="single">Gunner</objectValue>
+<objectValue valueAllowed="sk74" valueForm="single">Engineer</objectValue>
+<objectValue valueAllowed="sk75" valueForm="single">Flight Engineer</objectValue>
+<objectValue valueAllowed="sk76" valueForm="single">Observer</objectValue>
+<objectValue valueAllowed="sk77" valueForm="single">Loadmaster</objectValue>
+<objectValue valueAllowed="sk78" valueForm="single">Radar Navigator</objectValue>
+<objectValue valueAllowed="sk79" valueForm="single">Boom Operator</objectValue>
+<objectValue valueAllowed="sk80" valueForm="single">Communications Systems Operator</objectValue>
+<objectValue valueAllowed="sk81" valueForm="single">Ground Crew</objectValue>
+<objectValue valueAllowed="sk82" valueForm="single">Scanner</objectValue>
+<objectValue valueAllowed="sk83" valueForm="single">Offensive Systems Officer</objectValue>
+<objectValue valueAllowed="sk84" valueForm="single">Weapons Systems Officer</objectValue>
+<objectValue valueAllowed="sk85~sk99" valueForm="range">Available for projects (crew/operator skill levels)</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmStatus/productSafety</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /productSafety/ within element /dmStatus/.) Business Rule - Use of the element /productSafety/ is prohibited. [MIL-STD-3048C, para 5.14.1.29]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmStatus[not(reasonForUpdate)][../dmAddress/dmIdent/issueInfo[@issueNumber != "000"][@issueNumber != "001"]]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the element /reasonForUpdate/ within element /dmStatus/ when the attribute "issueNumber" is not equal to "000" or "001".)  Business Rule - Reason for update (/reasonForUpdate/) shall be used (for all issues after 001) and it shall include the reasons for updates for each changed data module in the latest change package. It shall also include textual references to all appropriate reasons for update documentation (e.g. engineering change proposals). [MIL-STD-3048C, para 5.16.1.1]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//*[@changeType and not(@reasonForUpdateRefIds)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of attribute "reasonForUpdateRefIds" when attribute "changeType" is used.) Business Rule - The cross-reference method for linking changes to reasons for update, using the attribute "reasonForUpdateRefIds, shall be used in all cases when a data module or publication module is updated. [MIL-STD-3048C, para 5.16.1.2]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//@updateReasonType</objectPath>
+<objectUse>ERROR - Value out of range: (Allowed values for attribute "updateReasonType" are: "urt02", "urt04", "urt05", "urt51"-"urt99".) Business Rule - The attribute "updateReasonType" shall be used for each change in a data module using the values defined in S1000D Chapter 3.9.6.1. Update types "urt01" (editorial) and "urt03" (markup) shall not be used. [MIL-STD-3048C, para 5.16.1.3]</objectUse>
+<objectValue valueAllowed="urt02" valueForm="single">Technical change (authored/technical content has changed, changes are significant and should be reviewed)</objectValue>
+<objectValue valueAllowed="urt04" valueForm="single">Applicability change (only the applicability has changed)</objectValue>
+<objectValue valueAllowed="urt05" valueForm="single">Unique identifier of the referencing structure has changed</objectValue>
+<objectValue valueAllowed="urt-51" valueForm="single" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0045">Available for projects</objectValue>
+<objectValue valueAllowed="(urt-[51-99])" valueForm="pattern" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0045">Available for projects</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//reasonForUpdate[@updateReasonType="urt02" and not(@updateHighlight="1")]</objectPath>
+<objectUse>ERROR - Rule violated: (Attribute of "updateHighlight" must be set to "1" when the attribute "updateReasonType" is set to "urt02".) Business Rule - The attribute "updateHighlight" shall be set to the value "1" when a change is made to a data module using update types "urt02" (technical), "urt04" (applicability), or "urt05" (references). [MIL-STD-3048C, para 5.16.1.4]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//reasonForUpdate[@updateReasonType="urt04" and not(@updateHighlight="1")]</objectPath>
+<objectUse>ERROR - Rule violated: (Attribute of "updateHighlight" must be set to "1" when the attribute "updateReasonType" is set to "urt04".) Business Rule - The attribute "updateHighlight" shall be set to the value "1" when a change is made to a data module using update types "urt02" (technical), "urt04" (applicability), or "urt05" (references). [MIL-STD-3048C, para 5.16.1.4]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//reasonForUpdate[@updateReasonType="urt05" and not(@updateHighlight="1")]</objectPath>
+<objectUse>ERROR - Rule violated: (Attribute of "updateHighlight" must be set to "1" when the attribute "updateReasonType" is set to "urt05".) Business Rule - The attribute "updateHighlight" shall be set to the value "1" when a change is made to a data module using update types "urt02" (technical), "urt04" (applicability), or "urt05" (references). [MIL-STD-3048C, para 5.16.1.4]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//*[@changeMark="1" and not(@changeType)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of attribute "changeType" when attribute "changeMark" is set to "1".) Business Rule - Projects shall use the change markup atributes on all elements that have them when any of those elements are changed. [MIL-STD-3048C, para 5.16.1.5]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//reasonForAmendment</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /reasonForAmendment/.) Business Rule - The element /reasonForAmendment/ shall not be used. [MIL-STD-3048C, para 5.16.1.16]</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0044">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0044">//internalRef[attribute::internalRefId = //definitionListItem/@id]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited linking to a definition list item, the value of attribute "internalRefId" is the same as the value of attribute "id" on element /definitionListItem/.) Business Rule - A list item shall not be the destination of a link. [MIL-STD-3048C, para 5.17.1.4]</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0025">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0025">//internalRef[attribute::internalRefId = //listItem/@id]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited linking to a definition list item, the value of attribute "internalRefId" is the same as the value of attribute "id" on element /listItem/.) Business Rule - A list item shall not be the destination of a link. [MIL-STD-3048C, para 5.17.1.4]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//title[functionalItemRef | circuitBreakerRef | controlIndicatorRef | zoneRef | accessPointRef | internalRef | dmRef | pmRef | externalPubRef | footnoteRef]</objectPath>
+<objectUse>ERROR - Rule violated: (The element /title/ contains the prohibited use of a reference [functionalItemRef | circuitBreakerRef | controlIndicatorRef | zoneRef | accessPointRef | internalRef | dmRef | pmRef | externalPubRef | footnoteRef].) Business Rule - The element /title/ shall not contain /functionalItemRef/, /circuitBreakerRef/, /controlIndicatorRef/, /zoneRef/, /accessPointRef/, /internalRef/, /dmRef/, /pmRef/, /externalPubRef/ or /footnoteRef/. [MIL-STD-3048C, para 5.17.1.6]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmRef/dmRefAddressItems/issueDate</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /issueDate/ within the element /dmRef/.) Business Rule - The use of element /dmTitle/ in the element /dmRefAddressItems/ is optional. The element /issueDate/ in the element /dmRefAddressItems/ shall not be used. [MIL-STD-3048C, para 5.17.1.8]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//pmRef/pmRefAddressItems[not(pmTitle)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the required element /pmTitle/ within element /pmRef/.) Business Rule - The element /pmRef/ shall include /pmCode/ and /pmTitle/ but shall not include any other authored information, e.g., /issueInfo/, /issueDate/, of the referenced publication module. [MIL-STD-3048C, para 5.17.1.9]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//pmRef/pmRefIdent[issueInfo | language]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /issueInfo/ or element /language/ within element /pmRefIdent/ within element /pmRef/.) Business Rule - The element /pmRef/ shall include /pmCode/ and /pmTitle/ but shall not include any other authored information, e.g., /issueInfo/, /issueDate/, of the referenced publication module. [MIL-STD-3048C, para 5.17.1.9]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//pmRef/pmRefAddressItems[issueDate]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /issueDate/ within element /pmRefAddressItems/ within element /pmRef/.) Business Rule - The element /pmRef/ shall include /pmCode/ and /pmTitle/ but shall not include any other authored information, e.g., /issueInfo/, /issueDate/, of the referenced publication module. [MIL-STD-3048C, para 5.17.1.9]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//externalPubRef/externalPubRefIdent[not(externalPubTitle)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the required element /externalPubTitle/ within element /externalPubRefIdent/ within element /externalPubRef/.) Business Rule - The element /externalPubRef/ shall include the element /externalPubTitle/ and the element /externalPubCode/. All other information is optional. [MIL-STD-3048C, para 5.17.1.10]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//externalPubRef/externalPubRefIdent[not(externalPubCode)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the required element /externalPubCode/ within element /externalPubRefIdent/ within element /externalPubRef.) Business Rule - The element /externalPubRef/ shall include the element /externalPubTitle/ and the element /externalPubCode/. All other information is optional. [MIL-STD-3048C, para 5.17.1.10]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//refs//*/behavior</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /behavior/ within ancestor element /refs/.) Business Rule - The element /behavior/ shall not be used in any /refs/ child elements. [MIL-STD-3048C, para 5.17.1.11]</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0006">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0006">//figure[not(@id)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the required attribute "id".) Business Rule - The use of attribute is required on the following items: /figure/, /table/, /levelledPara/, /proceduralStep/, /crewDrillStep/, /multimediaObject/. [MIL-STD-3048C, para 5.17.1.13]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//table[not(@id)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the required attribute "id".) Business Rule - The use of attribute is required on the following items: /figure/, /table/, /levelledPara/, /proceduralStep/, /crewDrillStep/, /multimediaObject/. [MIL-STD-3048C, para 5.17.1.13]</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0005">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0005">//levelledPara[not(@id)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the required attribute "id".) Business Rule - The use of attribute is required on the following items: /figure/, /table/, /levelledPara/, /proceduralStep/, /crewDrillStep/, /multimediaObject/. [MIL-STD-3048C, para 5.17.1.13]</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0004">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0004">//proceduralStep[not(@id)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the required attribute "id".) Business Rule - The use of attribute is required on the following items: /figure/, /table/, /levelledPara/, /proceduralStep/, /crewDrillStep/, /multimediaObject/. [MIL-STD-3048C, para 5.17.1.13]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//crewDrillStep[not(@id)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the required attribute "id".) Business Rule - The use of attribute is required on the following items: /figure/, /table/, /levelledPara/, /proceduralStep/, /crewDrillStep/, /multimediaObject/. [MIL-STD-3048C, para 5.17.1.13]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//multimediaObject[not(@id)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the required attribute "id".) Business Rule - The use of attribute is required on the following items: /figure/, /table/, /levelledPara/, /proceduralStep/, /crewDrillStep/, /multimediaObject/. [MIL-STD-3048C, para 5.17.1.13]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//multimedia[not(title)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of element /title/ within element /multimedia/.) Business Rule - When used, the elements /figure/, /multimedia/, and /levelledPara/ (up to level 5) shall include a /title/. All other elements which allow a title shall be decided by project or organization decision. [MIL-STD-3048C, para 5.19.1.1]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//content/description/levelledPara[not(title)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of element /title/ within first level of element /levelledPara/.) Business Rule - For the element /levelledPara/, legacy projects shall include a /title/ for the first level and for every /levelledPara/ that has a child /levelledPara/. The use of /title/ on the remaining levels shall be decided by project or organziation decision. [MIL-STD-3048C, para 5.19.1.1.1]</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0003">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0003">//levelledPara[not(title)][child::levelledPara]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of element /title/ within element /levelledPara/ that has a child /levelledPara/.) Business Rule - For the element /levelledPara/, legacy projects shall include a /title/ for the first level and for every /levelledPara/ that has a child /levelledPara/. The use of /title/ on the remaining levels shall be decided by project or organziation decision. [MIL-STD-3048C, para 5.19.1.1.1]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//multimediaObject[@autoPlay]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of attribute "autoPlay" within element /multimediaObject/.) Business Rule - Projects shall not use the attribute "autoPlay" on /multimediaObject/. [MIL-STD-3048C, para 5.21.1.3]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//footnote[not(@footnoteMark = "num")]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of attribute "footnoteMark", which must be set to "num", within element /footnote/.) Business Rule - When footnotes are required, each individual footnote shall be contained within a single occurrence of the element /para/. Projects shall use the attribute "footnoteMark", of the element /footnote/, to indicate that the text is a footnote, using only the value "num". Footnotes shall only be used within tables and in data presented in a tabular format. [MIL-STD-3048C, para 5.23.1.2]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//footnoteRef[not(@internalRefId)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of attribute "internalRefId" within element /footnoteRef/.) Business Rule - When footnotes are required, projects shall use the attribute "internalRefId" within the element /footnoteRef/ to provide the link from the text to its associated footnote. [MIL-STD-3048C, para 5.23.1.3]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//emphasis/@emphasisType</objectPath>
+<objectUse>ERROR - Value out of range: (Allowed values for attribute "emphasisType" within element /emphasis/ are: "em51".) Business Rule - Projects shall indicate the emphasis of content by setting the value of the attribute "emphasisType" of the element /emphasis/ to "em51", which shall be presented as bold/italic. No other values are permitted. [MIL-STD-3048C, para 5.23.1.4]</objectUse>
+<objectValue valueAllowed="em51" valueForm="single">Bold Italic</objectValue>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0002">
+<objectPath allowedObjectFlag="2" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0002">//inlineSignificantData/@significantParaDataType</objectPath>
+<objectUse>ERROR - Value out of range: (Allowed values for attribute "significantParaDataType" within element /inlineSignificantData/ are: "psd01" - "psd10", "psd51" - "psd99".) Business Rule - Projects shall indicate content that must be committed to memory by setting the value of the attribute "significantParaDataType" of the element /inlineSignificantData/ to "psd51", which shall be presented as bold. [MIL-STD-3048C, para 5.23.1.5]</objectUse>
+<objectValue valueAllowed="psd01" valueForm="single">Ammunition</objectValue>
+<objectValue valueAllowed="psd02" valueForm="single">Instruction disposition</objectValue>
+<objectValue valueAllowed="psd03" valueForm="single">Lubricant</objectValue>
+<objectValue valueAllowed="psd04" valueForm="single">Maintenance level</objectValue>
+<objectValue valueAllowed="psd05" valueForm="single">Manufacturer code</objectValue>
+<objectValue valueAllowed="psd06" valueForm="single">Manufacturers recommendation</objectValue>
+<objectValue valueAllowed="psd07" valueForm="single">Modification code</objectValue>
+<objectValue valueAllowed="psd08" valueForm="single">Qualification code</objectValue>
+<objectValue valueAllowed="psd09" valueForm="single">Training level</objectValue>
+<objectValue valueAllowed="psd10" valueForm="single">Control or indicator value</objectValue>
+<objectValue valueAllowed="psd51" valueForm="single">Commit to memory</objectValue>
+<objectValue valueAllowed="psd52~psd99" valueForm="range">Available for projects</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//*[@authorityName]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute @authorityName.) Business Rule - The attributes "authorityName" and "authorityDocument" shall not be used. [MIL-STD-3048C, para 5.24.1.1]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//*[@authorityDocument]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute @authorityDocument.) Business Rule - The attributes "authorityName" and "authorityDocument" shall not be used. [MIL-STD-3048C, para 5.24.1.1]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//commonInfo/para</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of element /para/ within element /commonInfo/.) Business Rule - The /commonInfo/ branch containing /note/, /para/, and /commonInfoDescrPara/ shall not be used. [MIL-STD-3048C, para 5.25.1.2]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//maintPlanning/maintAllocation</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /maintAllocation/.) Business Rule - The maintenance allocation branch of the schedule schema (schedul.xsd) shall not be used. [MIL-STD-3048C, para 5.27.1.1]</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0001">
+<objectPath allowedObjectFlag="2" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0001">//@crewMemberType</objectPath>
+<objectUse>ERROR - Value out of range: (Allowed values for attribute "crewMemberType" are: "cm01"-"cm08", "cm51"-"cm99".) Business Rule - The attribute "crewMemberType" shall be set to one of the following values listed below. [MIL-STD-3048C, para 5.28.1.1]</objectUse>
+<objectValue valueAllowed="cm01" valueForm="single">All</objectValue>
+<objectValue valueAllowed="cm02" valueForm="single">Pilot</objectValue>
+<objectValue valueAllowed="cm03" valueForm="single">Co-Pilot</objectValue>
+<objectValue valueAllowed="cm04" valueForm="single">Navigator</objectValue>
+<objectValue valueAllowed="cm05" valueForm="single">Engineer</objectValue>
+<objectValue valueAllowed="cm06" valueForm="single">Ground Crew</objectValue>
+<objectValue valueAllowed="cm07" valueForm="single">Load master</objectValue>
+<objectValue valueAllowed="cm08" valueForm="single">Cabin supervisor</objectValue>
+<objectValue valueAllowed="cm51" valueForm="single">Gunner</objectValue>
+<objectValue valueAllowed="cm52" valueForm="single">Flight Engineer</objectValue>
+<objectValue valueAllowed="cm53" valueForm="single">Observer</objectValue>
+<objectValue valueAllowed="cm54" valueForm="single">Radar Navigator</objectValue>
+<objectValue valueAllowed="cm55" valueForm="single">Boom Operator</objectValue>
+<objectValue valueAllowed="cm56" valueForm="single">Communications Systems Operator</objectValue>
+<objectValue valueAllowed="cm57" valueForm="single">Scanner</objectValue>
+<objectValue valueAllowed="cm58" valueForm="single">Offensive Systems Officer</objectValue>
+<objectValue valueAllowed="cm59" valueForm="single">Defense System Officer</objectValue>
+<objectValue valueAllowed="cm60" valueForm="single">Weapons Systems Officer</objectValue>
+<objectValue valueAllowed="cm61~cm99" valueForm="range">Available for projects</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//service</objectPath>
+<objectUse>ERROR - Value not allowed. (Allowed values for the element /service/ are: "USA", "USN", "USF", "USM", or "USC".)  Business Rule - The first two characters for the /service/ code shall be US (for NATO projects the 2 digit code shall be "NA"). Business Rule - The third character shall specify the originating service for which the part data is applicable as follows: A=Army, N=Navy, F=Air Force, M=Marine Corps, and C=Coast Guard. [MIL-STD-3048C, para 5.29.1.1]</objectUse>
+<objectValue valueAllowed="USA" valueForm="single">US Army</objectValue>
+<objectValue valueAllowed="USN" valueForm="single">US Navy</objectValue>
+<objectValue valueAllowed="USF" valueForm="single">US Air Force</objectValue>
+<objectValue valueAllowed="USM" valueForm="single">US Marine Corps</objectValue>
+<objectValue valueAllowed="USC" valueForm="single">US Coast Guard</objectValue>
+<objectValue valueAllowed="NAA" valueForm="single">NATO Army</objectValue>
+<objectValue valueAllowed="NAN" valueForm="single">NATO Navy</objectValue>
+<objectValue valueAllowed="NAF" valueForm="single">NATO Air Force</objectValue>
+<objectValue valueAllowed="NAM" valueForm="single">NATO Marine Corps</objectValue>
+<objectValue valueAllowed="NAC" valueForm="single">NATO Coast Guard</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//natoStockNumber[not(@natoSupplyClass) or not(@natoCodificationBureau) or not(@natoItemIdentNumberCore)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of one or more of the required attributes "natoSupplyClass", "natoCodificationBureau", and "natoItemIdentNumberCore".) Business Rule - The following NSN attributes shall be used:  "natoSupplyClass", "natoCodificationBureau", and "natoItemIdentNumberCore". [MIL-STD-3048C, para 5.29.1.3]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//natoStockNumber/@natoSupplyClass</objectPath>
+<objectUse>ERROR - Value not allowed: (The attribute "natoSupplyClass" must contain four characters.) Business Rule - The attribute "natoSupplyClass" shall contain the four digit Federal Supply Classification (FSC). [MIL-STD-3048C, para 5.29.1.3]</objectUse>
+<objectValue valueAllowed="[0-9]{4}" valueForm="pattern">Four character FSC</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//natoStockNumber/@natoCodificationBureau</objectPath>
+<objectUse>ERROR - Value not allowed: (The attribute "natoCodificationBureau" must contain two characters.) Business Rule - The attribute "natoCodificationBureau" shall contain the first two digits of the NATO Item Identification Number (NIIN). [MIL-STD-3048C, para 5.29.1.3]</objectUse>
+<objectValue valueAllowed="[0-9]{2}" valueForm="pattern">First two characters of NIIN</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//natoStockNumber/@natoItemIdentNumberCore</objectPath>
+<objectUse>ERROR - Value not allowed: (The attribute "natoItemIdentNumberCore" must contain seven characters.) Business Rule - The attribute "natoItemIdentNumberCore" shall contain the final seven digits of the NIIN. [MIL-STD-3048C, para 5.29.1.3]</objectUse>
+<objectValue valueAllowed="[0-9]{7}" valueForm="pattern">Last seven characters of NIIN</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//illustratedPartsCatalog//fullNatoStockNumber</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /fullNatoStockNumber/.) Business Rule - Use of the element /fullNatoStockNumber/ is prohibited. [MIL-STD-3048C, para 5.29.1.3]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//illustratedPartsCatalog[figure and multimedia]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /figure/ and /multimedia/ together.)  Business Rule - A single occurrence of the element /figure/ or the element /multimedia/ shall be included in each IPD data module. [MIL-STD-3048C, para 5.29.1.4]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//illustratedPartsCatalog[not(figure or multimedia)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the element /figure/ and /multimedia/.)  Business Rule - A single occurrence of the element /figure/ or the element /multimedia/ shall be included in each IPD data module. [MIL-STD-3048C, para 5.29.1.4]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//zoneGroup</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /zoneGroup/). Business Rule - The element /zoneGroup/ shall not be included in delivered publications. [MIL-STD-3048C, para 5.29.1.8]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//enterpriseLogo</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /enterpriseLogo/). Business Rule - The element /enterpriseLogo/ shall not be used. [MIL-STD-3048C, para 5.35.1.1]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//publisherLogo</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /publisherLogo/). Business Rule - The element /publisherLogo/ shall not be used. [MIL-STD-3048C, para 5.35.1.2]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//@securityClassification</objectPath>
+<objectUse>ERROR - Value out of range: (Allowed values for attribute "securityClassification" are: "01", "03" - "05".) Business Rule - The following values for the attribute "securityClassification" shall be used:  01 = Unclassified, 03 = Confidential, 04 = Secret, and 05 = Top secret. [MIL-STD-3048C, para 5.37.1.1]</objectUse>
+<objectValue valueAllowed="01" valueForm="single">Unclassified</objectValue>
+<objectValue valueAllowed="03" valueForm="single">Confidential</objectValue>
+<objectValue valueAllowed="04" valueForm="single">Secret</objectValue>
+<objectValue valueAllowed="05" valueForm="single">Top secret</objectValue>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0000">
+<objectPath allowedObjectFlag="2" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0000">//@caveat</objectPath>
+<objectUse>ERROR - Value out of range: (Allowed values for attribute "caveat" are: "cv51", "cv52"-"cv99".) Business Rule - The following values for the attribute "caveat" within the element /security/ shall be used:  cv51 = Controlled Unclassified Information, cv52-cv99 = Available for projects. [MIL-STD-3048C, para 5.37.1.2]</objectUse>
+<objectValue valueAllowed="cv51" valueForm="single">Controlled Unclassified Information</objectValue>
+<objectValue valueAllowed="cv52~cv99" valueForm="range">Available for projects</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//pmStatus/logo</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of element /logo/ within element /pmStatus/.) Business Rule - The element /logo/ shall not be used in publication modules. [MIL-STD-3048C, para 5.47.1.3]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//pmStatus/systemBreakdownCode</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of element /systemBreakdownCode/ within element /pmStatus/.) Business Rule - Neither the system breakdown code nor the functional item code shall be used in the publication module status section. [MIL-STD-3048C, para 5.47.1.9]</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//pmStatus/functionalItemCode</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of element /functionalItemCode/ within element /pmStatus/.) Business Rule - Neither the system breakdown code nor the functional item code shall be used in the publication module status section. [MIL-STD-3048C, para 5.47.1.9]</objectUse>
+</structureObjectRule>
+</structureObjectRuleGroup>
+</contextRules>
+</brex>
+</content>
+</dmodule>

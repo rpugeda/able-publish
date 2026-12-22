@@ -1,0 +1,718 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE dmodule>
+<dmodule xmlns:dc="http://www.purl.org/dc/elements/1.1/" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:regex="http://exslt.org/regular-expressions" xsi:noNamespaceSchemaLocation="http://www.s1000d.org/S1000D_4-1-A/xml_schema_flat/brex.xsd">
+<identAndStatusSection>
+<dmAddress>
+<dmIdent>
+<dmCode modelIdentCode="GAASIB0" systemDiffCode="00" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="AAA" infoCode="022" infoCodeVariant="A" itemLocationCode="D"/>
+<language languageIsoCode="en" countryIsoCode="US"/>
+<issueInfo inWork="00" issueNumber="003"/>
+</dmIdent>
+<dmAddressItems>
+<issueDate year="2022" month="01" day="31"/>
+<dmTitle>
+<techName>General Atomics Aeronautical Systems, Inc.</techName>
+<infoName>BREX</infoName>
+</dmTitle>
+</dmAddressItems>
+</dmAddress>
+<dmStatus issueType="revised">
+<security securityClassification="01" caveat="cv51"/>
+<dataRestrictions>
+<restrictionInstructions>
+<dataDistribution>Distribution authorized to the Department of Defense (DOD) and U.S. DOD contractors only; Other requests for this document shall be referred to AFLCMC/WII, 2640 Loop Rd W. Bldg. 560, WPAFB, OH 45433.</dataDistribution>
+<exportControl>
+<exportRegistrationStmt>
+<simplePara>WARNING: This document contains technical data whose export is restricted by the Arms Export Control Act (Title 22, U.S.C., Sec 2751 et seq.) or the Export Administration Act of 1979, as amended, Title 50, U.S.C., App. 2401, et seq. Violation of these export-control laws is subject to severe criminal penalties. Dissemination of this document is controlled under DoD Directive 5230.25.</simplePara>
+</exportRegistrationStmt>
+</exportControl>
+<dataDestruction>Comply with distribution statement and destroy by any method that will prevent disclosure of the contents or reconstruction of the document.</dataDestruction>
+<dataDisclosure>This information is furnished upon the condition that it not be released to another nation without the specific authority of AFLCMC/WII Det 3, 14100 Danielson St., Poway, CA 92064 or higher DoD authority, that it will be used for military purposes only, that individual or corporate rights originating in the information, whether patented or not, will be respected, that the recipient will report promptly to the United States any known or suspected compromises, and that the information will be provided substantially the same degree of security afforded it by the Department of Defense of the United States. Also, regardless of any other markings on the document, it will not be downgraded or declassified without written approval of the originating United States agency.</dataDisclosure>
+</restrictionInstructions>
+</dataRestrictions>
+<dataRestrictions>
+<restrictionInstructions>
+<dataDistribution>DISTRIBUTION STATEMENT A: Approved for public release distribution is unlimited.</dataDistribution>
+<dataDestruction>For unclassified, limited documents, destroy by any method that will prevent disclosure of contents or reconstruction of the document.</dataDestruction>
+</restrictionInstructions>
+</dataRestrictions>
+<responsiblePartnerCompany enterpriseCode="0YJB5">
+<enterpriseName>Aeronautical Systems</enterpriseName>
+</responsiblePartnerCompany>
+<originator enterpriseCode="1G6E8">
+<enterpriseName/>
+</originator>
+<applicCrossRefTableRef>
+<dmRef>
+<dmRefIdent>
+<dmCode assyCode="00" disassyCode="00" disassyCodeVariant="AAA" infoCode="00W" infoCodeVariant="A" itemLocationCode="A" modelIdentCode="GAASIB0" subSubSystemCode="0" subSystemCode="0" systemCode="00" systemDiffCode="00"/>
+</dmRefIdent>
+</dmRef>
+</applicCrossRefTableRef>
+<applic id="ALL_MQ9A">
+<displayText>
+<simplePara>ALL MQ-9A Aircraft</simplePara>
+</displayText>
+<assert applicPropertyIdent="submodel" applicPropertyType="prodattr" applicPropertyValues="A"/>
+</applic>
+<brexDmRef>
+<dmRef>
+<dmRefIdent>
+<dmCode assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D" modelIdentCode="USAF" subSubSystemCode="0" subSystemCode="0" systemCode="00" systemDiffCode="0A00"/>
+</dmRefIdent>
+</dmRef>
+</brexDmRef>
+<qualityAssurance>
+<firstVerification verificationType="tabtop"/>
+</qualityAssurance>
+<reasonForUpdate id="rfu-001-1" updateReasonType="urt05" updateHighlight="1">
+<simplePara>Global BREX RC</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0000" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0129.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0001" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 copy; Layer 3 inherits Layer 2. Finding BA-0074.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0002" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 copy; Layer 3 inherits Layer 2. Finding BA-0073.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0003" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 copy; Layer 3 inherits Layer 2. Finding BA-0072.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0004" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 copy; Layer 3 inherits Layer 2. Finding BA-0071.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0005" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 copy; Layer 3 inherits Layer 2. Finding BA-0070.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0006" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 2: delete the Layer 3 rule, which Layer 2 already covers. Finding BA-0069.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0007" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 copy; Layer 3 inherits Layer 2. Finding BA-0068.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0008" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 2: delete the Layer 3 rule, which Layer 2 already covers. Finding BA-0067.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0009" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding BA-0125.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0010" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding BA-0124.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0011" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding BA-0123.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0012" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding BA-0122.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0013" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding BA-0121.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0014" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding BA-0120.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0015" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding BA-0118.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0016" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0117.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0017" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0116.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0018" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0115.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0019" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0114.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0020" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0113.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0021" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0112.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0022" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0111.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0023" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0110.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0024" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0109.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0025" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0108.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0026" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0107.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0027" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0106.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0028" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0105.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0029" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0104.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0030" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0103.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0031" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0102.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0032" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0101.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0033" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0100.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0034" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0099.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0035" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0098.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0036" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0097.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0037" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0096.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0038" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0095.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0039" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0094.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0040" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0093.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0041" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 rule, or restore the Layer 1 allowedObjectFlag and values in Layer 3. Finding BA-0092.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0042" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding BA-0088.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0043" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 2: delete the Layer 3 rule, which Layer 2 already covers. Finding BA-0066.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0044" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding BA-0085.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0045" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding BA-0082.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0046" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Merge into Layer 1: delete the Layer 3 rule, which Layer 1 already covers. Finding BA-0080.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0047" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 copy; Layer 3 inherits Layer 2. Finding BA-0065.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0048" updateReasonType="urt02" updateHighlight="1">
+<simplePara>If the wider scope was not intended, narrow the Layer 3 objectPath to the Layer 1 objectPath. Finding BA-0014.</simplePara>
+</reasonForUpdate>
+<reasonForUpdate id="rfu-0049" updateReasonType="urt02" updateHighlight="1">
+<simplePara>Delete the Layer 3 copy; Layer 3 inherits Layer 1. Finding BA-0014.</simplePara>
+</reasonForUpdate>
+</dmStatus>
+</identAndStatusSection>
+<content>
+<brex>
+<contextRules>
+<structureObjectRuleGroup>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//identAndStatusSection/dmStatus[responsiblePartnerCompany | originator]/@enterpriseCode</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved enterpriseCode [dmStatus].)  Only the following cage codes and enterprise names are allowed: 0YJB5 - General Atomics Aeronautical Systems, Inc.; 63QA2 - Secretary of the Air Force; 1G6E8 - Pentecom, LLC. 96214 - RAYTHEON COMPANY' (BRDP-S1-00002/BR-0YJB5-00002)</objectUse>
+<objectValue valueTailoring="closed" valueAllowed="0YJB5" valueForm="single">General Atomics Aeronautical Systems, Inc.</objectValue>
+<objectValue valueTailoring="closed" valueAllowed="63QA2" valueForm="single">Secretary of the Air Force</objectValue>
+<objectValue valueTailoring="closed" valueAllowed="1G6E8" valueForm="single">Pentecom, LLC</objectValue>
+<objectValue valueTailoring="closed" valueAllowed="96214" valueForm="single">RAYTHEON COMPANY</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//identAndStatusSection/pmStatus[responsiblePartnerCompany | originator]/@enterpriseCode</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved enterpriseCode [pmStatus].)  Only the following cage codes and enterprise names are allowed: 0YJB5 - General Atomics Aeronautical Systems, Inc.; 63QA2 - Secretary of the Air Force; 1G6E8 - Pentecom, LLC. (BRDP-S1-00002/BR-0YJB5-00002)</objectUse>
+<objectValue valueTailoring="closed" valueAllowed="0YJB5" valueForm="single">General Atomics Aeronautical Systems, Inc.</objectValue>
+<objectValue valueTailoring="closed" valueAllowed="63QA2" valueForm="single">Secretary of the Air Force</objectValue>
+<objectValue valueTailoring="closed" valueAllowed="1G6E8" valueForm="single">Pentecom, LLC</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//identAndStatusSection/dmStatus[responsiblePartnerCompany | originator]/enterpriseName</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved /enterpriseName/ [dmStatus].) Only the following cage codes and enterprise names are allowed: 0YJB5 - General Atomics Aeronautical Systems, Inc.; 63QA2 - Secretary of the Air Force; 1G6E8 - Pentecom, LLC. (BRDP-S1-00002/BR-0YJB5-00002)</objectUse>
+<objectValue valueTailoring="closed" valueAllowed="General Atomics Aeronautical Systems, Inc." valueForm="single"/>
+<objectValue valueTailoring="closed" valueAllowed="Secretary of the Air Force" valueForm="single"/>
+<objectValue valueTailoring="closed" valueAllowed="Pentecom, LLC" valueForm="single"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//identAndStatusSection/pmStatus[responsiblePartnerCompany | originator]/enterpriseName</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved /enterpriseName/ [pmStatus].) Only the following cage codes and enterprise names are allowed: 0YJB5 - General Atomics Aeronautical Systems, Inc.; 63QA2 - Secretary of the Air Force; 1G6E8 - Pentecom, LLC. (BRDP-S1-00002/BR-0YJB5-00002)</objectUse>
+<objectValue valueTailoring="closed" valueAllowed="General Atomics Aeronautical Systems, Inc." valueForm="single"/>
+<objectValue valueTailoring="closed" valueAllowed="Secretary of the Air Force" valueForm="single"/>
+<objectValue valueTailoring="closed" valueAllowed="Pentecom, LLC" valueForm="single"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmIdent/language[not(attribute::languageIsoCode="en")]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of unapproved value for the attribute languageIsoCode o[within dmIdent/language].) The use of Standard American English is required. The value of the attribute languageIsoCode shall be set to English ("en"). (BRDP-S1-00020/BR-0YJB5-00020) </objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//@emphasisType</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value for the attribute emphasisType.) Projects shall indicate the emphasis of content by setting the value of the attribute emphasisType of the element /emphasis/ to "em51", which shall be presented as bold/italic. No other values are permitted. (BRDP-S1-00026/BR-0YJB5-00026)</objectUse>
+<objectValue valueAllowed="em51" valueForm="single" valueTailoring="closed">bold/italic</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//maintPlanning</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /maintPlanning/.) The use of the schedule schema is prohibited. (BRDP-S1-00198/BR-0YJB5-00198)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmStatus/qualityAssurance/@applicRefId</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute applicRefId [dmStatus].) Use of the attribute applicRefId on QA information is not allowed. (BRDP-S1-00076/BR-0YJB5-00076)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmStatus/remarks</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /remarks/ [dmStatus].) The element /remarks/ shall not be used. (BRDP-S1-00085/BR-0YJB5-00085)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//@referredFragment</objectPath>
+<objectUse>ERROR - Rule violated: The use of the attribute referredFragment should only be used on a limited basis to support project requirements. It must not be used to bypass important safety or procedural information. The program has final approval on all instances of its use. (BRDP-S1-00102/BR-0YJB5-00102)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmRef/dmRefIdent/issueInfo | //dmRef/dmRefIdent/language</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /issueInfo/ or the element /language/ [within /dmRef/].) Use of issue and in-work numbers, as well as language and country codes of the destination data module in data module references shall not be used. (BRDP-S1-00103/BR-0YJB5-00103)</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0047">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0047">//dmRef/dmRefAddressItems/issueDate</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /issueDate/ [within /dmRef/].) Use of the title and the issue date of the destination data module in data module references shall not be used. (BRDP-S1-00104/BR-0YJB5-00104)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//@tableOfContentType</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute tableOfContentType.) Use of the attribute tableOfContentType is not allowed. (BRDP-S1-00112/BR-0YJB5-00112)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//parameter</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /parameter/.) Use of the element /parameter/ is not allowed. (BRDP-S1-00133/BR-0YJB5-00133)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//productionMaintData</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /productionMaintData/.) Use of the parent element /productionMaintData/ is prohibited. See BR-0YJB5-00650. (BRDP-S1-00135/BR-0YJB5-00135)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//reqCondCircuitBreaker</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /reqCondCircuitBreaker/.) Use of the element /reqCondCircuitBreaker/ is prohibited. (BRDP-S1-00143/BR-0YJB5-00143)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//personnel</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /personnel/.) Use of the element /personnel/ is not allowed. The element /person/ shall be used to identify required personnel. The following values shall be used for the attribute personCategoryCode, as applicable: 'Pilot (P)', 'Pilot Sensor Operator (PSO)', 'Sensor Operator', 'Technician', 'Technician A', 'Technician B', 'Technician C', 'Technician D', 'Technician E', 'Technician F', 'Technician G', 'Technician H'. (BRDP-S1-00144/BR-0YJB5-00144)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//person/personCategory/@personCategoryCode</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value for the attribute personCategoryCode.) Use of the element /personnel/ is not allowed. The element /person/ shall be used to identify required personnel. The following values shall be used for the attribute personCategoryCode, as applicable: 'Pilot (P)', 'Pilot Sensor Operator (PSO)', 'Sensor Operator', 'Technician', 'Technician A', 'Technician B', 'Technician C', 'Technician D', 'Technician E', 'Technician F', 'Technician G', 'Technician H'. (BRDP-S1-00144/BR-0YJB5-00144)</objectUse>
+<objectValue valueAllowed="Pilot (P)" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="Pilot Sensor Operator (PSO)" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="Sensor Operator" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="Technician" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="Technician A" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="Technician B" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="Technician C" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="Technician D" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="Technician E" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="Technician F" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="Technician G" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="Technician H" valueForm="single" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0049">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0049">//circuitBreakerRef[attribute::circuitBreakerAction="open-order" or attribute::circuitBreakerAction="close-order"]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /circuitBreakerRef/.) Use of the element /circuitBreakerRef/ is not allowed. (BRDP-S1-00158/BR-0YJB5-00158)</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0046">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0046">//quantity</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /quantity/.) The use of quantity data is not allowed. (BRDP-S1-00161/BR-0YJB5-00161)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//zoneRef</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /zoneRef/.) Use of the element /zoneRef/ is prohibited. See BR-0YJB5-00010. (BRDP-S1-00166/BR-0YJB5-00166)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//accessPointRef</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /accessPointRef/.) Use of the element /accessPointRef/ is prohibited. (BRDP-S1-00167/BR-0YJB5-00167)</objectUse>
+</structureObjectRule>
+<!--
+					<structureObjectRule>
+						<objectPath allowedObjectFlag="0">//@verbatimStyle</objectPath>
+						<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute verbatimStyle.) Use of the attribute verbatimStyle is not allowed. (BRDP-S1-00175/BR-0YJB5-00175)</objectUse>
+					</structureObjectRule>
+					--><structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0045">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0045">//levelledPara[count(ancestor-or-self::levelledPara) &gt; 5]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of a level 6 /levelledPara/.) Descriptive data module shall not exceed 5 levels of depth. (BRDP-S1-00180/BR-0YJB5-00180)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//mainProcedure/descendant-or-self::*/@independentCheck</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute independentCheck [procedural].) Use of the attribute independentCheck is prohibited. (BRDP-S1-00184/BR-0YJB5-00184)</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0044">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0044">//proceduralStep[count(ancestor-or-self::proceduralStep) &gt; 5]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of level 6 /proceduralStep/.) Step levels shall not exceed five levels of depth. (BRDP-S1-00186/BR-0YJB5-00186)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//@itemCharacteristic</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute itemCharacteristic.) Use of the attribute itemCharacteristic is prohibted. (BRDP-S1-00189/BR-0YJB5-00189)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//faultReporting[correlatedFault | correlatedFaultAlts]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /correlatedFault/ or element /correlatedFaultAlts/.) The use of the correlated fault concept is not allowed. (BRDP-S1-00192/BR-0YJB5-00192)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//detectionInfo</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /detectionInfo/.) Use of the element /detectionInfo/ is prohibited. (BRDP-S1-00194/BR-0YJB5-00194)</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0043">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0043">//isolationStep/title</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /title/ [isolationStep].) The element /title/ for steps shall not be used. (BRDP-S1-00196/BR-0YJB5-00196)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//descrCrew</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /descrCrew/.) Use of the element /descrCrew/ is prohibited. (BRDP-S1-00208/BR-0YJB5-00208)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//crewDrill/descendant-or-self::*/@independentCheck</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute independentCheck [crewDrill].) Use of the attribute independentCheck in the element /crewDrill/ is prohibited. (BRDP-S1-00209/BR-0YJB5-00209)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//@drillType</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute drillType.) Use of the attribute drillType is prohibited. (BRDP-S1-00210/BR-0YJB5-00210)</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0042">
+<objectPath allowedObjectFlag="2" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0042">//crew/descendant-or-self::*/@crewMemberType</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of an unapproved value for the attribute crewMemberType.) The attribute crewMemberType shall be set to one of the following values: cm01 All; cm02 Pilot; cm03 Copilot; cm04 Navigator; cm05 Engineer; cm06 Ground Crew; cm07 Load Master; cm08 Cabin Supervisor; cm09 - cm50 Not available for projects; cm51 Gunner; cm52 Flight Engineer; cm53 Observer; cm54 Radar Navigator; cm55 Boom Operator; cm56 Communications Systems Operator; cm57 Scanner; cm58 Offensive Systems Officer; cm59 Defense System Officer; cm60 Weapons Systems Officer; cm61 - cm99 Available for projects. (BRDP-S1-00213/BR-0YJB5-00213)</objectUse>
+<objectValue valueAllowed="cm01" valueForm="single" valueTailoring="closed">All</objectValue>
+<objectValue valueAllowed="cm02" valueForm="single" valueTailoring="closed">Pilot</objectValue>
+<objectValue valueAllowed="cm03" valueForm="single" valueTailoring="closed">Copilot</objectValue>
+<objectValue valueAllowed="cm04" valueForm="single" valueTailoring="closed">Navigator</objectValue>
+<objectValue valueAllowed="cm05" valueForm="single" valueTailoring="closed">Engineer</objectValue>
+<objectValue valueAllowed="cm06" valueForm="single" valueTailoring="closed">Ground Crew</objectValue>
+<objectValue valueAllowed="cm07" valueForm="single" valueTailoring="closed">Load Master</objectValue>
+<objectValue valueAllowed="cm08" valueForm="single" valueTailoring="closed">Cabin Supervisor</objectValue>
+<objectValue valueAllowed="cm51" valueForm="single" valueTailoring="closed">Gunner</objectValue>
+<objectValue valueAllowed="cm52" valueForm="single" valueTailoring="closed">Flight Engineer</objectValue>
+<objectValue valueAllowed="cm53" valueForm="single" valueTailoring="closed">Observer</objectValue>
+<objectValue valueAllowed="cm54" valueForm="single" valueTailoring="closed">Radar Navigator</objectValue>
+<objectValue valueAllowed="cm55" valueForm="single" valueTailoring="closed">Boom Operator</objectValue>
+<objectValue valueAllowed="cm56" valueForm="single" valueTailoring="closed">Communications Systems Operator</objectValue>
+<objectValue valueAllowed="cm57" valueForm="single" valueTailoring="closed">Scanner</objectValue>
+<objectValue valueAllowed="cm58" valueForm="single" valueTailoring="closed">Offensive Systems Officer</objectValue>
+<objectValue valueAllowed="cm59" valueForm="single" valueTailoring="closed">Defense System Officer</objectValue>
+<objectValue valueAllowed="cm60" valueForm="single" valueTailoring="closed">Weapons Systems Officer</objectValue>
+<objectValue valueAllowed="cm61~cm99" valueForm="range" valueTailoring="restrictable">Available for projects</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//initialProvisioningProject</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /initialProvisioningProject/.) Use of the parent element /initialProvisioningProject/ is prohibited. (BRDP-S1-00215/BR-0YJB5-00215)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//@partStatus</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute partStatus.) Use of the attribute partStatus is prohibited. (BRDP-S1-00218/BR-0YJB5-00218)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//partKeyword</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /partKeyword/.) The element /partKeyword/ shall not be used. (BRDP-S1-00220/BR-0YJB5-00220)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//physicalSecurityPilferageCode</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /physicalSecurityPilferageCode/.) The element /physicalSecurityPilferageCode/ shall not be used. (BRDP-S1-00221/BR-0YJB5-00221)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//unitOfIssueQualificationSegment/@unitOfMeasure</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute unitOfMeasure [unitOfIssueQualificationSegment].) Use of the attribute unitOfMeasure in the element /unitOfIssueQualificationSegment/ within the element /itemSeqNumber/ is prohibited. (BRDP-S1-00222/BR-0YJB5-00222)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//optionalPart</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /optionalPart/.) Use of the element /optionalPart/ is prohibited. (BRDP-S1-00223/BR-0YJB5-00223)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//preferredSparePart</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /preferredSparePart/.) Use of the element /preferredSparePart/ is prohibited. (BRDP-S1-00224/BR-0YJB5-00224)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//alteredFromPart</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /alteredFromPart/.) Use of the element /alteredFromPart/ is prohibited. (BRDP-S1-00225/BR-0YJB5-00225)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//localFabricationMaterial</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /localFabricationMaterial/.) Use of the element /localFabricationMaterial/ is prohibited. (BRDP-S1-00226/BR-0YJB5-00226)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//selectOrManufactureFromIdent</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /selectOrManufactureFromIdent/.) Use of the element /selectOrManufactureFromIdent/ is prohibited. (BRDP-S1-00227/BR-0YJB5-00227)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//restrictedOperationNote</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /restrictedOperationNote/.) Use of the element /restrictedOperationNote/ is prohibited. (BRDP-S1-00228/BR-0YJB5-00228)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//interchangeability</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /interchangeability/.) Use of the element /interchangeability/ is prohibited. (BRDP-S1-00231/BR-0YJB5-00231)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//modelVersion</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /modelVersion/.) Use of the element /modelVersion/ is prohibited. (BRDP-S1-00234/BR-0YJB5-00234)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//changeAuthorityData</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /changeAuthorityData/.) Use of the element /changeAuthorityData/ is prohibited. (BRDP-S1-00236/BR-0YJB5-00236)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//circuitBreakerRepository</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /circuitBreakerRepository/.) GA shall not use a circuit breaker CIR. (BRDP-S1-00252/BR-0YJB5-00252)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//accessPointRepository</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /accessPointRepository/.) GA shall not create an access point CIR. (BRDP-S1-00256/BR-0YJB5-00256)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//toolAlts/tool/@altNumber</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute altNumber.) Use of the attribute altNumber is not allowed. (BRDP-S1-00261/BR-0YJB5-00261)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//@taskCategoryCode</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute taskCategoryCode.) Use of the attribute taskCategoryCode is not allowed. (BRDP-S1-00262/BR-0YJB5-00262)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//container/refs/dmRef[not(@applicRefId)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the attribute applicRefId.) Attribute applicRefId in element /dmRef/ (in container data modules) shall reference applicability which matches the corresponding DM target's applicability. (BRDP-S1-00266/BR-0YJB5-00266)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//@checkListCategory</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value for attribute checkListCategory.) Use of the attribute checkListCategory is allowed. The only allowed value is clc02 (preflight). (BRDP-S1-00275/BR-0YJB5-00275)</objectUse>
+<objectValue valueAllowed="clc02" valueForm="single" valueTailoring="closed">preflight</objectValue>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//checkListIntervals</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /checkListIntervals/.) Use of the element /checkListIntervals/ is prohibited. (BRDP-S1-00276/BR-0YJB5-00276)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//equipmentNotAvailable</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /equipmentNotAvailable/.) Use of the element /equipmentNotAvailable/ is prohibited. (BRDP-S1-00278/BR-0YJB5-00278)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//checkListProcedure[count(ancestor-or-self::checkListProcedure) &gt; 5]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of a level 6 /checkListProcedure/ .) Step levels within the element /checkListProcedure/ shall not exceed five levels of depth. See BR-0YJB5-00186. (BRDP-S1-00279/BR-0YJB5-00279)</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0041">
+<objectPath allowedObjectFlag="2" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0041">//frontMatter</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /frontMatter/.) Use of the front matter schema is prohibited for ITEM. Allowed for PDF deliveries. (BRDP-S1-00294/BR-0YJB5-00294)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//dmStatus/applic/descendant-or-self::*/@applicDisplayClass</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute applicDisplayClass [applic].) The use of the attribute applicDisplayClass is not allowed. (BRDP-S1-00318/BR-0YJB5-00318)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//productAttributeList/productAttribute/@valuePattern</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute valuePattern [act].) Use of the attribute valuePattern is prohibited. (BRDP-S1-00320/BR-0YJB5-00320)</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0015">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0015">//condType[@valuePattern and enumeration]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute valuePattern and the element /enumeration/ [cct].) Use of the element /enumeration/ and attribute valuePattern is not allowed. (BRDP-S1-00323/BR-0YJB5-00323)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//condType/enumeration[position() &gt; 1]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of more than one element /enumeration/ [cct].) Only one /enumeration/ element  per /condType/ element is allowed. (BRDP-S1-00324/BR-0YJB5-00324)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//cond/dependency</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /dependency/ [cct].) Use of the element /dependency/ in the element /cond/ in the CCT is not allowed. (BRDP-S1-00326/BR-0YJB5-00326)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//@quantityUnitOfMeasure</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute quantityUnitOfMeasure.) Use of the attribute quantityUnitOfMeasure is prohibited. (BRDP-S1-00330/BR-0YJB5-00330)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//dmAddress/dmIdent/dmCode/@modelIdentCode</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved modelIdentCode [dmStatus].) Use of only the model identification codes "GAASIB0" (Predator allowed). (BRDP-S1-00332/BR-0YJB5-00332)</objectUse>
+<objectValue valueAllowed="GAASIB0" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="S1000D" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="USAF" valueForm="single" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//pmAddress/pmIdent/pmCode/@modelIdentCode</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved modelIdentCode[pmStatus].) Use of only the model identification codes "GAASIB0" (Predator allowed). (BRDP-S1-00332/BR-0YJB5-00332)</objectUse>
+<objectValue valueAllowed="GAASIB0" valueForm="single" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//dmIdent/dmCode/@systemDiffCode</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value for the attribute systemDiffCode [dmStatus].) The system difference code shall be a 2-character code and shall be limited to the following allowed values: "00" – To identify content that is universally applicable regardless of system differences; "01" = To identify UHK97000-12; "02" = To identify Predator B Extended Range; "03" = To identify Block 5 aircraft. (BRDP-S1-00334/BR-0YJB5-00334)</objectUse>
+<objectValue valueAllowed="00" valueForm="single" valueTailoring="closed">To identify content that is universally applicable regardless of system differences</objectValue>
+<objectValue valueAllowed="01" valueForm="single" valueTailoring="closed">To identify UHK97000-12</objectValue>
+<objectValue valueAllowed="02" valueForm="single" valueTailoring="closed">To identify Predator B Extended Range</objectValue>
+<objectValue valueAllowed="03" valueForm="single" valueTailoring="closed">To identify Block 5 Aircraft</objectValue>
+<objectValue valueAllowed="E" valueForm="single" valueTailoring="closed">To identify S1000D BREX</objectValue>
+<objectValue valueAllowed="0001" valueForm="single" valueTailoring="closed">To identify USAF(3048) BREX</objectValue>
+<objectValue valueAllowed="0A00" valueForm="single" valueTailoring="closed">To identify USAF(3048C) BREX</objectValue>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0014">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0014">//dmIdent/dmCode[not(string-length(@systemCode) = 2)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of unapproved character limit for the attribute systemCode [limited to 2 characters].) Use of MICC is prohibited. (BRDP-S1-00337/BR-0YJB5-00337)</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0012">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0012">//dmIdent/dmCode[not(string-length(@assyCode) = 2 or string-length(@assyCode) = 4)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of unapproved character limit for the attribute assyCode.) The assembly code shall consist of exactly two characters or 4 for a BREX data module. (BRDP-S1-00338/BR-0YJB5-00338)</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0010">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0010">//dmIdent/dmCode[not(string-length(@disassyCodeVariant) = 3 or string-length(@disassyCodeVariant) = 1)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of unapproved character limit for the attribute disassyCodeVariant.)  Disassembly code variant shall be three characters. The third character shall be incremented when creating a fieldable variant. (BRDP-S1-00342/BR-0YJB5-00342)</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0008">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0008">//pmStatus[systemBreakdownCode or functionalItemCode]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /systemBreakdownCode/ or /functionalItemCode/ [pmStatus].) Neither the system breakdown code nor the functional item code shall be used in the publication module status section. (BRDP-S1-00363/BR-0YJB5-00363)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//@listItemPrefix</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value for the attribute listItemPrefix.) The only allowed values for the attribute listItemPrefix are "pf06" and "pf07." (BRDP-S1-00507/BR-0YJB5-00507)</objectUse>
+<objectValue valueAllowed="pf06" valueForm="single" valueTailoring="closed"/>
+<objectValue valueAllowed="pf07" valueForm="single" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//@pubCodingScheme</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the attribute pubCodingScheme.) Use of the attribute pubCodingScheme is prohibited. (BRDP-S1-00541/BR-0YJB5-00541)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//process</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /process/.) Use of process schema is not allowed. (BRDP-S1-00371/BR-0YJB5-00371)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//figure/@id | //figureAlts/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id fig) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(fig-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0007">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0007">//figure[not(@id)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the attribute id on the element /figure/.) The use of the attribute id is required on /figure/.(BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0006">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0006">//figure[not(title)] | //figure/title[not(text())]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the element /title/ [within /figure/].) Use of the elements /figure/, /multimedia/, /table/, and /levelledPara/ (up to level 5) shall include a /title/. (MIL-STD-38784 4.7.10.1)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//table/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id tab) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(tab-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0005">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0005">//table[not(@id)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the attribute id on the element /table/ and/or prohibited inclusion of an unapproved value.) Internal references shall be linked (using the element /internalRef/). The use of the attribute id is required on /table/. Only the listed prefixes shall be used: "tab" for tables. (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//table[not(title)] | //table/title[not(text())]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of a table title.) Tables must have titles. (MIL-STD-38784 4.7.9.1)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//multimedia/@id | //multimediaAlts/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id mma) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(mma-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//supplyDescr/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id sup) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(sup-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//supportEquipDescr/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id seq) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(seq-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//spareDescr/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id spa) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(spa-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//para/@id | //levelledPara/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id par) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(par-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0004">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0004">//levelledPara[not(@id)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the attribute id on the element /levelledPara/ and/or prohibited inclusion of an unapproved value.) Internal references shall be linked (using the element /internalRef/). The use of the attribute id is required on /levelledPara/. Only the listed prefixes shall be used: "par" for levelledPara. (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//levelledPara[count(ancestor-or-self::levelledPara) &lt;= 5] and //levelledPara[not(title)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the element /title/ [within a level one through five /levelledPara/].) Use of the elements /figure/, /multimedia/, /table/, and /levelledPara/ (up to level 5) shall include a /title/. (MIL-STD-38784 4.7.11.5.1)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//proceduralStep/@id | //isolationStep/@id | //crewDrillStep/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id stp) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(stp-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0003">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0003">//proceduralStep[not(@id)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the attribute id on the element /proceduralStep/ and/or prohibited inclusion of an unapproved value.) Internal references shall be linked (using the element /internalRef/). The use of the attribute id is required on /proceduralStep/. Only the listed prefixes shall be used: "stp" for proceduralStep. (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0002">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0002">//crewDrillStep[not(@id)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the attribute id on the element /crewDrillStep/ and/or prohibited inclusion of an unapproved value.) Internal references shall be linked (using the element /internalRef/). The use of the attribute id is required on /crewDrillStep/. Only the listed prefixes shall be used: "stp" for crewDrillStep. (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//graphic/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id gra) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(gra-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//multimediaObject/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id mmo) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(mmo-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0001">
+<objectPath allowedObjectFlag="0" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0001">//multimediaObject[not(@id)]</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited exclusion of the attribute id on the element /multimediaObject/ and/or prohibited inclusion of an unapproved value.) Internal references shall be linked (using the element /internalRef/). The use of the attribute id is required on /multimediaObject/. Only the listed prefixes shall be used: "mmo" for multimediaObject. (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//hotspot/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id (e.g., “fig-0001-hot-0002”)) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(fig-[0-9]{4}-hot-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//parameter/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id pme) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(pme-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//zoneRef/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id zon) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(zon-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//workLocation/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id wla) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(wla-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//material/@id | //materialSetRef/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id mat) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(mat-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//materialSetRef</objectPath>
+<objectUse>Error - Prohibited use of the element materialSetRef. (BRDP-S1-00154/BR-0YJB5-00154)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="2">//accessPointRef/@id</objectPath>
+<objectUse>ERROR - Value out of range: (Prohibited inclusion of an unapproved value. Only the following prefixes for the attribute id acp) (BRDP-S1-00101/BR-0YJB5-00101)</objectUse>
+<objectValue valueAllowed="(acp-[0-9]{4})" valueForm="pattern" valueTailoring="closed"/>
+</structureObjectRule>
+<structureObjectRule changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0000">
+<objectPath allowedObjectFlag="2" changeMark="1" changeType="delete" reasonForUpdateRefIds="rfu-0000">//proceduralStepAlts | //figureAlts | //multimediaAlts</objectPath>
+<objectUse>ERROR - Rule violated: The alternates grouping concept should be used to ease configuration management as well as applicability. (BRDP-S1-00185/BR-0YJB5-00689)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//learning</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /learning/.) The use of the learning schema is not allowed. (BRDP-AF-00013/BR-0YJB5-00608)</objectUse>
+</structureObjectRule>
+<structureObjectRule>
+<objectPath allowedObjectFlag="0">//pubMedia</objectPath>
+<objectUse>ERROR - Rule violated: (Prohibited inclusion of the element /pubMedia/.) The use of the element /pubMedia/ is not allowed. (BRDP-AF-00022/BR-0YJB5-00615)</objectUse>
+</structureObjectRule>
+</structureObjectRuleGroup>
+</contextRules>
+</brex>
+</content>
+</dmodule>

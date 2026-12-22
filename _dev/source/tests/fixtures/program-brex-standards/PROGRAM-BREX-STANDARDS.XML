@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Synthetic program BREX: referential id pattern rules (USAF-style), not a shipped default. -->
+<dmodule xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://www.s1000d.org/S1000D_4-1/xml_schema_flat/brex.xsd">
+  <identAndStatusSection>
+    <dmAddress>
+      <dmIdent>
+        <dmCode modelIdentCode="USAF" systemDiffCode="A" systemCode="00" subSystemCode="0" subSubSystemCode="0" assyCode="00" disassyCode="00" disassyCodeVariant="A" infoCode="022" infoCodeVariant="A" itemLocationCode="D"/>
+        <language languageIsoCode="en" countryIsoCode="US"/>
+        <issueInfo issueNumber="001" inWork="00"/>
+      </dmIdent>
+      <dmAddressItems>
+        <issueDate day="06" month="12" year="2026"/>
+        <dmTitle>
+          <techName>Program</techName>
+          <infoName>Referential id standards (synthetic)</infoName>
+        </dmTitle>
+      </dmAddressItems>
+    </dmAddress>
+    <dmStatus issueType="new">
+      <security securityClassification="01"/>
+      <responsiblePartnerCompany enterpriseCode="TST">
+        <enterpriseName>Test</enterpriseName>
+      </responsiblePartnerCompany>
+      <originator enterpriseCode="TST">
+        <enterpriseName>Test</enterpriseName>
+      </originator>
+      <applic>
+        <displayText>
+          <simplePara>All</simplePara>
+        </displayText>
+      </applic>
+      <qualityAssurance>
+        <unverified/>
+      </qualityAssurance>
+    </dmStatus>
+  </identAndStatusSection>
+  <content>
+    <brex>
+      <contextRules rulesContext="http://www.s1000d.org/S1000D_4-1/xml_schema_flat/descript.xsd">
+        <structureObjectRuleGroup>
+          <structureObjectRule id="STD-RFU">
+            <objectPath allowedObjectFlag="2">//reasonForUpdate/@id</objectPath>
+            <objectUse>Reason-for-update id: prefix followed by dash and four digits (rfu-0000).</objectUse>
+            <objectValue valueForm="pattern" valueAllowed="re:rfu-[0-9]{4}"/>
+          </structureObjectRule>
+          <structureObjectRule id="STD-ACR">
+            <objectPath allowedObjectFlag="2">//acronymDefinition/@id</objectPath>
+            <objectUse>Acronym definition id: prefix followed by dash and four digits (acr-0000).</objectUse>
+            <objectValue valueForm="pattern" valueAllowed="re:acr-[0-9]{4}"/>
+          </structureObjectRule>
+          <structureObjectRule id="STD-FIG">
+            <objectPath allowedObjectFlag="2">//figure/@id</objectPath>
+            <objectUse>Figure id prefix-dash-four-digits.</objectUse>
+            <objectValue valueForm="pattern" valueAllowed="fig-[0-9]{4}"/>
+          </structureObjectRule>
+          <structureObjectRule id="STD-TAB">
+            <objectPath allowedObjectFlag="2">//table/@id</objectPath>
+            <objectUse>Table id prefix-dash-four-digits.</objectUse>
+            <objectValue valueForm="pattern" valueAllowed="tab-[0-9]{4}"/>
+          </structureObjectRule>
+          <structureObjectRule id="STD-PAR">
+            <objectPath allowedObjectFlag="2">//levelledPara/@id</objectPath>
+            <objectUse>Levelled para id prefix-dash-four-digits.</objectUse>
+            <objectValue valueForm="pattern" valueAllowed="par-[0-9]{4}"/>
+          </structureObjectRule>
+        </structureObjectRuleGroup>
+      </contextRules>
+    </brex>
+  </content>
+</dmodule>

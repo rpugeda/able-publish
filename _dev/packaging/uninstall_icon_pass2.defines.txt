@@ -1,0 +1,11 @@
+# ABLE 1.0.0 uninstall-icon pass 2 defines from make_patch.py
+# Pass 1 setup sha256 d524c9762abd4a80793513d1550642d52dd8e4f3a424d630ca05760590d8c6a8
+# Base uninstaller: installed uninstall.exe (renamed from unins000.exe) sha256 4f4c8b3a...
+# uninstall.ico md5 603c1361f85637e09abea1e1b1629972
+# Use with: Build-Able.ps1 -UninstIconPass2   (or ISCC with these /D values plus the icon defines)
+UninstBaseSha=4f4c8b3aa655b346e14334a25c4dc0ecdb888d0cb0af920f73148c8a45ec6cf3
+UninstIconSha=f5ff95c588fbb0a6e510915bf5637bf4db00213e63d7b85e6636a3ab2e1dea27
+UnHLen=1024
+UnR0=4229632
+UnRsLen=163840
+UnOv=4405760
