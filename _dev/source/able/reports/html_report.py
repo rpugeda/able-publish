@@ -7,6 +7,7 @@ Expand / Collapse / PDF controls are the report contract. tests/test_app.py
 test_html_spacing_tabloid_and_detail_controls rejects a drift.
 """
 import base64
+import datetime
 import difflib
 import html
 import json
@@ -14,7 +15,7 @@ import os
 import sys
 
 from .common import (APP, APP_VERSION, DIRECTION, DISPLAY_LABEL, LAYER_ROLE, MEANING, SESSION_COMPLIANCE,
-                     SESSION_WORD_CLASS, TILES, TILE_LABEL, category_key, export_name, generated_text, layer_word,
+                     SESSION_WORD_CLASS, TILES, TILE_LABEL, category_key, export_name, layer_word,
                      recommended_coa, run_record_rows, session_border_class, session_category, severity_counts,
                      short_hash, tile_counts)
 from .glyphs import glyph_key, svg
@@ -71,7 +72,7 @@ body{margin:0;padding:1in 0.33in;background:#F8FAFC;color:#0F172A;font:400 9pt/1
 .wrap{width:16in;margin:0;padding:0}
 @media screen{body{zoom:0.9}}
 .mono,code,pre,.m{font-family:'Geist Mono',Consolas,'Courier New',monospace}
-/* Header follows the S1KV report: dark bar, sky accent, meta lines, result card, PDF control. */
+/* Header: evaluation reports use the black left panel. The paired-rules report keeps the dark bar. */
 header.top{background:#0B0F14;color:#F1F5F9;padding:16px 22px;border-left:6px solid #0EA5E9;margin:0 0 14px;display:flex;align-items:stretch;gap:24px;flex-wrap:wrap;row-gap:12px;font-family:Calibri,Carlito,'Segoe UI','Liberation Sans',Geist,Arial,sans-serif}
 header.top .id{flex:1 1 560px;min-width:0}
 header.top .eyebrow{color:#38BDF8;letter-spacing:2px;font-size:12px;text-transform:uppercase;font-weight:600;font-family:inherit}
@@ -103,7 +104,8 @@ header.top .result.rb-compliant .compliance{color:#339933}
 header.top .result.rb-noncompliant .compliance{color:#B91C1C}
 header.top .result .n-find,header.top .result .n-sev,header.top .result .n-aligned{font-family:Consolas,'Courier New',monospace;font-size:9pt;font-weight:400}
 header.top .result .n-unit{font-weight:400}
-/* Session result block: background is the opposite of the GUI mode.
+/* Paired-rules block: background is the opposite of the GUI mode.
+   The evaluation session card overrides this to a white fill.
    Line 1 stays #E08A52. Line 2 keeps the result color on both card backgrounds.
    On the light block, lines 3, 4, and 6 are #000000 and the error and warning values are #800000.
    On the dark block, those lines are white and the error and warning values are #FF8A8A.
@@ -130,6 +132,31 @@ header.top .result.rb-noncompliant{background-clip:padding-box,padding-box}
 body.gui-light header.top .result.rb-noncompliant{background-image:linear-gradient(#101820,#101820)}
 body.gui-dark header.top .result.rb-noncompliant{background-image:linear-gradient(#F7F4EF,#F7F4EF)}
 header.top .result.rb-noncompliant::before{content:"";position:absolute;inset:-2pt;border:2pt solid transparent;border-image:var(--result-border) 1;pointer-events:none;-webkit-mask-image:conic-gradient(from 18deg,#000 0 24deg,transparent 24deg 31deg,#000 31deg 63deg,transparent 63deg 69deg,#000 69deg 108deg,transparent 108deg 117deg,#000 117deg 154deg,transparent 154deg 160deg,#000 160deg 201deg,transparent 201deg 209deg,#000 209deg 248deg,transparent 248deg 254deg,#000 254deg 297deg,transparent 297deg 306deg,#000 306deg 338deg,transparent 338deg 344deg,#000 344deg 360deg);mask-image:conic-gradient(from 18deg,#000 0 24deg,transparent 24deg 31deg,#000 31deg 63deg,transparent 63deg 69deg,#000 69deg 108deg,transparent 108deg 117deg,#000 117deg 154deg,transparent 154deg 160deg,#000 160deg 201deg,transparent 201deg 209deg,#000 209deg 248deg,transparent 248deg 254deg,#000 254deg 297deg,transparent 297deg 306deg,#000 306deg 338deg,transparent 338deg 344deg,#000 344deg 360deg)}
+/* Evaluation report left header: black panel, blue frame, tracked eyebrow, large title,
+   and two meta lines. Labels are white. Values are cyan. The PDF button sits under the panel. */
+body.eval-report header.top{background:transparent;border-left:0;padding:0;gap:18px;font-family:'Segoe UI',SegoeUI,Calibri,Arial,sans-serif}
+body.eval-report header.top .lead{flex:1 1 640px;min-width:0}
+body.eval-report header.top .id{background:#000000;border:6px solid #005BD1;padding:14px 14px 10px;color:#FFFFFF}
+body.eval-report header.top .eyebrow{color:#0093F5;letter-spacing:5.5px;font-size:18px;font-weight:600;line-height:1;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
+body.eval-report header.top h1{font-size:56px;margin:16px 0 20px;color:#FFFFFF;font-weight:700;line-height:1;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
+body.eval-report header.top .meta{color:#FFFFFF;font-size:24px;line-height:1.15;font-weight:600;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
+body.eval-report header.top .meta + .meta{margin-top:3px}
+body.eval-report header.top .meta .k{color:#FFFFFF;font-weight:600}
+body.eval-report header.top .meta .v{color:#00CCFF;font-weight:600}
+body.eval-report header.top .meta .sep{font-size:1em;font-weight:400;line-height:1;padding:0 0.2em;vertical-align:baseline;color:#FFFFFF}
+body.eval-report header.top .lead .actions{margin-top:8px}
+body.eval-report button.pdf{color:#005BD1;border-color:#005BD1;background:#FFFFFF}
+body.eval-report button.pdf:hover{background:#005BD1;border-color:#005BD1;color:#FFFFFF}
+/* Evaluation session card: white fill in both GUI modes. The original 2pt result border stays.
+   Lines 3, 4, and 6 are #000000. Error and warning values are #800000. */
+body.eval-report.gui-light header.top .result,body.eval-report.gui-dark header.top .result{background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF),var(--result-border);color:#000000}
+body.eval-report.gui-light header.top .result.rb-noncompliant,body.eval-report.gui-dark header.top .result.rb-noncompliant{background-image:linear-gradient(#FFFFFF,#FFFFFF)}
+body.eval-report header.top .result .counts,body.eval-report header.top .result .n-find,body.eval-report header.top .result .n-sev,body.eval-report header.top .result .n-aligned,body.eval-report header.top .result .n-unit,body.eval-report header.top .result .word,body.eval-report header.top .result .word b{color:#000000}
+body.eval-report header.top .result .n-sev .n-val{color:#800000}
+body.eval-report header.top .result .lbl{color:#E08A52}
+body.eval-report header.top .result.rb-optimal .compliance{color:#0070C0}
+body.eval-report header.top .result.rb-compliant .compliance{color:#339933}
+body.eval-report header.top .result.rb-noncompliant .compliance{color:#B91C1C}
 h2{font-size:9pt;margin:0 0 10px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:0 0 10px}
 button.brex-home,a.brex-home,a.detail-jump{display:inline-block;font:600 9pt/1 Geist,'Segoe UI',Arial,sans-serif;color:#1E3A5F;background:#fff;border:1px solid #1E3A5F;border-radius:6px;padding:4px 12px;text-decoration:none}
@@ -230,6 +257,14 @@ footer{margin-top:32px;border-top:1px solid #E2E8F0;padding-top:10px;color:#4755
   header.top .meta{color:#334155;font-size:7.5pt}
   header.top .meta b{color:#0f172a}
   header.top .meta .sep{color:#0f172a}
+  body.eval-report header.top{background:#fff;color:#111827;border:1px solid #cbd5e1;border-left:5px solid #0284c7;border-radius:4px;padding:8px 12px}
+  body.eval-report header.top .id{background:#fff;border:0;padding:0;color:#111827}
+  body.eval-report header.top h1{font-size:15pt;margin:2px 0 6px;color:#111827}
+  body.eval-report header.top .eyebrow{color:#0369a1;font-size:7pt;letter-spacing:1px}
+  body.eval-report header.top .meta{color:#334155;font-size:7.5pt;line-height:1.35}
+  body.eval-report header.top .meta .k{color:#0f172a}
+  body.eval-report header.top .meta .v{color:#0369a1}
+  body.eval-report header.top .meta .sep{color:#0f172a;font-size:1em}
   body.session-sheet .wrap > .report-section{break-before:auto;page-break-before:auto}
   body.session-sheet .tiles{display:grid;grid-template-columns:repeat(4,1fr) minmax(180px,300px);gap:8px;margin-top:8px}
   body.session-sheet .tiles .grid{grid-column:1/5;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -255,6 +290,11 @@ footer{margin-top:32px;border-top:1px solid #E2E8F0;padding-top:10px;color:#4755
   body.gui-light header.top .result.rb-compliant .compliance,body.gui-dark header.top .result.rb-compliant .compliance{color:#339933}
   body.gui-light header.top .result.rb-noncompliant .compliance,body.gui-dark header.top .result.rb-noncompliant .compliance{color:#B91C1C}
   body.gui-light header.top .result .lbl,body.gui-dark header.top .result .lbl{color:#E08A52}
+  body.eval-report.gui-light header.top .result,body.eval-report.gui-dark header.top .result{background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF),var(--result-border);color:#000000}
+  body.eval-report.gui-light header.top .result.rb-noncompliant,body.eval-report.gui-dark header.top .result.rb-noncompliant{background-image:linear-gradient(#FFFFFF,#FFFFFF)}
+  body.eval-report header.top .result .counts,body.eval-report header.top .result .n-find,body.eval-report header.top .result .n-sev,body.eval-report header.top .result .n-aligned,body.eval-report header.top .result .n-unit,body.eval-report header.top .result .word,body.eval-report header.top .result .word b{color:#000000}
+  body.eval-report header.top .result .n-sev .n-val{color:#800000}
+  body.eval-report header.top .result .lbl{color:#E08A52}
   td,td .m,td span,td b{font-size:9pt}
   .wrap > .report-section{break-before:page;page-break-before:always}
   .wrap > .report-section:first-child{break-before:auto;page-break-before:auto}
@@ -420,6 +460,31 @@ def _sep():
     return ' <span class="sep">·</span> '
 
 
+def _eval_sep():
+    """Small bullet between evaluation-report header fields."""
+    return ' <span class="sep">•</span> '
+
+
+def header_generated(run):
+    """Evaluation header time: day Month Year, h:MMAM or h:MMPM, with no timezone."""
+    g = run.get("generated") or ""
+    try:
+        dt = datetime.datetime.fromisoformat(g)
+    except ValueError:
+        return g
+    hour = dt.strftime("%I").lstrip("0") or "12"
+    return f"{dt.day} {dt.strftime('%B %Y')}, {hour}:{dt.strftime('%M')}{dt.strftime('%p')}"
+
+
+def _issue_value(issue):
+    """Issue number shown after the S1000D Issue label."""
+    text = issue or ""
+    prefix = "S1000D Issue "
+    if text.startswith(prefix):
+        return text[len(prefix):]
+    return text
+
+
 def _count_phrase(n, word):
     """Count value in bold, with the unit word in regular style."""
     unit = word if n == 1 else word + "s"
@@ -454,16 +519,19 @@ def _report_header(doc, layer_stats):
     names = [L["layer"] for L in run["layers"]]
     title = " ↔ ".join(layer_word(mode, n) for n in names)
     rules_total = sum((layer_stats or {}).get(n, {}).get("rules", 0) for n in names) if layer_stats else None
-    nf = len(doc["findings"])
-    rules_bit = f"{rules_total} compared in {run.get('duration_s', 0)} s" if rules_total is not None else "not recorded"
+    if rules_total is None:
+        rules_html = '<span class="k">Rules</span> <span class="v">not recorded</span>'
+    else:
+        rules_html = f'<span class="k">Rules</span> <span class="v">{rules_total} compared</span>'
     header = (
-        '<header class="top"><div class="id"><div class="eyebrow">BREX layer evaluation</div>'
+        '<header class="top"><div class="lead"><div class="id"><div class="eyebrow">BREX layer evaluation</div>'
         '<h1>Analytic BREX Layer Evaluator Report</h1>'
-        f'<div class="meta"><b>Generated</b> {E(generated_text(run))}{_sep()}<b>Version</b> {E(APP_VERSION)}</div>'
-        f'<div class="meta"><b>Compared</b> {E(title)}{_sep()}<b>Issue</b> {E(run.get("issue", ""))}</div>'
-        f'<div class="meta"><b>Rules</b> {E(rules_bit)}{_sep()}<b>Findings</b> {nf}{_sep()}'
-        f'<b>Aligned or single-layer</b> {run.get("aligned_or_single", 0)}</div>'
-        '<div class="actions"><button type="button" class="pdf" '
+        f'<div class="meta"><span class="k">Generated</span> <span class="v">{E(header_generated(run))}</span>'
+        f'{_eval_sep()}<span class="k">Version</span> <span class="v">{E(APP_VERSION)}</span> '
+        f'<span class="k">Compared</span>{_eval_sep()}<span class="v">{E(title)}</span></div>'
+        f'<div class="meta"><span class="k">S1000D Issue</span> <span class="v">{E(_issue_value(run.get("issue", "")))}</span>'
+        f'{_eval_sep()}{rules_html}</div>'
+        '</div><div class="actions"><button type="button" class="pdf" '
         'title="Print to PDF at tabloid landscape, 17 in by 11 in, and save beside this HTML file.">PDF</button></div>'
         f'</div>{_result_card(doc, run)}</header>')
     return run, mode, header
@@ -737,7 +805,7 @@ def build_html(doc, layer_stats=None, include_aligned=False, findings_href=None,
     if findings_pdf is None:
         findings_pdf = export_name(doc, ext="findings.pdf")
     run, mode, header = _report_header(doc, layer_stats)
-    parts = _page_open(theme, "session-sheet")
+    parts = _page_open(theme, "session-sheet eval-report")
     parts.append('<section class="report-section keep">')
     parts.append(header)
     parts.append(_comparison_bar(findings_href, findings_pdf))
@@ -760,7 +828,7 @@ def build_findings_html(doc, layer_stats=None, report_href=None, pdf_post=None, 
     if report_href is None:
         report_href = export_name(doc, ext="html")
     run, mode, header = _report_header(doc, layer_stats)
-    parts = _page_open(theme)
+    parts = _page_open(theme, "eval-report")
     parts.append('<section class="report-section keep">')
     parts.append(header)
     parts.append(_findings_bar(report_href))
