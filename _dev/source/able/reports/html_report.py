@@ -105,7 +105,7 @@ header.top .result.rb-noncompliant .compliance{color:#B91C1C}
 header.top .result .n-find,header.top .result .n-sev,header.top .result .n-aligned{font-family:Consolas,'Courier New',monospace;font-size:9pt;font-weight:400}
 header.top .result .n-unit{font-weight:400}
 /* Paired-rules block: background is the opposite of the GUI mode.
-   The evaluation session card overrides this to a white fill.
+   The evaluation session card follows the GUI mode.
    Line 1 stays #E08A52. Line 2 keeps the result color on both card backgrounds.
    On the light block, lines 3, 4, and 6 are #000000 and the error and warning values are #800000.
    On the dark block, those lines are white and the error and warning values are #FF8A8A.
@@ -147,16 +147,27 @@ body.eval-report header.top .meta .sep{font-size:1em;font-weight:400;line-height
 body.eval-report header.top .lead .actions{margin-top:8px}
 body.eval-report button.pdf{color:#005BD1;border-color:#005BD1;background:#FFFFFF}
 body.eval-report button.pdf:hover{background:#005BD1;border-color:#005BD1;color:#FFFFFF}
-/* Evaluation session card: white fill in both GUI modes. The original 2pt result border stays.
-   Lines 3, 4, and 6 are #000000. Error and warning values are #800000. */
-body.eval-report.gui-light header.top .result,body.eval-report.gui-dark header.top .result{background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF),var(--result-border);color:#000000}
-body.eval-report.gui-light header.top .result.rb-noncompliant,body.eval-report.gui-dark header.top .result.rb-noncompliant{background-image:linear-gradient(#FFFFFF,#FFFFFF)}
-body.eval-report header.top .result .counts,body.eval-report header.top .result .n-find,body.eval-report header.top .result .n-sev,body.eval-report header.top .result .n-aligned,body.eval-report header.top .result .n-unit,body.eval-report header.top .result .word,body.eval-report header.top .result .word b{color:#000000}
-body.eval-report header.top .result .n-sev .n-val{color:#800000}
+/* Evaluation session card follows the GUI mode. The original 2pt result border stays.
+   Light: white fill, black text. Dark: black fill, white text.
+   SESSION RESULT stays #E08A52. The result word and the error and warning values use the result color.
+   Light: Optimal #0070C0, Compliant #339933, Non-Compliant #C00000.
+   Dark: Optimal #40B0FF, Compliant #66CC66, Non-Compliant #FF4040. */
+body.eval-report header.top .result{text-align:center}
+body.eval-report header.top .result .compliance{font-weight:700}
+body.eval-report header.top .result .lbl{letter-spacing:3px}
+body.eval-report.gui-light header.top .result{background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF),var(--result-border);color:#000000}
+body.eval-report.gui-dark header.top .result{background-color:#000000;background-image:linear-gradient(#000000,#000000),var(--result-border);color:#FFFFFF}
+body.eval-report.gui-light header.top .result.rb-noncompliant{background-image:linear-gradient(#FFFFFF,#FFFFFF)}
+body.eval-report.gui-dark header.top .result.rb-noncompliant{background-image:linear-gradient(#000000,#000000)}
+body.eval-report.gui-light header.top .result .counts,body.eval-report.gui-light header.top .result .n-find,body.eval-report.gui-light header.top .result .n-sev,body.eval-report.gui-light header.top .result .n-aligned,body.eval-report.gui-light header.top .result .n-unit,body.eval-report.gui-light header.top .result .word,body.eval-report.gui-light header.top .result .word b{color:#000000}
+body.eval-report.gui-dark header.top .result .counts,body.eval-report.gui-dark header.top .result .n-find,body.eval-report.gui-dark header.top .result .n-sev,body.eval-report.gui-dark header.top .result .n-aligned,body.eval-report.gui-dark header.top .result .n-unit,body.eval-report.gui-dark header.top .result .word,body.eval-report.gui-dark header.top .result .word b{color:#FFFFFF}
 body.eval-report header.top .result .lbl{color:#E08A52}
-body.eval-report header.top .result.rb-optimal .compliance{color:#0070C0}
-body.eval-report header.top .result.rb-compliant .compliance{color:#339933}
-body.eval-report header.top .result.rb-noncompliant .compliance{color:#B91C1C}
+body.eval-report.gui-light header.top .result.rb-optimal .compliance,body.eval-report.gui-light header.top .result.rb-optimal .n-sev .n-val{color:#0070C0}
+body.eval-report.gui-light header.top .result.rb-compliant .compliance,body.eval-report.gui-light header.top .result.rb-compliant .n-sev .n-val{color:#339933}
+body.eval-report.gui-light header.top .result.rb-noncompliant .compliance,body.eval-report.gui-light header.top .result.rb-noncompliant .n-sev .n-val{color:#C00000}
+body.eval-report.gui-dark header.top .result.rb-optimal .compliance,body.eval-report.gui-dark header.top .result.rb-optimal .n-sev .n-val{color:#40B0FF}
+body.eval-report.gui-dark header.top .result.rb-compliant .compliance,body.eval-report.gui-dark header.top .result.rb-compliant .n-sev .n-val{color:#66CC66}
+body.eval-report.gui-dark header.top .result.rb-noncompliant .compliance,body.eval-report.gui-dark header.top .result.rb-noncompliant .n-sev .n-val{color:#FF4040}
 h2{font-size:9pt;margin:0 0 10px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:0 0 10px}
 button.brex-home,a.brex-home,a.detail-jump{display:inline-block;font:600 9pt/1 Geist,'Segoe UI',Arial,sans-serif;color:#1E3A5F;background:#fff;border:1px solid #1E3A5F;border-radius:6px;padding:4px 12px;text-decoration:none}
@@ -290,11 +301,22 @@ footer{margin-top:32px;border-top:1px solid #E2E8F0;padding-top:10px;color:#4755
   body.gui-light header.top .result.rb-compliant .compliance,body.gui-dark header.top .result.rb-compliant .compliance{color:#339933}
   body.gui-light header.top .result.rb-noncompliant .compliance,body.gui-dark header.top .result.rb-noncompliant .compliance{color:#B91C1C}
   body.gui-light header.top .result .lbl,body.gui-dark header.top .result .lbl{color:#E08A52}
-  body.eval-report.gui-light header.top .result,body.eval-report.gui-dark header.top .result{background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF),var(--result-border);color:#000000}
-  body.eval-report.gui-light header.top .result.rb-noncompliant,body.eval-report.gui-dark header.top .result.rb-noncompliant{background-image:linear-gradient(#FFFFFF,#FFFFFF)}
-  body.eval-report header.top .result .counts,body.eval-report header.top .result .n-find,body.eval-report header.top .result .n-sev,body.eval-report header.top .result .n-aligned,body.eval-report header.top .result .n-unit,body.eval-report header.top .result .word,body.eval-report header.top .result .word b{color:#000000}
-  body.eval-report header.top .result .n-sev .n-val{color:#800000}
+  body.eval-report header.top .result{text-align:center}
+  body.eval-report header.top .result .compliance{font-weight:700}
+  body.eval-report header.top .result .lbl{letter-spacing:3px}
+  body.eval-report.gui-light header.top .result{background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF),var(--result-border);color:#000000}
+  body.eval-report.gui-dark header.top .result{background-color:#000000;background-image:linear-gradient(#000000,#000000),var(--result-border);color:#FFFFFF}
+  body.eval-report.gui-light header.top .result.rb-noncompliant{background-image:linear-gradient(#FFFFFF,#FFFFFF)}
+  body.eval-report.gui-dark header.top .result.rb-noncompliant{background-image:linear-gradient(#000000,#000000)}
+  body.eval-report.gui-light header.top .result .counts,body.eval-report.gui-light header.top .result .n-find,body.eval-report.gui-light header.top .result .n-sev,body.eval-report.gui-light header.top .result .n-aligned,body.eval-report.gui-light header.top .result .n-unit,body.eval-report.gui-light header.top .result .word,body.eval-report.gui-light header.top .result .word b{color:#000000}
+  body.eval-report.gui-dark header.top .result .counts,body.eval-report.gui-dark header.top .result .n-find,body.eval-report.gui-dark header.top .result .n-sev,body.eval-report.gui-dark header.top .result .n-aligned,body.eval-report.gui-dark header.top .result .n-unit,body.eval-report.gui-dark header.top .result .word,body.eval-report.gui-dark header.top .result .word b{color:#FFFFFF}
   body.eval-report header.top .result .lbl{color:#E08A52}
+  body.eval-report.gui-light header.top .result.rb-optimal .compliance,body.eval-report.gui-light header.top .result.rb-optimal .n-sev .n-val{color:#0070C0}
+  body.eval-report.gui-light header.top .result.rb-compliant .compliance,body.eval-report.gui-light header.top .result.rb-compliant .n-sev .n-val{color:#339933}
+  body.eval-report.gui-light header.top .result.rb-noncompliant .compliance,body.eval-report.gui-light header.top .result.rb-noncompliant .n-sev .n-val{color:#C00000}
+  body.eval-report.gui-dark header.top .result.rb-optimal .compliance,body.eval-report.gui-dark header.top .result.rb-optimal .n-sev .n-val{color:#40B0FF}
+  body.eval-report.gui-dark header.top .result.rb-compliant .compliance,body.eval-report.gui-dark header.top .result.rb-compliant .n-sev .n-val{color:#66CC66}
+  body.eval-report.gui-dark header.top .result.rb-noncompliant .compliance,body.eval-report.gui-dark header.top .result.rb-noncompliant .n-sev .n-val{color:#FF4040}
   td,td .m,td span,td b{font-size:9pt}
   .wrap > .report-section{break-before:page;page-break-before:always}
   .wrap > .report-section:first-child{break-before:auto;page-break-before:auto}

@@ -2,6 +2,12 @@
 
 All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0.0. Dates are Pacific time.
 
+## Evaluation session card light and dark samples (2026-12-23)
+
+- In light mode the evaluation session result block has a white background. Lines 3, 4, and 6 are `#000000`. Optimal is `#0070C0`, Compliant is `#339933`, and Non-Compliant is `#C00000`. The error and warning values use that result color.
+- In dark mode the evaluation session result block has a black background. Lines 3, 4, and 6 are white. Optimal is `#40B0FF`, Compliant is `#66CC66`, and Non-Compliant is `#FF4040`. The error and warning values use that result color.
+- SESSION RESULT stays `#E08A52`. The result word is bold, and the card text is centered. The border stays 2pt and follows the Evaluation Session Result.
+
 ## Evaluation session card fill (2026-12-23)
 
 - The evaluation session result block has a white background in light mode and in dark mode. Lines 3, 4, and 6 are `#000000`, and the error and warning values are `#800000`. The border stays 2pt and follows the Evaluation Session Result. The left header stays a black rectangle.
