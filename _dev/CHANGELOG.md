@@ -2,6 +2,10 @@
 
 All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0.0. Dates are Pacific time.
 
+## Evaluation session card fill (2026-12-23)
+
+- The evaluation session result block has a white background in light mode and in dark mode. Lines 3, 4, and 6 are `#000000`, and the error and warning values are `#800000`. The border stays 2pt and follows the Evaluation Session Result. The left header stays a black rectangle.
+
 ## Evaluation report left header (2026-12-23)
 
 - The comparison and findings reports use a black left header with a blue frame. The eyebrow is BREX LAYER EVALUATION. The title is Analytic BREX Layer Evaluator Report. The first meta line is Generated, the date and time, Version, the version, Compared, and the compared layers. The second meta line is S1000D Issue, the issue number, Rules, the compared count, and compared. Labels are white. The date and time, version, layer names, issue number, compared count, and compared are cyan. The PDF button stays under that panel.
