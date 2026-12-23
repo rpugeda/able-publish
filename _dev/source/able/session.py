@@ -287,6 +287,8 @@ def open_saved_pdf(pdf_path):
     """Launch a PDF written from a report, and the reports folder that holds it.
 
     ABLE_EXPORT_LAUNCH=0 skips this, which the tests set. Each path opens once.
+    The PDF window stays above every other window, message box, and object.
+    An ABLE HTML report may stay above that PDF.
     """
     if os.environ.get("ABLE_EXPORT_LAUNCH", "1") == "0":
         return []
@@ -296,6 +298,8 @@ def open_saved_pdf(pdf_path):
         opened.append(folder)
     if pdf_path and _open_path(pdf_path):
         opened.append(pdf_path)
+        from .pdf_window import keep_pdf_on_top
+        keep_pdf_on_top(pdf_path)
     return opened
 
 
