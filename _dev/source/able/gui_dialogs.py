@@ -29,9 +29,31 @@ class ModalBase:
         self.hits = []
         self.win.deiconify()
         self.win.grab_set()
+        self.keep_on_top()
         self.win.protocol("WM_DELETE_WINDOW", self.close)
         self.win.bind("<Escape>", lambda e: self.close())
         self.canvas.bind("<Button-1>", self.on_click)
+
+    def keep_on_top(self):
+        """Keep this window above the GUI and every other window while it is displayed."""
+        try:
+            self.win.attributes("-topmost", True)
+        except tk.TclError:
+            pass
+        self.win.lift()
+
+    def use_opposite_accents(self):
+        """Light mode uses the dark palette, and dark mode uses the light palette."""
+        self.t = tokens("dark" if self.app.theme == "light" else "light")
+        self.border = "#1A253D" if self.app.theme == "light" else "#E08A52"
+        self.canvas.configure(bg=self.t["surface"])
+
+    def draw_accent_border(self):
+        app, c = self.app, self.canvas
+        border = max(1, int(round(app.s(7 * 96 / 72))))
+        c.create_rectangle(0, 0, self.w, app.s(3), fill=self.t["primary"], outline=self.t["primary"])
+        c.create_rectangle(border / 2, border / 2, self.w - border / 2, self.h - border / 2,
+                           outline=self.border, width=border)
 
     def hit_at(self, x, y):
         for box, kind, payload in reversed(self.hits):
@@ -163,15 +185,7 @@ class ExportDialog(ModalBase):
         self.include_aligned = False
         self.out_dir = reports_dir()
         self.message = ""
-        # Opposite accents: light mode uses the dark palette, dark mode uses the light palette.
-        self.t = tokens("dark" if app.theme == "light" else "light")
-        self.border = "#1A253D" if app.theme == "light" else "#E08A52"
-        self.canvas.configure(bg=self.t["surface"])
-        try:
-            self.win.attributes("-topmost", True)
-        except tk.TclError:
-            pass
-        self.win.lift()
+        self.use_opposite_accents()
         self.draw()
         self.win.focus_set()
 
@@ -180,10 +194,7 @@ class ExportDialog(ModalBase):
         c.delete("all")
         self.hits = []
         c.configure(bg=t["surface"])
-        border = max(1, int(round(app.s(7 * 96 / 72))))
-        c.create_rectangle(0, 0, self.w, app.s(3), fill=t["primary"], outline=t["primary"])
-        c.create_rectangle(border / 2, border / 2, self.w - border / 2, self.h - border / 2,
-                           outline=self.border, width=border)
+        self.draw_accent_border()
         pad = app.s(24)
         c.create_text(pad, pad, text="Export results", font=app.f("sans", 16, "bold"), fill=t["ink"], anchor="nw")
         c.create_text(pad, pad + app.s(26), text="Choose one or more formats. Nothing is written until you select Export.",
@@ -339,6 +350,7 @@ class ChoiceDialog(ModalBase):
         self.primary_label = primary_label
         self.secondary_label = secondary_label
         self.result = None
+        self.use_opposite_accents()
         self.draw()
         self.win.focus_set()
         self.win.bind("<Return>", lambda e: self.activate("primary"))
@@ -348,8 +360,8 @@ class ChoiceDialog(ModalBase):
         c, t, app = self.canvas, self.t, self.app
         c.delete("all")
         self.hits = []
-        c.create_rectangle(0, 0, self.w, app.s(3), fill=t["primary"], outline=t["primary"])
-        c.create_rectangle(0, 0, self.w - 1, self.h - 1, outline=t["line"])
+        c.configure(bg=t["surface"])
+        self.draw_accent_border()
         pad = app.s(24)
         c.create_text(pad, pad, text=self.title, font=app.f("sans", 16, "bold"), fill=t["ink"], anchor="nw")
         y = pad + app.s(28)

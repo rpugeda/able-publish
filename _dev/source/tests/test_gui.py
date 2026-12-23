@@ -344,6 +344,22 @@ class Gui(unittest.TestCase):
         else:
             self.assertEqual(d.border, "#E08A52")
             self.assertEqual(d.t["primary"], "#1A253D")
+        from able.gui_dialogs import ChoiceDialog, FilterDialog
+        filt = FilterDialog(self.app)
+        self.assertTrue(filt.win.attributes("-topmost"))
+        filt.close()
+        allow = ChoiceDialog(self.app, "Allow BREX changes?", "Allow authorizes applies.", "Allow", "Deny")
+        self.assertTrue(allow.win.attributes("-topmost"))
+        self.assertEqual(allow.border, d.border)
+        self.assertEqual(allow.t["primary"], d.t["primary"])
+        allow.close()
+        scope = ChoiceDialog(
+            self.app, "How should ABLE apply corrections?", "Apply every available change markup.",
+            "Apply all now", "Apply manually", note="NOTE: select Evaluate again.")
+        self.assertTrue(scope.win.attributes("-topmost"))
+        self.assertEqual(scope.border, d.border)
+        self.assertEqual(scope.t["surface"], d.t["surface"])
+        scope.close()
         with tempfile.TemporaryDirectory() as t:
             with patch("able.gui_dialogs.reports_dir", return_value=t):
                 d.checked = {"html": True, "xlsx": True, "csv": True, "json": True}

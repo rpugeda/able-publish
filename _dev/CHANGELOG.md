@@ -2,6 +2,11 @@
 
 All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0.0. Dates are Pacific time.
 
+## Apply dialogs and windows on top (2026-12-23)
+
+- In light mode, Allow BREX changes? and How should ABLE apply corrections? use dark-mode accents and a 7pt border in `#1A253D`. In dark mode, they use light-mode accents and a 7pt border in `#E08A52`.
+- Every window and message box stays above the GUI and the other windows while it is displayed.
+
 ## Session result borders and Outfit card lines (2026-12-23)
 
 - The session-result border and the paired-rules border are 2pt. The border follows the Evaluation Session Result: Optimal, Compliant, or Non-Compliant.

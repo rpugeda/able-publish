@@ -4218,8 +4218,20 @@ class AbleApp:
 
     # ------------------------------------------------------------------ slots actions
     def browse(self, k):
-        p = filedialog.askopenfilename(parent=self.root, title=f"Select the {LAYER_NAMES[k]} BREX data module",
-                                       filetypes=[("BREX data module", "*.xml *.XML"), ("All files", "*.*")])
+        try:
+            was_topmost = bool(self.root.attributes("-topmost"))
+        except tk.TclError:
+            was_topmost = False
+        try:
+            self.root.attributes("-topmost", True)
+            self.root.lift()
+            p = filedialog.askopenfilename(parent=self.root, title=f"Select the {LAYER_NAMES[k]} BREX data module",
+                                           filetypes=[("BREX data module", "*.xml *.XML"), ("All files", "*.*")])
+        finally:
+            try:
+                self.root.attributes("-topmost", was_topmost)
+            except tk.TclError:
+                pass
         if p:
             self.load_slot(k, p)
 
