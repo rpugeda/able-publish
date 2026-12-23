@@ -138,10 +138,10 @@ body.eval-report header.top .lead{flex:1 1 640px;min-width:0}
 body.eval-report header.top .id{background:#000000;border:6px solid #005BD1;padding:14px 14px 10px;color:#FFFFFF}
 body.eval-report header.top .eyebrow{color:#0093F5;letter-spacing:5.5px;font-size:18px;font-weight:600;line-height:1;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
 body.eval-report header.top h1{font-size:56px;margin:16px 0 20px;color:#FFFFFF;font-weight:700;line-height:1;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
-body.eval-report header.top .meta{color:#FFFFFF;font-size:18px;line-height:1.15;font-weight:400;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
+body.eval-report header.top .meta{color:#FFFFFF;font-size:24px;line-height:1.15;font-weight:600;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
 body.eval-report header.top .meta + .meta{margin-top:3px}
-body.eval-report header.top .meta .k{color:#FFFFFF;font-weight:400}
-body.eval-report header.top .meta .v{color:#00CCFF;font-weight:400}
+body.eval-report header.top .meta .k{color:#FFFFFF;font-weight:600}
+body.eval-report header.top .meta .v{color:#00CCFF;font-weight:600}
 body.eval-report header.top .meta .sep{font-size:1em;font-weight:400;line-height:1;padding:0 0.2em;vertical-align:baseline;color:#FFFFFF}
 body.eval-report header.top .lead .actions{margin-top:8px}
 body.eval-report button.pdf{color:#005BD1;border-color:#005BD1;background:#FFFFFF}
@@ -506,8 +506,7 @@ def _report_header(doc, layer_stats):
     if rules_total is None:
         rules_html = '<span class="k">Rules</span> <span class="v">not recorded</span>'
     else:
-        rules_html = (f'<span class="k">Rules</span> <span class="v">{rules_total}</span> '
-                      '<span class="k">compared</span>')
+        rules_html = f'<span class="k">Rules</span> <span class="v">{rules_total} compared</span>'
     header = (
         '<header class="top"><div class="lead"><div class="id"><div class="eyebrow">BREX layer evaluation</div>'
         '<h1>Analytic BREX Layer Evaluator Report</h1>'

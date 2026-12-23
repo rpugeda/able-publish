@@ -4,7 +4,7 @@ All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0
 
 ## Evaluation report left header (2026-12-23)
 
-- The comparison and findings reports use a black left header with a blue frame. The eyebrow is BREX LAYER EVALUATION. The title is Analytic BREX Layer Evaluator Report. The first meta line is Generated, the date and time, Version, the version, Compared, and the compared layers. The second meta line is S1000D Issue, the issue number, Rules, the compared count, and compared. Labels are white. Values are cyan. The PDF button stays under that panel.
+- The comparison and findings reports use a black left header with a blue frame. The eyebrow is BREX LAYER EVALUATION. The title is Analytic BREX Layer Evaluator Report. The first meta line is Generated, the date and time, Version, the version, Compared, and the compared layers. The second meta line is S1000D Issue, the issue number, Rules, the compared count, and compared. Labels are white. The date and time, version, layer names, issue number, compared count, and compared are cyan. The PDF button stays under that panel.
 
 ## Session result card type (2026-12-23)
 
