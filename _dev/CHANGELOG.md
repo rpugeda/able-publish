@@ -2,6 +2,12 @@
 
 All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0.0. Dates are Pacific time.
 
+## Session result borders and Outfit card lines (2026-12-23)
+
+- The session-result border and the paired-rules border are 3pt. The border follows the Evaluation Session Result: Optimal, Compliant, or Non-Compliant.
+- Optimal is a light-blue feathered border with a blue band, white and silver hints, and gold rays. Compliant is vibrant light green with a reddish-burnt-brown feather. Non-Compliant is bright red with maroon and a small black accent, and the path is broken.
+- Line 2 and line 3 of the session-result card use Outfit. Line 3 is slightly larger than line 1 and the count lines. The paired-rules block uses Outfit for its count and for Loaded pairs.
+
 ## Session result categories and report presentation (2026-12-22)
 
 - The declared Layers posture words are Cohesive, Coherent, Overlapping, Permissive, Fragmented, and Fractured. Optimal applies only to Cohesive. Compliant applies to Coherent, Overlapping, and Permissive. Non-Compliant applies to Fragmented and Fractured. Disjointed remains the Iterations moved-only word. Normalized stays defined and unemitted.
