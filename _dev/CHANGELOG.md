@@ -2,6 +2,10 @@
 
 All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0.0. Dates are Pacific time.
 
+## Evaluation report left header (2026-12-23)
+
+- The comparison and findings reports use a black left header with a blue frame. The eyebrow is BREX LAYER EVALUATION. The title is Analytic BREX Layer Evaluator Report. The first meta line is Generated, the date and time, Version, the version, Compared, and the compared layers. The second meta line is S1000D Issue, the issue number, Rules, the compared count, and compared. Labels are white. Values are cyan. The PDF button stays under that panel.
+
 ## Session result card type (2026-12-23)
 
 - Line 1 is SESSION RESULT, in Calibri at 9pt and `#E08A52`. Line 2 is the Evaluation Session Result in Segoe UI at 22pt. Optimal is `#0070C0`, Compliant is `#339933`, and Non-Compliant is `#B91C1C`. Line 3 is `Conformance Posture:` plus the posture word, in Consolas at 10pt. The label is regular, and the posture word is bold. Lines 4, 5, and 6 are Consolas at 9pt. The count values are bold. On the light block, lines 3, 4, and 6 are `#000000`, and the error and warning values are `#800000`. On the dark block, those lines are white, and the error and warning values are `#FF8A8A`.

@@ -1,5 +1,5 @@
 437dd766b54c716059b9f1f0974f020a415db484fc1dc7fe49b7b98ddac6aeee  Build-Able.ps1
-f233ac318b5884e2907690031aaee72ad05d50490371c92f0d9695ce1ddf6d16  CHANGELOG.md
+4c2798a95f4e652c925435cdc8d1a338d7abf7c0a45adb93209e26195c274a1a  CHANGELOG.md
 0d756e9859603c05d92ea831af0fd90bf2fcf30fc534f98850551edfc6b4f6dd  guides/ABLE_1.0.0_Developer_Guide.pdf
 42e63ef526afc61b54c5cc59a56ca405174f1285bd547b4df8ea39c72d8bc23d  guides/ABLE_1.0.0_User_Guide.pdf
 1586b3c6a5583ddb3cb7fbc3be408f6cf7ede09bd47dfcef07791cb9c1c5294f  guides_expected.txt
@@ -31,7 +31,7 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  source/able/re
 b381607f92d47e1e167685d66206fe652419f4a43052da994f9695986c24cc4b  source/able/reports/common.py
 8abe22d59870285eabba3a6e4b270d3fdc825799ec3e29031a75fe74cd8e6530  source/able/reports/csv_report.py
 cdb2360ed11947d2004fdfae81eaf115e7ef8369565932e190b62e4ecb9813ca  source/able/reports/glyphs.py
-59d9bb0ba05bfc74e7fd8a4926816087cf13890bfe68a287d806eeb353f63e36  source/able/reports/html_report.py
+4d2c6a125dbf1b6fddffd601f47a0641dae2c9c5b9292ecd0b86ef342e75b8dc  source/able/reports/html_report.py
 59a23e0b247d7eaa9014b6aad74eef8199dbb5cd88f7e48e68956ffa1cf8439f  source/able/reports/xlsx_report.py
 703c7e43a8b1bb0cb9cb8803c38feda8a95aace4ff7bd51afa8612494593c69d  source/able/session.py
 b9d32c150a77b2bb659d9cc6e124613073a0a17abbdd92fb05c2ce480c70012e  source/able/snippet_format.py
@@ -110,5 +110,5 @@ df5835c863f0482e7b6d00cae7973ad864f4fc79a324c098253a681e62e7e29a  source/tests/f
 b468672f96f8da6d77ef1532371c30e012216ee14c4310c872e609df59f2695e  source/tests/fixtures/seven-all/L1-DMC-S1000D-F-04-10-0301-00A-022A-D_001-00_EN-US.XML
 be1e93c2815d6999cb9416d64984c35873edebf2ded84fc09eec084eb2cef859  source/tests/fixtures/seven-all/L2-DMC-RONIN-A-00-00-00-00A-022A-D_004-00_EN-US.XML
 bf0282bf36b6c71de60fceb4514f0073db64ce6d81283db8f09ccb2258fa4020  source/tests/fixtures/seven-all/L3-DMC-AQ27-A-00-00-00-00A-022A-D_002-00_EN-US.XML
-dbaa563e14464d98480e8103b82c943070891757d29c520811d2c4bbc061eff2  source/tests/test_app.py
+3da5d5c9ea79d3335b1a26e4728d96276841c73dc6e600f37745136567084c86  source/tests/test_app.py
 765d0c9ba42e9ef9a5f34396c878b9b198519dca2c0f60e353baa1731c75cf03  source/tests/test_gui.py
