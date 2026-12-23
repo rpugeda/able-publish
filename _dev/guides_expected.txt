@@ -1,6 +1,6 @@
 # ABLE 1.0.0 expected guide hashes. Build-Able.ps1 refuses to run if the files in guides\ do not match.
-# Cover and interior running marks: Application Version 1.0.0 | Revision F | Release Date December 22, 2026. Checked December 23, 2026. Session-result sentences updated December 22, 2026. Install C:\IPS\able with no administrator rights; guides ship only in pugeda.guides_able_v1.0.0.zip; theme fade 350 ms with no switch tooltip; shipped built-ins (S1000D 010-00, USAF 004-00, GA-ASI 003-00); Apply to BREX asks Allow BREX changes?; reports go to the reports folder beside the program; built-in files stay in _internal\builtin; two HTML files; tests 28/55. See _dev/docs/REVISION_F.md.
+# Cover and interior running marks: Application Version 1.0.0 | Revision F | Release Date December 22, 2026. Checked December 23, 2026. Session-result border and Outfit lines updated December 23, 2026. Session-result sentences updated December 22, 2026. Install C:\IPS\able with no administrator rights; guides ship only in pugeda.guides_able_v1.0.0.zip; theme fade 350 ms with no switch tooltip; shipped built-ins (S1000D 010-00, USAF 004-00, GA-ASI 003-00); Apply to BREX asks Allow BREX changes?; reports go to the reports folder beside the program; built-in files stay in _internal\builtin; two HTML files; tests 28/55. See _dev/docs/REVISION_F.md.
 # It supersedes the Revision D pair.
 # Columns: md5  sha256  filename
-3837c24c6f886b18001cf72e09670304  d671a35367d17f1941cf8b6aa88f3f0df5918966dc9cc7117c83eb229daa2338  ABLE_1.0.0_User_Guide.pdf
-c403fc38c3700e6ad4d2de952bb17b1d  c458f207018c94a0392ab00e8fd2b68dce3af8a77ad287cc2b7793b29e902f01  ABLE_1.0.0_Developer_Guide.pdf
+21bd52d7daab6ac462cd1ca0c500bdc0  fa3ff1b3cf193b186d445654a4e69061a5a0654e9c667b5b1ea945a066f42fa0  ABLE_1.0.0_User_Guide.pdf
+0db4c824ae304fdae29e45e9288362f5  59b13943ae77f8340785b44ed2ebd4f9afed73a6bd3a48799e9f5c9f4bcbece4  ABLE_1.0.0_Developer_Guide.pdf

@@ -29,12 +29,12 @@ header.top h1{white-space:pre-wrap;font-size:calc(24px + 4pt)}
 header.top .eyebrow{font-size:calc(12px + 1pt)}
 header.top .meta{font-size:calc(13px + 1pt)}
 header.top .result .lbl{font-size:calc(11px + 1pt)}
-header.top .result .word{font-size:calc(40px + 1pt)}
-header.top .result .counts{font-size:calc(13px + 1pt)}
+header.top .result .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:calc(40px + 1pt)}
+header.top .result .counts{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:calc(15px + 5pt)}
 header.top button.pdf{font-size:calc(12.5px + 1pt)}
-header.top .r-rules{color:#CCFBF1;font-family:Geist,'Segoe UI',Arial,sans-serif}
+header.top .r-rules{color:#CCFBF1;font-family:Outfit,'Segoe UI',Arial,sans-serif}
 header.top .r-rules .lbl{font-family:'Geist Mono',Consolas,'Courier New',monospace;font-weight:600;letter-spacing:0.14em;color:#E08A52;opacity:1}
-header.top .r-rules .word{font-family:Geist,'Segoe UI',Arial,sans-serif;font-weight:600;color:#FFFFFF}
+header.top .r-rules .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:600;color:#FFFFFF}
 .bar{justify-content:flex-end}
 .pair-jumps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .pair-jumps>input{position:absolute;opacity:0;width:1px;height:1px}
@@ -54,10 +54,10 @@ table.rules-pair th,table.rules-pair thead th{color:#0F172A;font-weight:700}
   header.top .eyebrow{font-size:8pt}
   header.top .meta{font-size:8.5pt}
   header.top .result .lbl{font-size:8pt}
-  header.top .result .word{font-size:21pt}
+  header.top .result .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:21pt}
   body.gui-light header.top .r-rules .word{color:#F1EFEE}
   body.gui-dark header.top .r-rules .word{color:#1A253D}
-  header.top .result .counts{font-size:8.5pt}
+  header.top .result .counts{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:13.5pt}
   header.top .r-rules .lbl{color:#E08A52}
   a.pair-jump{color:#0f172a;background:#fff;border-color:#0284c7;font-size:10pt}
   a.pair-jump:hover,body:has(#tab-L1-L2:checked) a.pair-jump[href="#panel-L1-L2"],body:has(#tab-L1-L3:checked) a.pair-jump[href="#panel-L1-L3"],body:has(#tab-L2-L3:checked) a.pair-jump[href="#panel-L2-L3"]{background:#e0f2fe;border-color:#0284c7;color:#0f172a}

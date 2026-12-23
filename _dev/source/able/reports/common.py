@@ -105,16 +105,11 @@ SESSION_COMPLIANCE = {
     "Normalized": "Compliant",
 }
 
-# One border class per category. rb-normalized is defined for the stylesheet and is never applied.
-SESSION_BORDER_CLASS = {
-    "Fractured": "rb-fractured",
-    "Fragmented": "rb-fragmented",
-    "Disjointed": "rb-disjointed",
-    "Permissive": "rb-permissive",
-    "Overlapping": "rb-overlapping",
-    "Coherent": "rb-coherent",
-    "Cohesive": "rb-cohesive",
-    "Normalized": "rb-normalized",
+# One border class per Evaluation Session Result. The posture word still sets the rollup.
+SESSION_RESULT_BORDER = {
+    "Optimal": "rb-optimal",
+    "Compliant": "rb-compliant",
+    "Non-Compliant": "rb-noncompliant",
 }
 
 # Fractured and Fragmented keep the red word. Every other category uses the pass word.
@@ -179,10 +174,10 @@ def session_category(findings):
 def session_border_class(findings):
     """Border class for the session card, the findings-report header, and the paired-rules card.
 
-    The worst category present sets the class. Empty findings are Cohesive.
-    Normalized is never applied.
+    The Evaluation Session Result sets the class. Empty findings are Optimal.
+    A full or partial conflict rolls up to Non-Compliant.
     """
-    return SESSION_BORDER_CLASS[session_category(findings)]
+    return SESSION_RESULT_BORDER[SESSION_COMPLIANCE[session_category(findings)]]
 
 
 def verdict(doc, stopped=False):

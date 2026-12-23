@@ -7,8 +7,8 @@ ROOT = os.path.abspath(os.path.join(SPECPATH, os.pardir))
 ICON = os.path.join(ROOT, "icon", "app.ico")
 FONTS = os.path.join(ROOT, "fonts")
 FONT_DATAS = []
-# The HTML report embeds the four variable Geist faces. In a one-file exe they must travel inside the bundle.
-for _fn in ("Geist-Variable.ttf", "Geist-Italic-Variable.ttf", "GeistMono-Variable.ttf", "GeistMono-Italic-Variable.ttf"):
+# The HTML report embeds the four variable Geist faces and Outfit. In a one-file exe they must travel inside the bundle.
+for _fn in ("Geist-Variable.ttf", "Geist-Italic-Variable.ttf", "GeistMono-Variable.ttf", "GeistMono-Italic-Variable.ttf", "Outfit-Variable.ttf"):
     _p = os.path.join(FONTS, _fn)
     if not os.path.isfile(_p):
         raise SystemExit(f"missing bundled font file: {_p}")
