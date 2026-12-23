@@ -82,10 +82,11 @@ header.top .meta .sep{font-size:2.15em;font-weight:800;line-height:1;padding:0 0
 header.top .actions{margin-top:8px}
 header.top .result{position:relative;flex:0 0 auto;min-width:270px;max-width:380px;border-radius:8px;padding:10px 18px 12px;text-align:right;display:flex;flex-direction:column;justify-content:center;border:2px solid transparent}
 header.top .result .lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.85;font-weight:600}
-header.top .result .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:15px;line-height:1.45;font-weight:500;letter-spacing:0;margin:2px 0 4px;white-space:normal}
-header.top .result .counts{font-family:Calibri,Carlito,'Segoe UI','Liberation Sans',Geist,Arial,sans-serif;font-size:13px;line-height:1.45}
+header.top .result .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:calc(15px + 4pt);line-height:1.35;font-weight:400;letter-spacing:0;margin:2px 0 4px;white-space:normal}
+header.top .result .word b,header.top .result .counts b{font-weight:700}
+header.top .result .counts{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:calc(15px + 4pt);line-height:1.35;font-weight:400}
 header.top .result .counts span{white-space:nowrap}
-header.top .result .compliance{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:40px;line-height:1.05;font-weight:700;letter-spacing:1px;margin:2px 0 4px;white-space:nowrap}
+header.top .result .compliance{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:40px;line-height:1.05;font-weight:700;font-style:italic;letter-spacing:1px;margin:2px 0 4px;white-space:nowrap}
 header.top .r-pass{background:#0B3B36;border-color:#14B8A6;color:#CCFBF1}
 header.top .r-fail{background:#3B0D10;border-color:#EF4444;color:#FEE2E2}
 header.top .r-review{background:#1E1B4B;border-color:#818CF8;color:#E0E7FF}
@@ -94,19 +95,20 @@ header.top .r-review{background:#1E1B4B;border-color:#818CF8;color:#E0E7FF}
    warnings are yellow, and the aligned line is light green. */
 header.top .r-pass,header.top .r-fail,header.top .r-review{font-family:Geist,'Segoe UI',Arial,sans-serif}
 header.top .r-pass .lbl,header.top .r-fail .lbl,header.top .r-review .lbl{font-family:'Geist Mono',Consolas,'Courier New',monospace;font-weight:600;letter-spacing:0.14em;color:#E08A52;opacity:1}
-header.top .r-pass .word,header.top .r-fail .word,header.top .r-review .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:500}
-header.top .r-pass .compliance,header.top .r-fail .compliance,header.top .r-review .compliance{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:600}
+header.top .r-pass .word,header.top .r-fail .word,header.top .r-review .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:400}
+header.top .r-pass .compliance,header.top .r-fail .compliance,header.top .r-review .compliance{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:600;font-style:italic}
 header.top .r-pass .word{color:#FFFFFF}
 header.top .r-fail .word,header.top .r-review .word{color:#F41D25}
-header.top .result .n-find{font-family:'Geist Mono',Consolas,'Courier New',monospace;font-weight:500;color:#21AC4B}
-header.top .result .n-sev{font-family:Geist,'Segoe UI',Arial,sans-serif;font-weight:500;color:#FFCF0E}
-header.top .result .n-aligned{font-family:Geist,'Segoe UI',Arial,sans-serif;font-weight:500;color:#BCEF1E}
+header.top .result .n-find{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:400;color:#21AC4B}
+header.top .result .n-sev{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:400;color:#FFCF0E}
+header.top .result .n-aligned{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:400;color:#BCEF1E}
 /* Session result block: background is the opposite of the GUI mode.
    Except the session category word, text is white on the dark block and black on the light block.
-   Line 1 stays dark-mode Evaluate orange. Line 2 and line 3 use Outfit. Line 3 is slightly
-   larger than the label and the count lines. The border is 3pt and follows the Evaluation
-   Session Result. */
-body.gui-light header.top .result,body.gui-dark header.top .result{border:3pt solid transparent;background-origin:border-box;background-clip:padding-box,border-box}
+   Line 1 stays dark-mode Evaluate orange. Line 2 is the italic Evaluation Session Result.
+   Lines 3 through 6 use Outfit at the line 3 size. Conformance Posture, findings, errors,
+   warnings, and aligned or single-layer are bold. The count values stay regular.
+   The border is 2pt and follows the Evaluation Session Result. */
+body.gui-light header.top .result,body.gui-dark header.top .result{border:2pt solid transparent;background-origin:border-box;background-clip:padding-box,border-box}
 body.gui-light header.top .result{background-color:#101820;background-image:linear-gradient(#101820,#101820),var(--result-border);color:#FFFFFF}
 body.gui-light header.top .result .compliance,body.gui-light header.top .result .counts,body.gui-light header.top .result .n-find,body.gui-light header.top .result .n-sev,body.gui-light header.top .result .n-aligned,body.gui-light header.top .r-rules .word,body.gui-light header.top .r-rules .counts{color:#FFFFFF}
 body.gui-light header.top .r-pass .word{color:#F1EFEE}
@@ -128,7 +130,7 @@ header.top .result.rb-optimal{box-shadow:0 0 0 1px rgba(255,255,255,.45),0 0 12p
 header.top .result.rb-noncompliant{background-clip:padding-box,padding-box}
 body.gui-light header.top .result.rb-noncompliant{background-image:linear-gradient(#101820,#101820)}
 body.gui-dark header.top .result.rb-noncompliant{background-image:linear-gradient(#F7F4EF,#F7F4EF)}
-header.top .result.rb-noncompliant::before{content:"";position:absolute;inset:-3pt;border:3pt solid transparent;border-image:var(--result-border) 1;pointer-events:none;-webkit-mask-image:conic-gradient(from 18deg,#000 0 24deg,transparent 24deg 31deg,#000 31deg 63deg,transparent 63deg 69deg,#000 69deg 108deg,transparent 108deg 117deg,#000 117deg 154deg,transparent 154deg 160deg,#000 160deg 201deg,transparent 201deg 209deg,#000 209deg 248deg,transparent 248deg 254deg,#000 254deg 297deg,transparent 297deg 306deg,#000 306deg 338deg,transparent 338deg 344deg,#000 344deg 360deg);mask-image:conic-gradient(from 18deg,#000 0 24deg,transparent 24deg 31deg,#000 31deg 63deg,transparent 63deg 69deg,#000 69deg 108deg,transparent 108deg 117deg,#000 117deg 154deg,transparent 154deg 160deg,#000 160deg 201deg,transparent 201deg 209deg,#000 209deg 248deg,transparent 248deg 254deg,#000 254deg 297deg,transparent 297deg 306deg,#000 306deg 338deg,transparent 338deg 344deg,#000 344deg 360deg)}
+header.top .result.rb-noncompliant::before{content:"";position:absolute;inset:-2pt;border:2pt solid transparent;border-image:var(--result-border) 1;pointer-events:none;-webkit-mask-image:conic-gradient(from 18deg,#000 0 24deg,transparent 24deg 31deg,#000 31deg 63deg,transparent 63deg 69deg,#000 69deg 108deg,transparent 108deg 117deg,#000 117deg 154deg,transparent 154deg 160deg,#000 160deg 201deg,transparent 201deg 209deg,#000 209deg 248deg,transparent 248deg 254deg,#000 254deg 297deg,transparent 297deg 306deg,#000 306deg 338deg,transparent 338deg 344deg,#000 344deg 360deg);mask-image:conic-gradient(from 18deg,#000 0 24deg,transparent 24deg 31deg,#000 31deg 63deg,transparent 63deg 69deg,#000 69deg 108deg,transparent 108deg 117deg,#000 117deg 154deg,transparent 154deg 160deg,#000 160deg 201deg,transparent 201deg 209deg,#000 209deg 248deg,transparent 248deg 254deg,#000 254deg 297deg,transparent 297deg 306deg,#000 306deg 338deg,transparent 338deg 344deg,#000 344deg 360deg)}
 h2{font-size:9pt;margin:0 0 10px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:0 0 10px}
 button.brex-home,a.brex-home,a.detail-jump{display:inline-block;font:600 9pt/1 Geist,'Segoe UI',Arial,sans-serif;color:#1E3A5F;background:#fff;border:1px solid #1E3A5F;border-radius:6px;padding:4px 12px;text-decoration:none}
@@ -232,15 +234,15 @@ footer{margin-top:32px;border-top:1px solid #E2E8F0;padding-top:10px;color:#4755
   body.session-sheet .wrap > .report-section{break-before:auto;page-break-before:auto}
   body.session-sheet .tiles{display:grid;grid-template-columns:repeat(4,1fr) minmax(180px,300px);gap:8px;margin-top:8px}
   body.session-sheet .tiles .grid{grid-column:1/5;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  header.top .result{max-width:240px;padding:6px 12px 8px;border-width:3pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-  header.top .result.rb-noncompliant::before{inset:-3pt;padding:3pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header.top .result{max-width:280px;padding:6px 12px 8px;border-width:2pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header.top .result.rb-noncompliant::before{inset:-2pt;padding:2pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body.gui-light header.top .result{background-color:#101820;background-image:linear-gradient(#101820,#101820),var(--result-border);color:#FFFFFF}
   body.gui-dark header.top .result{background-color:#F7F4EF;background-image:linear-gradient(#F7F4EF,#F7F4EF),var(--result-border);color:#000000}
   header.top .result .lbl{font-size:7pt;color:#E08A52}
-  header.top .result .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:8.5pt}
-  header.top .result .counts{font-size:7.5pt}
-  header.top .result .compliance{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:20pt}
-  header.top .r-pass .compliance,header.top .r-fail .compliance,header.top .r-review .compliance{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:600}
+  header.top .result .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:12.5pt;font-weight:400}
+  header.top .result .counts{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:12.5pt;font-weight:400}
+  header.top .result .compliance{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:20pt;font-style:italic}
+  header.top .r-pass .compliance,header.top .r-fail .compliance,header.top .r-review .compliance{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:600;font-style:italic}
   body.gui-light header.top .result.rb-noncompliant{background-image:linear-gradient(#101820,#101820)}
   body.gui-dark header.top .result.rb-noncompliant{background-image:linear-gradient(#F7F4EF,#F7F4EF)}
   body.gui-light header.top .result .compliance,body.gui-light header.top .result .counts,body.gui-light header.top .result .n-find,body.gui-light header.top .result .n-sev,body.gui-light header.top .result .n-aligned{color:#FFFFFF}
@@ -415,8 +417,10 @@ def _sep():
     return ' <span class="sep">·</span> '
 
 
-def _plural(n, word):
-    return f"{n} {word}" if n == 1 else f"{n} {word}s"
+def _count_phrase(n, word):
+    """Count value in regular style, with the unit word in bold."""
+    unit = word if n == 1 else word + "s"
+    return f'<span class="n-val">{n}</span> <b>{unit}</b>'
 
 
 def _result_card(doc, run):
@@ -427,15 +431,16 @@ def _result_card(doc, run):
     css = SESSION_WORD_CLASS[word]
     band = session_border_class(findings)
     sev = severity_counts(doc)
+    aligned = run.get("aligned_or_single", 0)
     counts = (
-        f'<span class="n-find">{E(_plural(len(findings), "finding"))}</span><br/>'
-        f'<span class="n-sev">{E(_plural(sev["error"], "error"))} · {E(_plural(sev["warning"], "warning"))}</span><br/>'
-        f'<span class="n-aligned">{E(str(run.get("aligned_or_single", 0)))} aligned or single-layer</span>')
+        f'<span class="n-find">{_count_phrase(len(findings), "finding")}</span><br/>'
+        f'<span class="n-sev">{_count_phrase(sev["error"], "error")} · {_count_phrase(sev["warning"], "warning")}</span><br/>'
+        f'<span class="n-aligned"><span class="n-val">{E(str(aligned))}</span> <b>aligned or single-layer</b></span>')
     label = f"Session result: {compliance}, Conformance Posture: {word}"
     return (f'<div class="result {css} {band}" role="status" aria-label="{E(label)}">'
             '<div class="lbl">Session result</div>'
             f'<div class="compliance">{E(compliance)}</div>'
-            f'<div class="word">Conformance Posture: {E(word)}</div>'
+            f'<div class="word"><b>Conformance Posture:</b> {E(word)}</div>'
             f'<div class="counts">{counts}</div></div>')
 
 
