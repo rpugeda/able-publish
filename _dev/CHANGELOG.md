@@ -2,6 +2,12 @@
 
 All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0.0. Dates are Pacific time.
 
+## Session result card type and gradient (2026-12-23)
+
+- Optimal, Compliant, and Non-Compliant on line 2 of the session-result card are upright.
+- Line 3 keeps the report-info subtitle font and size. Lines 4 through 6 use that font, 2pt smaller than line 3.
+- Lines 2 and 3 use a light-to-dark gradient of the assigned result color. The gradient runs from the bottom right of the conformance posture line to the top left of the evaluation result.
+
 ## Session result categories and report presentation (2026-12-22)
 
 - The declared Layers posture words are Cohesive, Coherent, Overlapping, Permissive, Fragmented, and Fractured. Optimal applies only to Cohesive. Compliant applies to Coherent, Overlapping, and Permissive. Non-Compliant applies to Fragmented and Fractured. Disjointed remains the Iterations moved-only word. Normalized stays defined and unemitted.

@@ -82,9 +82,9 @@ header.top .actions{margin-top:8px}
 header.top .result{flex:0 0 auto;min-width:270px;max-width:380px;border-radius:8px;padding:10px 18px 12px;text-align:right;display:flex;flex-direction:column;justify-content:center;border:2px solid transparent}
 header.top .result .lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.85;font-weight:600}
 header.top .result .word{font-family:Calibri,Carlito,'Segoe UI','Liberation Sans',Geist,Arial,sans-serif;font-size:13px;line-height:1.5;font-weight:400;letter-spacing:0;margin:2px 0 4px;white-space:normal}
-header.top .result .counts{font-family:Calibri,Carlito,'Segoe UI','Liberation Sans',Geist,Arial,sans-serif;font-size:13px;line-height:1.45}
+header.top .result .counts{font-family:Calibri,Carlito,'Segoe UI','Liberation Sans',Geist,Arial,sans-serif;font-size:calc(13px - 2pt);line-height:1.45}
 header.top .result .counts span{white-space:nowrap}
-header.top .result .compliance{font-size:40px;line-height:1.05;font-weight:700;letter-spacing:1px;margin:2px 0 4px;white-space:nowrap}
+header.top .result .compliance{font-size:40px;line-height:1.05;font-weight:700;font-style:normal;letter-spacing:1px;margin:2px 0 4px;white-space:nowrap}
 header.top .r-pass{background:#0B3B36;border-color:#14B8A6;color:#CCFBF1}
 header.top .r-fail{background:#3B0D10;border-color:#EF4444;color:#FEE2E2}
 header.top .r-review{background:#1E1B4B;border-color:#818CF8;color:#E0E7FF}
@@ -94,14 +94,15 @@ header.top .r-review{background:#1E1B4B;border-color:#818CF8;color:#E0E7FF}
 header.top .r-pass,header.top .r-fail,header.top .r-review{font-family:Geist,'Segoe UI',Arial,sans-serif}
 header.top .r-pass .lbl,header.top .r-fail .lbl,header.top .r-review .lbl{font-family:'Geist Mono',Consolas,'Courier New',monospace;font-weight:600;letter-spacing:0.14em;color:#E08A52;opacity:1}
 header.top .r-pass .word,header.top .r-fail .word,header.top .r-review .word{font-family:Calibri,Carlito,'Segoe UI','Liberation Sans',Geist,Arial,sans-serif;font-weight:400}
-header.top .r-pass .compliance,header.top .r-fail .compliance,header.top .r-review .compliance{font-family:Geist,'Segoe UI',Arial,sans-serif;font-weight:600}
+header.top .r-pass .compliance,header.top .r-fail .compliance,header.top .r-review .compliance{font-family:Geist,'Segoe UI',Arial,sans-serif;font-weight:600;font-style:normal}
 header.top .r-pass .word{color:#FFFFFF}
 header.top .r-fail .word,header.top .r-review .word{color:#F41D25}
 header.top .result .n-find{font-family:'Geist Mono',Consolas,'Courier New',monospace;font-weight:500;color:#21AC4B}
 header.top .result .n-sev{font-family:Geist,'Segoe UI',Arial,sans-serif;font-weight:500;color:#FFCF0E}
 header.top .result .n-aligned{font-family:Geist,'Segoe UI',Arial,sans-serif;font-weight:500;color:#BCEF1E}
 /* Session result block: background is the opposite of the GUI mode.
-   Except the session category word, text is white on the dark block and black on the light block.
+   Lines 4 through 6 are white on the dark block and black on the light block.
+   Lines 2 and 3 use a light-to-dark gradient of the assigned result color.
    Line 1 stays dark-mode Evaluate orange. The border is 6.5pt and uses a blended gradient
    from the results shown in the block. */
 body.gui-light header.top .result,body.gui-dark header.top .result{border:6.5pt solid transparent;background-origin:border-box;background-clip:padding-box,border-box}
@@ -118,6 +119,15 @@ body.gui-dark header.top .r-fail .word,body.gui-dark header.top .r-review .word{
 body.gui-dark header.top .r-pass .compliance{color:#1A253D}
 body.gui-dark header.top .r-fail .compliance,body.gui-dark header.top .r-review .compliance{color:#D3122F}
 body.gui-light header.top .result .lbl,body.gui-dark header.top .result .lbl,body.gui-light header.top .r-rules .lbl,body.gui-dark header.top .r-rules .lbl{color:#E08A52}
+/* Lines 2 and 3: upright result text, light-to-dark gradient of the assigned color.
+   The gradient runs from the bottom right of the conformance posture line to the
+   top left of the evaluation result. Lines 4 through 6 stay 2pt smaller than line 3. */
+header.top .result .result-lines{background-image:linear-gradient(to top left,var(--result-grad-light),var(--result-grad-dark));-webkit-background-clip:text;background-clip:text;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header.top .result .result-lines .compliance,header.top .result .result-lines .word{font-style:normal;color:transparent;-webkit-text-fill-color:transparent}
+body.gui-light header.top .r-pass .result-lines{--result-grad-light:#F7F6F6;--result-grad-dark:#9D9B9B}
+body.gui-light header.top .r-fail .result-lines,body.gui-light header.top .r-review .result-lines{--result-grad-light:#F7AFB9;--result-grad-dark:#CD5D6D}
+body.gui-dark header.top .r-pass .result-lines{--result-grad-light:#535C6E;--result-grad-dark:#111828}
+body.gui-dark header.top .r-fail .result-lines,body.gui-dark header.top .r-review .result-lines{--result-grad-light:#D3122F;--result-grad-dark:#940D21}
 /* Category borders keep the assigned color range. The stops are blended so the 6.5pt edge has no hard lines. */
 h2{font-size:9pt;margin:0 0 10px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:0 0 10px}
@@ -227,9 +237,9 @@ footer{margin-top:32px;border-top:1px solid #E2E8F0;padding-top:10px;color:#4755
   body.gui-dark header.top .result{background-color:#F7F4EF;background-image:linear-gradient(#F7F4EF,#F7F4EF),var(--result-border);color:#000000}
   header.top .result .lbl{font-size:7pt;color:#E08A52}
   header.top .result .word{font-size:7.5pt}
-  header.top .result .counts{font-size:7.5pt}
-  header.top .result .compliance{font-size:20pt}
-  header.top .r-pass .compliance,header.top .r-fail .compliance,header.top .r-review .compliance{font-weight:600}
+  header.top .result .counts{font-size:5.5pt}
+  header.top .result .compliance{font-size:20pt;font-style:normal}
+  header.top .r-pass .compliance,header.top .r-fail .compliance,header.top .r-review .compliance{font-weight:600;font-style:normal}
   body.gui-light header.top .result .compliance,body.gui-light header.top .result .counts,body.gui-light header.top .result .n-find,body.gui-light header.top .result .n-sev,body.gui-light header.top .result .n-aligned{color:#FFFFFF}
   body.gui-light header.top .r-pass .word,body.gui-light header.top .r-pass .compliance{color:#F1EFEE}
   body.gui-light header.top .r-fail .word,body.gui-light header.top .r-review .word,body.gui-light header.top .r-fail .compliance,body.gui-light header.top .r-review .compliance{color:#F16D80}
@@ -237,6 +247,12 @@ footer{margin-top:32px;border-top:1px solid #E2E8F0;padding-top:10px;color:#4755
   body.gui-dark header.top .r-pass .word,body.gui-dark header.top .r-pass .compliance{color:#1A253D}
   body.gui-dark header.top .r-fail .word,body.gui-dark header.top .r-review .word,body.gui-dark header.top .r-fail .compliance,body.gui-dark header.top .r-review .compliance{color:#D3122F}
   body.gui-light header.top .result .lbl,body.gui-dark header.top .result .lbl{color:#E08A52}
+  header.top .result .result-lines{background-image:linear-gradient(to top left,var(--result-grad-light),var(--result-grad-dark));-webkit-background-clip:text;background-clip:text}
+  header.top .result .result-lines .compliance,header.top .result .result-lines .word{font-style:normal;color:transparent;-webkit-text-fill-color:transparent}
+  body.gui-light header.top .r-pass .result-lines{--result-grad-light:#F7F6F6;--result-grad-dark:#9D9B9B}
+  body.gui-light header.top .r-fail .result-lines,body.gui-light header.top .r-review .result-lines{--result-grad-light:#F7AFB9;--result-grad-dark:#CD5D6D}
+  body.gui-dark header.top .r-pass .result-lines{--result-grad-light:#535C6E;--result-grad-dark:#111828}
+  body.gui-dark header.top .r-fail .result-lines,body.gui-dark header.top .r-review .result-lines{--result-grad-light:#D3122F;--result-grad-dark:#940D21}
   td,td .m,td span,td b{font-size:9pt}
   .wrap > .report-section{break-before:page;page-break-before:always}
   .wrap > .report-section:first-child{break-before:auto;page-break-before:auto}
@@ -420,8 +436,10 @@ def _result_card(doc, run):
     label = f"Session result: {compliance}, Conformance Posture: {word}"
     return (f'<div class="result {css} {band}" role="status" aria-label="{E(label)}">'
             '<div class="lbl">Session result</div>'
+            '<div class="result-lines">'
             f'<div class="compliance">{E(compliance)}</div>'
             f'<div class="word">Conformance Posture: {E(word)}</div>'
+            '</div>'
             f'<div class="counts">{counts}</div></div>')
 
 
