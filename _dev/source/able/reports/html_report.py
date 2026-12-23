@@ -52,7 +52,8 @@ def _font_css():
     out = []
     for fam, fn, style in (("Geist", "Geist-Variable.ttf", "normal"), ("Geist", "Geist-Italic-Variable.ttf", "italic"),
                            ("Geist Mono", "GeistMono-Variable.ttf", "normal"),
-                           ("Geist Mono", "GeistMono-Italic-Variable.ttf", "italic")):
+                           ("Geist Mono", "GeistMono-Italic-Variable.ttf", "italic"),
+                           ("Outfit", "Outfit-Variable.ttf", "normal")):
         p = next((q for q in (os.path.join(d, fn) for d in _font_dirs()) if os.path.exists(q)), None)
         if p:
             with open(p, "rb") as fh:
@@ -79,12 +80,13 @@ header.top .meta{color:#94A3B8;font-size:13px;line-height:1.5;text-align:left;ma
 header.top .meta b{color:#CBD5E1;font-weight:600}
 header.top .meta .sep{font-size:2.15em;font-weight:800;line-height:1;padding:0 0.28em;vertical-align:-0.08em;color:#E2E8F0}
 header.top .actions{margin-top:8px}
-header.top .result{flex:0 0 auto;min-width:270px;max-width:380px;border-radius:8px;padding:10px 18px 12px;text-align:right;display:flex;flex-direction:column;justify-content:center;border:2px solid transparent}
+header.top .result{position:relative;flex:0 0 auto;min-width:270px;max-width:380px;border-radius:8px;padding:10px 18px 12px;text-align:right;display:flex;flex-direction:column;justify-content:center;border:2px solid transparent}
 header.top .result .lbl{font-size:11px;letter-spacing:2px;text-transform:uppercase;opacity:.85;font-weight:600}
-header.top .result .word{font-family:Calibri,Carlito,'Segoe UI','Liberation Sans',Geist,Arial,sans-serif;font-size:13px;line-height:1.5;font-weight:400;letter-spacing:0;margin:2px 0 4px;white-space:normal}
-header.top .result .counts{font-family:Calibri,Carlito,'Segoe UI','Liberation Sans',Geist,Arial,sans-serif;font-size:calc(13px - 2pt);line-height:1.45}
+header.top .result .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:calc(15px + 4pt);line-height:1.35;font-weight:400;letter-spacing:0;margin:2px 0 4px;white-space:normal}
+header.top .result .word b,header.top .result .counts b{font-weight:700}
+header.top .result .counts{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:calc(15px + 2pt);line-height:1.35;font-weight:400}
 header.top .result .counts span{white-space:nowrap}
-header.top .result .compliance{font-size:40px;line-height:1.05;font-weight:700;font-style:normal;letter-spacing:1px;margin:2px 0 4px;white-space:nowrap}
+header.top .result .compliance{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:40px;line-height:1.05;font-weight:700;font-style:normal;letter-spacing:1px;margin:2px 0 4px;white-space:nowrap}
 header.top .r-pass{background:#0B3B36;border-color:#14B8A6;color:#CCFBF1}
 header.top .r-fail{background:#3B0D10;border-color:#EF4444;color:#FEE2E2}
 header.top .r-review{background:#1E1B4B;border-color:#818CF8;color:#E0E7FF}
@@ -93,19 +95,22 @@ header.top .r-review{background:#1E1B4B;border-color:#818CF8;color:#E0E7FF}
    warnings are yellow, and the aligned line is light green. */
 header.top .r-pass,header.top .r-fail,header.top .r-review{font-family:Geist,'Segoe UI',Arial,sans-serif}
 header.top .r-pass .lbl,header.top .r-fail .lbl,header.top .r-review .lbl{font-family:'Geist Mono',Consolas,'Courier New',monospace;font-weight:600;letter-spacing:0.14em;color:#E08A52;opacity:1}
-header.top .r-pass .word,header.top .r-fail .word,header.top .r-review .word{font-family:Calibri,Carlito,'Segoe UI','Liberation Sans',Geist,Arial,sans-serif;font-weight:400}
-header.top .r-pass .compliance,header.top .r-fail .compliance,header.top .r-review .compliance{font-family:Geist,'Segoe UI',Arial,sans-serif;font-weight:600;font-style:normal}
+header.top .r-pass .word,header.top .r-fail .word,header.top .r-review .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:400}
+header.top .r-pass .compliance,header.top .r-fail .compliance,header.top .r-review .compliance{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:600;font-style:normal}
 header.top .r-pass .word{color:#FFFFFF}
 header.top .r-fail .word,header.top .r-review .word{color:#F41D25}
-header.top .result .n-find{font-family:'Geist Mono',Consolas,'Courier New',monospace;font-weight:500;color:#21AC4B}
-header.top .result .n-sev{font-family:Geist,'Segoe UI',Arial,sans-serif;font-weight:500;color:#FFCF0E}
-header.top .result .n-aligned{font-family:Geist,'Segoe UI',Arial,sans-serif;font-weight:500;color:#BCEF1E}
+header.top .result .n-find{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:400;color:#21AC4B}
+header.top .result .n-sev{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:400;color:#FFCF0E}
+header.top .result .n-aligned{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:400;color:#BCEF1E}
 /* Session result block: background is the opposite of the GUI mode.
-   Lines 4 through 6 are white on the dark block and black on the light block.
-   Lines 2 and 3 use a light-to-dark gradient of the assigned result color.
-   Line 1 stays dark-mode Evaluate orange. The border is 6.5pt and uses a blended gradient
-   from the results shown in the block. */
-body.gui-light header.top .result,body.gui-dark header.top .result{border:6.5pt solid transparent;background-origin:border-box;background-clip:padding-box,border-box}
+   Except the session category word, text is white on the dark block and black on the light block.
+   Line 1 stays dark-mode Evaluate orange. Line 2 is the upright Evaluation Session Result.
+   Line 3 uses Outfit at the line 3 size. Lines 4, 5, and 6 are 2pt smaller than line 3.
+   Lines 2 and 3 use a light-to-dark gradient of the assigned result color, from the
+   bottom right of the conformance posture line to the top left of the evaluation result.
+   Conformance Posture, findings, errors, warnings, and aligned or single-layer are bold.
+   The count values stay regular. The border is 2pt and follows the Evaluation Session Result. */
+body.gui-light header.top .result,body.gui-dark header.top .result{border:2pt solid transparent;background-origin:border-box;background-clip:padding-box,border-box}
 body.gui-light header.top .result{background-color:#101820;background-image:linear-gradient(#101820,#101820),var(--result-border);color:#FFFFFF}
 body.gui-light header.top .result .compliance,body.gui-light header.top .result .counts,body.gui-light header.top .result .n-find,body.gui-light header.top .result .n-sev,body.gui-light header.top .result .n-aligned,body.gui-light header.top .r-rules .word,body.gui-light header.top .r-rules .counts{color:#FFFFFF}
 body.gui-light header.top .r-pass .word{color:#F1EFEE}
@@ -119,16 +124,22 @@ body.gui-dark header.top .r-fail .word,body.gui-dark header.top .r-review .word{
 body.gui-dark header.top .r-pass .compliance{color:#1A253D}
 body.gui-dark header.top .r-fail .compliance,body.gui-dark header.top .r-review .compliance{color:#D3122F}
 body.gui-light header.top .result .lbl,body.gui-dark header.top .result .lbl,body.gui-light header.top .r-rules .lbl,body.gui-dark header.top .r-rules .lbl{color:#E08A52}
-/* Lines 2 and 3: upright result text, light-to-dark gradient of the assigned color.
-   The gradient runs from the bottom right of the conformance posture line to the
-   top left of the evaluation result. Lines 4 through 6 stay 2pt smaller than line 3. */
+/* Lines 2 and 3: light at the bottom right of the posture line, dark at the top left of the evaluation result. */
 header.top .result .result-lines{background-image:linear-gradient(to top left,var(--result-grad-light),var(--result-grad-dark));-webkit-background-clip:text;background-clip:text;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-header.top .result .result-lines .compliance,header.top .result .result-lines .word{font-style:normal;color:transparent;-webkit-text-fill-color:transparent}
 body.gui-light header.top .r-pass .result-lines{--result-grad-light:#F7F6F6;--result-grad-dark:#9D9B9B}
 body.gui-light header.top .r-fail .result-lines,body.gui-light header.top .r-review .result-lines{--result-grad-light:#F7AFB9;--result-grad-dark:#CD5D6D}
 body.gui-dark header.top .r-pass .result-lines{--result-grad-light:#535C6E;--result-grad-dark:#111828}
 body.gui-dark header.top .r-fail .result-lines,body.gui-dark header.top .r-review .result-lines{--result-grad-light:#D3122F;--result-grad-dark:#940D21}
-/* Category borders keep the assigned color range. The stops are blended so the 6.5pt edge has no hard lines. */
+body.gui-light header.top .result .result-lines .compliance,body.gui-light header.top .result .result-lines .word,body.gui-light header.top .result .result-lines .word b,body.gui-dark header.top .result .result-lines .compliance,body.gui-dark header.top .result .result-lines .word,body.gui-dark header.top .result .result-lines .word b{color:transparent;-webkit-text-fill-color:transparent;font-style:normal}
+/* Result borders follow Optimal, Compliant, or Non-Compliant. The stops are feathered.
+   Optimal beams with a light-blue edge, a blue band, white and silver hints, and gold rays.
+   Compliant is mostly vibrant light green, with a reddish-burnt-brown feather.
+   Non-Compliant is bright red with maroon and a small black accent, and the path is broken. */
+header.top .result.rb-optimal{box-shadow:0 0 0 1px rgba(255,255,255,.45),0 0 12px 2px rgba(126,200,240,.95),0 0 26px 7px rgba(246,196,69,.62)}
+header.top .result.rb-noncompliant{background-clip:padding-box,padding-box}
+body.gui-light header.top .result.rb-noncompliant{background-image:linear-gradient(#101820,#101820)}
+body.gui-dark header.top .result.rb-noncompliant{background-image:linear-gradient(#F7F4EF,#F7F4EF)}
+header.top .result.rb-noncompliant::before{content:"";position:absolute;inset:-2pt;border:2pt solid transparent;border-image:var(--result-border) 1;pointer-events:none;-webkit-mask-image:conic-gradient(from 18deg,#000 0 24deg,transparent 24deg 31deg,#000 31deg 63deg,transparent 63deg 69deg,#000 69deg 108deg,transparent 108deg 117deg,#000 117deg 154deg,transparent 154deg 160deg,#000 160deg 201deg,transparent 201deg 209deg,#000 209deg 248deg,transparent 248deg 254deg,#000 254deg 297deg,transparent 297deg 306deg,#000 306deg 338deg,transparent 338deg 344deg,#000 344deg 360deg);mask-image:conic-gradient(from 18deg,#000 0 24deg,transparent 24deg 31deg,#000 31deg 63deg,transparent 63deg 69deg,#000 69deg 108deg,transparent 108deg 117deg,#000 117deg 154deg,transparent 154deg 160deg,#000 160deg 201deg,transparent 201deg 209deg,#000 209deg 248deg,transparent 248deg 254deg,#000 254deg 297deg,transparent 297deg 306deg,#000 306deg 338deg,transparent 338deg 344deg,#000 344deg 360deg)}
 h2{font-size:9pt;margin:0 0 10px}
 .bar{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;margin:0 0 10px}
 button.brex-home,a.brex-home,a.detail-jump{display:inline-block;font:600 9pt/1 Geist,'Segoe UI',Arial,sans-serif;color:#1E3A5F;background:#fff;border:1px solid #1E3A5F;border-radius:6px;padding:4px 12px;text-decoration:none}
@@ -232,14 +243,17 @@ footer{margin-top:32px;border-top:1px solid #E2E8F0;padding-top:10px;color:#4755
   body.session-sheet .wrap > .report-section{break-before:auto;page-break-before:auto}
   body.session-sheet .tiles{display:grid;grid-template-columns:repeat(4,1fr) minmax(180px,300px);gap:8px;margin-top:8px}
   body.session-sheet .tiles .grid{grid-column:1/5;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-  header.top .result{max-width:240px;padding:6px 12px 8px;border-width:6.5pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header.top .result{max-width:280px;padding:6px 12px 8px;border-width:2pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  header.top .result.rb-noncompliant::before{inset:-2pt;padding:2pt;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body.gui-light header.top .result{background-color:#101820;background-image:linear-gradient(#101820,#101820),var(--result-border);color:#FFFFFF}
   body.gui-dark header.top .result{background-color:#F7F4EF;background-image:linear-gradient(#F7F4EF,#F7F4EF),var(--result-border);color:#000000}
   header.top .result .lbl{font-size:7pt;color:#E08A52}
-  header.top .result .word{font-size:7.5pt}
-  header.top .result .counts{font-size:5.5pt}
-  header.top .result .compliance{font-size:20pt;font-style:normal}
-  header.top .r-pass .compliance,header.top .r-fail .compliance,header.top .r-review .compliance{font-weight:600;font-style:normal}
+  header.top .result .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:12.5pt;font-weight:400}
+  header.top .result .counts{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:10.5pt;font-weight:400}
+  header.top .result .compliance{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:20pt;font-style:normal}
+  header.top .r-pass .compliance,header.top .r-fail .compliance,header.top .r-review .compliance{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:600;font-style:normal}
+  body.gui-light header.top .result.rb-noncompliant{background-image:linear-gradient(#101820,#101820)}
+  body.gui-dark header.top .result.rb-noncompliant{background-image:linear-gradient(#F7F4EF,#F7F4EF)}
   body.gui-light header.top .result .compliance,body.gui-light header.top .result .counts,body.gui-light header.top .result .n-find,body.gui-light header.top .result .n-sev,body.gui-light header.top .result .n-aligned{color:#FFFFFF}
   body.gui-light header.top .r-pass .word,body.gui-light header.top .r-pass .compliance{color:#F1EFEE}
   body.gui-light header.top .r-fail .word,body.gui-light header.top .r-review .word,body.gui-light header.top .r-fail .compliance,body.gui-light header.top .r-review .compliance{color:#F16D80}
@@ -247,12 +261,12 @@ footer{margin-top:32px;border-top:1px solid #E2E8F0;padding-top:10px;color:#4755
   body.gui-dark header.top .r-pass .word,body.gui-dark header.top .r-pass .compliance{color:#1A253D}
   body.gui-dark header.top .r-fail .word,body.gui-dark header.top .r-review .word,body.gui-dark header.top .r-fail .compliance,body.gui-dark header.top .r-review .compliance{color:#D3122F}
   body.gui-light header.top .result .lbl,body.gui-dark header.top .result .lbl{color:#E08A52}
-  header.top .result .result-lines{background-image:linear-gradient(to top left,var(--result-grad-light),var(--result-grad-dark));-webkit-background-clip:text;background-clip:text}
-  header.top .result .result-lines .compliance,header.top .result .result-lines .word{font-style:normal;color:transparent;-webkit-text-fill-color:transparent}
+  header.top .result .result-lines{background-image:linear-gradient(to top left,var(--result-grad-light),var(--result-grad-dark));-webkit-background-clip:text;background-clip:text;-webkit-print-color-adjust:exact;print-color-adjust:exact}
   body.gui-light header.top .r-pass .result-lines{--result-grad-light:#F7F6F6;--result-grad-dark:#9D9B9B}
   body.gui-light header.top .r-fail .result-lines,body.gui-light header.top .r-review .result-lines{--result-grad-light:#F7AFB9;--result-grad-dark:#CD5D6D}
   body.gui-dark header.top .r-pass .result-lines{--result-grad-light:#535C6E;--result-grad-dark:#111828}
   body.gui-dark header.top .r-fail .result-lines,body.gui-dark header.top .r-review .result-lines{--result-grad-light:#D3122F;--result-grad-dark:#940D21}
+  body.gui-light header.top .result .result-lines .compliance,body.gui-light header.top .result .result-lines .word,body.gui-light header.top .result .result-lines .word b,body.gui-dark header.top .result .result-lines .compliance,body.gui-dark header.top .result .result-lines .word,body.gui-dark header.top .result .result-lines .word b{color:transparent;-webkit-text-fill-color:transparent;font-style:normal}
   td,td .m,td span,td b{font-size:9pt}
   .wrap > .report-section{break-before:page;page-break-before:always}
   .wrap > .report-section:first-child{break-before:auto;page-break-before:auto}
@@ -364,43 +378,44 @@ def _gui_theme(theme):
     return "dark" if str(theme or "").lower() == "dark" else "light"
 
 
-def _hex_rgb(value):
-    value = value.lstrip("#")
-    return tuple(int(value[i:i + 2], 16) for i in (0, 2, 4))
-
-
-def _blend_gradient(colors, angle=128, steps=16):
-    """Blend the assigned border colors so neighboring stops do not form hard lines."""
-    last = len(colors) - 1
-    total = max(1, last * steps)
+def _share_gradient(parts, angle=128):
+    """Hold each color across its share of the border, then feather into the next color."""
+    total = sum(weight for _color, weight in parts) or 1
     stops = []
-    for i in range(total + 1):
-        pos = i / steps
-        idx = min(int(pos), last - 1) if last else 0
-        t = 0 if last == 0 else pos - idx
-        # Smoothstep keeps the assigned colors and eases the blend between them.
-        t = t * t * (3 - 2 * t)
-        start = _hex_rgb(colors[idx])
-        end = _hex_rgb(colors[min(idx + 1, last)])
-        rgb = tuple(int(round(start[c] + (end[c] - start[c]) * t)) for c in range(3))
-        pct = round(100 * i / total, 2)
-        stops.append("#{:02X}{:02X}{:02X} {}%".format(rgb[0], rgb[1], rgb[2], pct))
+    cursor = 0.0
+    last = len(parts) - 1
+    for i, (color, weight) in enumerate(parts):
+        start = 100.0 * cursor / total
+        cursor += weight
+        end = 100.0 * cursor / total
+        span = end - start
+        hold_start = start if i == 0 else start + span * 0.22
+        hold_end = end if i == last else end - span * 0.22
+        stops.append("{} {:.2f}%".format(color, hold_start))
+        stops.append("{} {:.2f}%".format(color, hold_end))
     return "linear-gradient({}deg,{})".format(angle, ",".join(stops))
 
 
-_BORDER_COLORS = {
-    "fractured": ("#FF1A1A", "#FF3B30", "#7A0000", "#FF2A2A", "#FF1414", "#E10600"),
-    "fragmented": ("#FF1A1A", "#FF3B30", "#F97316", "#FF2A2A", "#FF1414", "#FB923C", "#E10600"),
-    "disjointed": ("#F59E0B", "#F97316", "#FBBF24", "#EA580C", "#FCD34D", "#FB923C", "#D97706", "#FDBA74"),
-    "permissive": ("#F43F3F", "#F59E0B", "#FBBF24", "#F97316", "#EAB308", "#86EFAC", "#FB923C"),
-    "overlapping": ("#64748B", "#86EFAC", "#94A3B8", "#6EE7B7", "#475569", "#A7F3D0", "#6B7280", "#BBF7D0"),
-    "coherent": ("#4ADE80", "#86EFAC", "#7DD3FC", "#BBF7D0", "#38BDF8", "#CBD5E1", "#6EE7B7", "#BAE6FD"),
-    "cohesive": ("#16A34A", "#4ADE80", "#86EFAC", "#7DD3FC", "#22C55E", "#94A3B8", "#38BDF8", "#BBF7D0"),
-    "normalized": ("#94A3B8", "#CBD5E1", "#E2E8F0", "#64748B", "#F8FAFC", "#94A3B8", "#CBD5E1", "#E2E8F0"),
+# Shares follow the Evaluation Session Result. The remainder is the feather between those colors.
+_BORDER_SHARES = {
+    "optimal": (
+        ("#B9E6FF", 18), ("#FFFFFF", 2), ("#8ED0F5", 16), ("#F6C445", 2),
+        ("#A9DDF8", 16), ("#C5CDD6", 2), ("#7EC8F0", 16), ("#1E4F86", 5),
+        ("#3D7EAE", 5), ("#9AD4F4", 14), ("#F8D56B", 2), ("#D7EEF9", 2),
+    ),
+    "compliant": (
+        ("#34D37A", 20), ("#4ADE80", 23), ("#6EE7A0", 22), ("#C4A574", 8),
+        ("#A3472A", 5), ("#8B3A22", 5), ("#D7C4A3", 7), ("#8FDBA8", 10),
+    ),
+    "noncompliant": (
+        ("#FF2A2A", 18), ("#FF1A1A", 20), ("#FF3B30", 17), ("#7A0019", 8),
+        ("#000000", 1), ("#9B1B30", 7), ("#C43A3A", 14), ("#000000", 2),
+        ("#8A2430", 13),
+    ),
 }
 CSS += "".join(
-    "header.top .result.rb-{}{{--result-border:{}}}\n".format(name, _blend_gradient(colors))
-    for name, colors in _BORDER_COLORS.items()
+    "header.top .result.rb-{}{{--result-border:{}}}\n".format(name, _share_gradient(parts))
+    for name, parts in _BORDER_SHARES.items()
 )
 
 
@@ -417,8 +432,10 @@ def _sep():
     return ' <span class="sep">·</span> '
 
 
-def _plural(n, word):
-    return f"{n} {word}" if n == 1 else f"{n} {word}s"
+def _count_phrase(n, word):
+    """Count value in regular style, with the unit word in bold."""
+    unit = word if n == 1 else word + "s"
+    return f'<span class="n-val">{n}</span> <b>{unit}</b>'
 
 
 def _result_card(doc, run):
@@ -429,17 +446,17 @@ def _result_card(doc, run):
     css = SESSION_WORD_CLASS[word]
     band = session_border_class(findings)
     sev = severity_counts(doc)
+    aligned = run.get("aligned_or_single", 0)
     counts = (
-        f'<span class="n-find">{E(_plural(len(findings), "finding"))}</span><br/>'
-        f'<span class="n-sev">{E(_plural(sev["error"], "error"))} · {E(_plural(sev["warning"], "warning"))}</span><br/>'
-        f'<span class="n-aligned">{E(str(run.get("aligned_or_single", 0)))} aligned or single-layer</span>')
+        f'<span class="n-find">{_count_phrase(len(findings), "finding")}</span><br/>'
+        f'<span class="n-sev">{_count_phrase(sev["error"], "error")} · {_count_phrase(sev["warning"], "warning")}</span><br/>'
+        f'<span class="n-aligned"><span class="n-val">{E(str(aligned))}</span> <b>aligned or single-layer</b></span>')
     label = f"Session result: {compliance}, Conformance Posture: {word}"
     return (f'<div class="result {css} {band}" role="status" aria-label="{E(label)}">'
             '<div class="lbl">Session result</div>'
             '<div class="result-lines">'
             f'<div class="compliance">{E(compliance)}</div>'
-            f'<div class="word">Conformance Posture: {E(word)}</div>'
-            '</div>'
+            f'<div class="word"><b>Conformance Posture:</b> {E(word)}</div></div>'
             f'<div class="counts">{counts}</div></div>')
 
 

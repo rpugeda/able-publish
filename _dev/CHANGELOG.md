@@ -4,9 +4,13 @@ All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0
 
 ## Session result card type and gradient (2026-12-23)
 
-- Optimal, Compliant, and Non-Compliant on line 2 of the session-result card are upright.
-- Line 3 keeps the report-info subtitle font and size. Lines 4 through 6 use that font, 2pt smaller than line 3.
-- Lines 2 and 3 use a light-to-dark gradient of the assigned result color. The gradient runs from the bottom right of the conformance posture line to the top left of the evaluation result.
+- Optimal, Compliant, and Non-Compliant are upright. Lines 4, 5, and 6 are 2pt smaller than line 3. Lines 2 and 3 use a light-to-dark gradient of the assigned result color, from the bottom right of the conformance posture line to the top left of the evaluation result.
+
+## Session result borders and Outfit card lines (2026-12-23)
+
+- The session-result border and the paired-rules border are 2pt. The border follows the Evaluation Session Result: Optimal, Compliant, or Non-Compliant.
+- Optimal is a light-blue feathered border with a blue band, white and silver hints, and gold rays. Compliant is vibrant light green with a reddish-burnt-brown feather. Non-Compliant is bright red with maroon and a small black accent, and the path is broken.
+- Line 2 of the session-result card is the italic Evaluation Session Result in Outfit. Line 3 is 4pt larger than the previous line 3 size. Lines 4, 5, and 6 use the same Outfit size as line 3. Conformance Posture, findings, errors, warnings, and aligned or single-layer are bold. The count values stay regular. The paired-rules block uses Outfit for its count and for Loaded pairs, and Loaded pairs is 4pt larger.
 
 ## Session result categories and report presentation (2026-12-22)
 
