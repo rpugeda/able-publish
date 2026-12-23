@@ -893,8 +893,12 @@ class Reports(unittest.TestCase):
                     self.assertEqual(response.status, 200)
                 self.assertTrue(Path(findings[0][:-5] + ".pdf").is_file())
                 launched = []
+                kept = []
                 real_open = S._open_path
+                import able.pdf_window as pdf_window
+                real_keep = pdf_window.keep_pdf_on_top
                 S._open_path = lambda path: launched.append(path) or True
+                pdf_window.keep_pdf_on_top = lambda path: kept.append(path)
                 os.environ["ABLE_EXPORT_LAUNCH"] = "1"
                 try:
                     request = urllib.request.Request(url.group(1), data=body, method="POST")
@@ -903,9 +907,13 @@ class Reports(unittest.TestCase):
                         self.assertEqual(response.status, 200)
                     pdf = findings[0][:-5] + ".pdf"
                     self.assertEqual(launched, [os.path.abspath(t), pdf])
+                    self.assertEqual(kept, [pdf])
                     self.assertEqual(len(launched), len(set(launched)))
+                    self.assertTrue(pdf_window.is_able_html_report("Analytic BREX Layer Evaluator report"))
+                    self.assertFalse(pdf_window.is_able_html_report("ABLE message"))
                 finally:
                     S._open_path = real_open
+                    pdf_window.keep_pdf_on_top = real_keep
                     os.environ["ABLE_EXPORT_LAUNCH"] = "0"
                 escaped = (token.group(1) + "\n../secret.html").encode("utf-8")
                 request = urllib.request.Request(url.group(1), data=escaped, method="POST")
