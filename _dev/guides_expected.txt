@@ -2,5 +2,5 @@
 # Cover and interior running marks: Application Version 1.0.0 | Revision F | Release Date December 22, 2026. Checked December 23, 2026. Session-result card type updated December 23, 2026. Apply dialogs and windows on top updated December 23, 2026. Session-result sentences updated December 22, 2026. Install C:\IPS\able with no administrator rights; guides ship only in pugeda.guides_able_v1.0.0.zip; theme fade 350 ms with no switch tooltip; shipped built-ins (S1000D 010-00, USAF 004-00, GA-ASI 003-00); Apply to BREX asks Allow BREX changes?; reports go to the reports folder beside the program; built-in files stay in _internal\builtin; two HTML files; tests 28/55. See _dev/docs/REVISION_F.md.
 # It supersedes the Revision D pair.
 # Columns: md5  sha256  filename
-0a469b8be2492a39e219f195e3b1048f  42e63ef526afc61b54c5cc59a56ca405174f1285bd547b4df8ea39c72d8bc23d  ABLE_1.0.0_User_Guide.pdf
+242bd66fca1880507e9d9a62f42f6226  3875c2f8956819e43c8c5d791da8c79db29423892745c66776ef883d45fb82e2  ABLE_1.0.0_User_Guide.pdf
 edbe75e611a62c895565712d677908ee  0d756e9859603c05d92ea831af0fd90bf2fcf30fc534f98850551edfc6b4f6dd  ABLE_1.0.0_Developer_Guide.pdf

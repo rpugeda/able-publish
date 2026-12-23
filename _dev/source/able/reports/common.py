@@ -101,13 +101,13 @@ SESSION_COMPLIANCE = {
     "Permissive": "Compliant",
     "Overlapping": "Compliant",
     "Coherent": "Compliant",
-    "Cohesive": "Optimal",
+    "Cohesive": "Optimized",
     "Normalized": "Compliant",
 }
 
 # One border class per Evaluation Session Result. The posture word still sets the rollup.
 SESSION_RESULT_BORDER = {
-    "Optimal": "rb-optimal",
+    "Optimized": "rb-optimal",
     "Compliant": "rb-compliant",
     "Non-Compliant": "rb-noncompliant",
 }
@@ -174,7 +174,7 @@ def session_category(findings):
 def session_border_class(findings):
     """Border class for the session card, the findings-report header, and the paired-rules card.
 
-    The Evaluation Session Result sets the class. Empty findings are Optimal.
+    The Evaluation Session Result sets the class. Empty findings are Optimized.
     A full or partial conflict rolls up to Non-Compliant.
     """
     return SESSION_RESULT_BORDER[SESSION_COMPLIANCE[session_category(findings)]]
