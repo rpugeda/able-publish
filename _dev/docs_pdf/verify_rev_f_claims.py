@@ -1,7 +1,7 @@
 """Fail unless the Revision F books match the current claims.
 
 Every cover and every interior running header and footer reads Application
-Version 1.0.0, Revision F, Release Date December 18, 2026. The logic model
+Version 1.0.0, Revision F, Release Date December 22, 2026. The logic model
 carries the same three marks on every page. The claim matrix is
 _dev/docs/REVISION_F.md.
 
@@ -26,7 +26,7 @@ TITLES = {
     "User": "ABLE 1.0.0 User Guide | Revision F",
     "Developer": "ABLE 1.0.0 Developer Guide | Revision F",
 }
-SUBJECT = "Application Version 1.0.0 | Revision F | Release Date December 18, 2026"
+SUBJECT = "Application Version 1.0.0 | Revision F | Release Date December 22, 2026"
 
 # These phrases describe retired behavior. They may appear only inside a
 # revision-history table, and only when the line is not teaching them as current.
@@ -90,15 +90,24 @@ USER_NEEDLES = (
     "saves the PDF beside",
     "Table headers are bold",
     "Fragmented",
-    "session category",
-    "most serious result",
+    "Conformance Posture",
+    "Evaluation Session Result",
+    "6.5pt",
+    "90%",
+    "Fractured",
+    "Cohesive",
+    "worst",
     "REVISION_F.md",
     "Select Evaluate",
 )
 DEV_F_NEEDLES = (
     "Evaluation did not run",
-    "session category",
-    "most serious result",
+    "Conformance Posture",
+    "Evaluation Session Result",
+    "6.5pt",
+    "90%",
+    "Fractured",
+    "worst",
     "REVISION_F.md",
     "0.33 in",
     "Table headers are bold",
@@ -124,6 +133,11 @@ LOGIC_NEEDLES = (
     "zero findings",
     "There is no pink border.",
     "6.4 Pairing a session with one category",
+    "Conformance Posture",
+    "Evaluation Session Result",
+    "6.5pt",
+    "90%",
+    "source of truth",
 )
 
 # Taught as present behavior, these phrases are retired. A revision-history
@@ -136,17 +150,8 @@ BINARY_NOW = (
     "only info findings",
     "bright border",
 )
-# Model detail belongs in the logic model, not in the current guide pages.
-GUIDE_MODEL = (
-    "fractured is a conflict",
-    "worst finding",
-    "non-compliant",
-    "zero findings",
-    "pink border",
-    "disjointed",
-    "it is optimal",
-    "cohesive is",
-)
+# The guides now describe the declared categories. The rules-button ban stays.
+GUIDE_MODEL = ()
 SAMPLE_HASH = "129416039b9ef3a6bf9208ef977f5f05cb3fb0378b38aadcfee782c737bddfc1"
 DEV_NEEDLES = (
     r"C:\IPS\able",
@@ -287,8 +292,8 @@ def check_running_revision(page: pymupdf.Page, label: str, fails: list[str]) -> 
     folded = joined.lower()
     if "1.0.0" not in joined:
         fails.append(f"{label} p{page.number + 1} header/footer is missing Application Version 1.0.0")
-    if "december 18, 2026" not in folded:
-        fails.append(f"{label} p{page.number + 1} header/footer is missing Release Date December 18, 2026")
+    if "december 22, 2026" not in folded:
+        fails.append(f"{label} p{page.number + 1} header/footer is missing Release Date December 22, 2026")
     if "revision f" not in folded and not re.search(r"\bF\b", joined):
         fails.append(f"{label} p{page.number + 1} header/footer is missing Revision F")
     if "3.1.0" in joined:
@@ -332,6 +337,13 @@ def check_body(page: pymupdf.Page, label: str, fails: list[str]) -> None:
         "opens its folder",
         "workbook opens its folder",
         "choosing any format also writes and opens",
+        "0.25 in",
+        "scales with the window",
+        "does not scale",
+        "full work-area",
+        "border is 9pt",
+        "the card shows the session category",
+        "bright red with black",
     ):
         if phrase in folded:
             fails.append(f"{label} p{page.number + 1} still states a retired fact ({phrase})")
@@ -407,8 +419,8 @@ def check_cover(path: Path, fails: list[str]) -> None:
     label = path.name
     if "1.0.0" not in text and "1.0.0" not in compact and "1 . 0 . 0" not in text:
         fails.append(f"{label} cover is missing Application Version 1.0.0")
-    if "december 18, 2026" not in folded:
-        fails.append(f"{label} cover is missing Release Date December 18, 2026")
+    if "december 22, 2026" not in folded:
+        fails.append(f"{label} cover is missing Release Date December 22, 2026")
     guide_cover = path.name in {
         "ABLE_1.0.0_User_Guide.pdf",
         "ABLE_1.0.0_Developer_Guide.pdf",
@@ -417,7 +429,7 @@ def check_cover(path: Path, fails: list[str]) -> None:
         collapsed = " ".join(collapse_letters(text).split()).lower()
         if "revision" not in collapsed or re.search(r"\bf\b", collapsed) is None:
             fails.append(f"{label} cover is missing Revision F")
-        if re.search(r"revision\s*f\s*[·.•]\s*december\s*18,\s*2026", folded):
+        if re.search(r"revision\s*f\s*[·.•]\s*december\s*22,\s*2026", folded):
             fails.append(f"{label} cover still shows the revision badge")
     elif "revision f" not in folded and "revisionf" not in compact:
         fails.append(f"{label} cover is missing Revision F")
@@ -440,7 +452,7 @@ def check_logic_pages(path: Path, fails: list[str]) -> None:
     doc = pymupdf.open(path)
     for page in doc:
         folded = " ".join(page.get_text("text").split()).lower()
-        if "1.0.0" not in folded or "december 18, 2026" not in folded or "revision f" not in folded or "3.1.0" in folded:
+        if "1.0.0" not in folded or "december 22, 2026" not in folded or "revision f" not in folded or "3.1.0" in folded:
             fails.append(f"{path.name} p{page.number + 1} is missing the version, revision, or release date")
     doc.close()
 
@@ -515,7 +527,7 @@ def check_source(fails: list[str]) -> None:
         ("publish checks revision F", "verify_rev_f_claims.py" in publish and "verify_rev_e_claims.py" not in publish),
         ("publish checks run record", "check_report_run_record.py" in publish),
         ("report revision F", 'APP_REVISION = "F"' in (SRC / "able" / "engine" / "report.py").read_text(encoding="utf-8")),
-        ("report release date", 'RELEASE_DATE = "December 18, 2026"' in (SRC / "able" / "engine" / "report.py").read_text(encoding="utf-8")),
+        ("report release date", 'RELEASE_DATE = "December 22, 2026"' in (SRC / "able" / "engine" / "report.py").read_text(encoding="utf-8")),
         ("run record heading", '<h2>Run record</h2>' in (SRC / "able" / "reports" / "html_report.py").read_text(encoding="utf-8")),
         ("no retrieved by", "Retrieved by" not in (SRC / "able" / "reports" / "html_report.py").read_text(encoding="utf-8")),
         ("carbon black prefix", "$CbPrefix = 'pugeda.'" in publish),

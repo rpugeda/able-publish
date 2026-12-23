@@ -100,7 +100,7 @@ def finish(pdf: Path, pages: dict[str, int]) -> None:
         {
             "title": "ABLE 1.0.0 Logic Model | Revision F",
             "author": "DATUM SUITE",
-            "subject": "Application Version 1.0.0 | Revision F | Release Date December 18, 2026",
+            "subject": "Application Version 1.0.0 | Revision F | Release Date December 22, 2026",
             "keywords": "ABLE, Logic Model, Revision F",
             "creator": "ABLE Logic Model",
         }
@@ -144,7 +144,7 @@ def check(pdf: Path) -> None:
         fails.append("cover document type is not Logic Model")
     for page in doc:
         folded = " ".join(page.get_text("text").split()).lower()
-        if "1.0.0" not in folded or "revision f" not in folded or "december 18, 2026" not in folded:
+        if "1.0.0" not in folded or "revision f" not in folded or "december 22, 2026" not in folded:
             fails.append(f"page {page.number + 1} is missing a Revision F mark")
         for phrase in ("rules button", "current layering integrity tableau", "brex layering assessment report"):
             if phrase in folded:

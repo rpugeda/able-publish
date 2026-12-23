@@ -1,8 +1,10 @@
 """Open an HTML report window.
 
-The sheet is 17 by 11 (html_report @page). On screen the report does not scale with the
-window. The window uses the full work-area height, stays wide enough for the left and
-right margins and the session result block, and is anchored to the left limit.
+The sheet is 17 by 11 (html_report @page). On screen the page launches at 90% zoom.
+The window keeps the 17 by 11 ratio so the report columns and the session-result and
+paired-rules blocks stay visible. The window is centered when it fits. If the screen
+is wider than the report window, the window launches at the max height and stays
+anchored to the left limit.
 """
 import os
 import subprocess
@@ -14,6 +16,7 @@ from pathlib import Path
 # html_report CSS: @page{size:17in 11in}. The on-screen sheet is that page.
 PAGE_WIDTH_IN = 17
 PAGE_HEIGHT_IN = 11
+PAGE_ZOOM = 0.9
 _REPORT_TITLE = "Analytic BREX Layer Evaluator report"
 _ABLE_TITLE = "Analytic BREX Layer Evaluator (ABLE)"
 
@@ -39,18 +42,20 @@ def _ratio_size(max_width, max_height):
 
 def report_client_size(screen_width, screen_height, dpi_x=96, dpi_y=96,
                        frame_left=0, frame_top=0, frame_right=0, frame_bottom=0):
-    """Client size and whether the full 17 in sheet fits.
+    """Client size and whether the 90% sheet fits.
 
-    Height is the work-area height. Width is the 17 in sheet when that sheet fits,
-    so the left and right margins and the session result block stay visible.
+    The window keeps the 17 by 11 ratio. Width and height are the largest such
+    rectangle that fits in the work area, so the scaled columns and the session
+    result block stay visible when that rectangle can hold them.
     """
     if dpi_y is None:
         dpi_y = dpi_x
     avail_w = max(1, int(screen_width) - int(frame_left) - int(frame_right))
     avail_h = max(1, int(screen_height) - int(frame_top) - int(frame_bottom))
-    sheet_w = int(round(PAGE_WIDTH_IN * dpi_x))
-    width = min(avail_w, sheet_w)
-    return width, avail_h, sheet_w <= avail_w
+    width, height = _ratio_size(avail_w, avail_h)
+    sheet_w = int(round(PAGE_WIDTH_IN * dpi_x * PAGE_ZOOM))
+    sheet_h = int(round(PAGE_HEIGHT_IN * dpi_y * PAGE_ZOOM))
+    return width, height, sheet_w <= width and sheet_h <= height
 
 
 def report_window_box(screen_left, screen_top, screen_width, screen_height,
@@ -58,7 +63,9 @@ def report_window_box(screen_left, screen_top, screen_width, screen_height,
                       dpi_x=96, dpi_y=96):
     """Outer window rectangle (x, y, w, h).
 
-    The window uses the full work-area height and is anchored to the left limit.
+    The window keeps the 17 by 11 ratio. It is centered when the screen is not
+    wider than the window. If the screen is wider, the window uses the max height
+    and stays anchored to the left limit.
     """
     if dpi_y is None:
         dpi_y = dpi_x
@@ -66,7 +73,13 @@ def report_window_box(screen_left, screen_top, screen_width, screen_height,
         screen_width, screen_height, dpi_x, dpi_y, frame_left, frame_top, frame_right, frame_bottom)
     outer_w = int(report_width + frame_left + frame_right)
     outer_h = int(report_height + frame_top + frame_bottom)
-    return int(screen_left), int(screen_top), outer_w, outer_h
+    if int(screen_width) > outer_w:
+        x = int(screen_left)
+        y = int(screen_top)
+    else:
+        x = int(screen_left + max(0, (int(screen_width) - outer_w) // 2))
+        y = int(screen_top + max(0, (int(screen_height) - outer_h) // 2))
+    return x, y, outer_w, outer_h
 
 
 def chromium_command(exe, path, box):
@@ -455,9 +468,8 @@ def _place_hwnd(user32, hwnd, screen):
 def _fit_page(user32, hwnd, report_w, report_h):
     """Drop the sizing frame when the page is larger than the screen will otherwise allow.
 
-    A captioned window cannot exceed SM_CXMAXTRACK. The page is 17 in wide, which is
-    wider than some screens. A popup window can be that size and stay anchored to the
-    left limit. Alt+F4 still closes it.
+    A captioned window cannot exceed SM_CXMAXTRACK. The 17 by 11 window can be wider
+    than some screens. A popup window can be that size. Alt+F4 still closes it.
     """
     max_w = int(user32.GetSystemMetrics(59))
     max_h = int(user32.GetSystemMetrics(60))

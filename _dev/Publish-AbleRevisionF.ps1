@@ -23,7 +23,7 @@
   The User Guide, Developer Guide, and Logic Model are checked with docs_pdf\verify_rev_f_claims.py and against
   guides_expected.txt before any of that work. docs_pdf\check_report_run_record.py then writes the reports and
   fails unless every report ends with the run record for Application Version 1.0.0, Revision F, Release Date
-  December 18, 2026. They are written only to pugeda.guides_able_v1.0.0.zip.
+  December 22, 2026. They are written only to pugeda.guides_able_v1.0.0.zip.
   Every Carbon Black zip file name starts with pugeda.
   A hash mismatch or a whole-book claim failure stops the script.
   After the new CB_submission_<stamp>_able100revF folder is written, older CB_submission_*_able100*

@@ -1,15 +1,15 @@
 # Analytic BREX Layer Evaluator (ABLE) 1.0.0: packaging prep
 
-Prepared 2026-12-04 (Pacific); current release updated 2026-12-18 for Application Version 1.0.0 | Revision F. Release Date December 18, 2026.
+Prepared 2026-12-04 (Pacific); current release updated 2026-12-22 for Application Version 1.0.0 | Revision F. Release Date December 22, 2026.
 The executables are compiled on the developer's PC with `..\Build-Able.ps1`. The two guide PDFs are in `..\guides`.
 `Publish-AbleRevisionF.ps1` checks them with `docs_pdf\verify_rev_f_claims.py` and against `..\guides_expected.txt`
 before it writes a submission. They ship only as `pugeda.guides_able_v1.0.0.zip`. They are not installed under `C:\IPS\able`
 and they are not inside `setup_able_v1.0.0.exe`.
 
-## Release 1.0.0 Revision F (2026-12-18)
+## Release 1.0.0 Revision F (2026-12-22)
 
 - Guides: `ABLE_1.0.0_User_Guide.pdf` and `ABLE_1.0.0_Developer_Guide.pdf`, both
-  "Application Version 1.0.0 | Revision F", Release Date December 18, 2026. The revision summary lists Version 1.0.0 and Rev A through Rev F. Rev F is the current revision. The books were edited in place.
+  "Application Version 1.0.0 | Revision F", Release Date December 22, 2026. The revision summary lists Version 1.0.0 and Rev A through Rev F. Rev F is the current revision. The books were edited in place.
   Claims: `..\docs\REVISION_F.md`. The whole-book check is `py -3.13 -B ..\docs_pdf\verify_rev_f_claims.py`.
 
 ## Historical: Release 1.0.0 Revision E (2026-12-11)
@@ -219,7 +219,7 @@ folder on C: with `/DIR=`, copy `uninstall.exe` out, then uninstall it.
 
 ### 4. Build the Carbon Black submission set (Revision F)
 
-Before those release steps, run `py -3.13 -B ..\docs_pdf\check_report_run_record.py`. It writes a Layers report and an Iterations report and fails unless every report file ends with the run record. The section opens with the Run record heading. The record shows Application Version 1.0.0, Revision F, and Release Date December 18, 2026 under Revision. `Publish-AbleRevisionF.ps1` runs this check with the guide check.
+Before those release steps, run `py -3.13 -B ..\docs_pdf\check_report_run_record.py`. It writes a Layers report and an Iterations report and fails unless every report file ends with the run record. The section opens with the Run record heading. The record shows Application Version 1.0.0, Revision F, and Release Date December 22, 2026 under Revision. `Publish-AbleRevisionF.ps1` runs this check with the guide check.
 
 On the build PC run `..\Publish-AbleRevisionF.ps1`. It runs the unit tests, `Build-Able.ps1`, the silent install
 to `C:\IPS\able`, and `Test-AbleInstall.ps1 -RunCli` before it packages anything. The build PC is not scanned.

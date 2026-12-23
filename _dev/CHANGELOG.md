@@ -2,6 +2,16 @@
 
 All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0.0. Dates are Pacific time.
 
+## Session result categories and report presentation (2026-12-22)
+
+- The declared Layers posture words are Cohesive, Coherent, Overlapping, Permissive, Fragmented, and Fractured. Optimal applies only to Cohesive. Compliant applies to Coherent, Overlapping, and Permissive. Non-Compliant applies to Fragmented and Fractured. Disjointed remains the Iterations moved-only word. Normalized stays defined and unemitted.
+- The session word is the worst finding. The Evaluation Logic Model records the category analysis, the pairing method, and why that worst-finding rule is the source of truth for one layer and for the L1-L2-L3 chain.
+- Line 1 of the session-result card is Session result, in `#E08A52`. Line 2 is the Evaluation Session Result. Line 3 is `Conformance Posture:` plus the posture word. Lines 3 through 6 use the report-info subtitle font and size.
+- The session-result border and the paired-rules border are 6.5pt. The black stops are removed from the Fractured, Fragmented, and Permissive gradients. The border still follows the worst category. A full or partial conflict selects the Fractured border.
+- On screen the report launches at 90% zoom. The window keeps the 17 by 11 ratio. It is centered when it fits. If the screen is wider than the report window, the window launches at the max height and stays anchored to the left limit.
+- In light mode, Export results uses dark-mode accents and a 7pt border in `#1A253D`. In dark mode, it uses light-mode accents and a 7pt border in `#E08A52`. The Export results window stays above the other windows.
+- Application Version 1.0.0, Revision F, Release Date December 22, 2026.
+
 ## Report sheet, export, and session block (2026-12-22)
 
 - Header separators on the evaluation reports and the paired-rules report are larger, so each field has a visible start and end.

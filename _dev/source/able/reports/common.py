@@ -4,7 +4,7 @@ import datetime
 APP = "Analytic BREX Layer Evaluator"
 APP_VERSION = "1.0.0"
 APP_REVISION = "F"
-RELEASE_DATE = "December 18, 2026"
+RELEASE_DATE = "December 22, 2026"
 
 CATEGORIES = ["conflict", "loosening", "widening", "hardening", "narrowing", "overlap", "duplicate"]
 TILES = ["conflict_full", "conflict_partial", "loosening", "widening", "hardening", "narrowing", "overlap", "duplicate"]

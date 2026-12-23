@@ -14,7 +14,7 @@ SCHEMA_ID = "able.findings/1.1"
 APP = "Analytic BREX Layer Evaluator"
 APP_VERSION = "1.0.0"
 APP_REVISION = "F"
-RELEASE_DATE = "December 18, 2026"
+RELEASE_DATE = "December 22, 2026"
 CANON = ("Canonical JSON per RFC 8785: JSON with sorted keys, no whitespace, UTF-8; hashed object = "
          "{'run': stored run object without its 'record' member, 'findings': stored findings array}")
 
