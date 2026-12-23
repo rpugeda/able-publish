@@ -358,7 +358,7 @@ class Reports(unittest.TestCase):
                 self.assertIn(">Revision</th>", tail)
                 self.assertIn(">F</td>", tail)
                 self.assertIn(">Release Date</th>", tail)
-                self.assertIn(">December 18, 2026</td>", tail)
+                self.assertIn(">December 22, 2026</td>", tail)
                 self.assertLess(tail.index(">Revision</th>"), tail.index(">Release Date</th>"))
                 self.assertGreater(page.rfind("Run record"), page.rfind("report-section"))
             book = [p for p in written if str(p).endswith(".xlsx")][0]
@@ -366,13 +366,13 @@ class Reports(unittest.TestCase):
                 run_xml = z.read("xl/worksheets/sheet5.xml").decode("utf-8")
             self.assertNotIn("Retrieved by", run_xml)
             self.assertIn("Release Date", run_xml)
-            self.assertIn("December 18, 2026", run_xml)
+            self.assertIn("December 22, 2026", run_xml)
             self.assertIn(">F</t>", run_xml)
             self.assertLess(run_xml.index("Revision"), run_xml.index("Release Date"))
             payload = json.loads(Path([p for p in written if str(p).endswith(".json") and not str(p).endswith(".run.json")][0]).read_text(encoding="utf-8"))
             self.assertEqual(list(payload)[-1], "run")
             self.assertEqual(payload["run"]["revision"], "F")
-            self.assertEqual(payload["run"]["release_date"], "December 18, 2026")
+            self.assertEqual(payload["run"]["release_date"], "December 22, 2026")
 
     def test_html_spacing_tabloid_and_detail_controls(self):
         from able.reports import html_report
@@ -386,10 +386,15 @@ class Reports(unittest.TestCase):
         self.assertIn("padding:1in 0.33in", h)
         self.assertNotIn("zoom:var(--report-scale)", h)
         self.assertNotIn("--report-scale", h)
+        self.assertIn("zoom:0.9", h)
         self.assertIn('class="gui-light session-sheet"', h)
         self.assertIn("body.gui-light header.top .result{background-color:#101820;background-image:linear-gradient(#101820,#101820),var(--result-border);color:#FFFFFF}", h)
         self.assertIn("body.gui-dark header.top .result{background-color:#F7F4EF;background-image:linear-gradient(#F7F4EF,#F7F4EF),var(--result-border);color:#000000}", h)
-        self.assertIn("border:9pt solid transparent", h)
+        self.assertIn("border:6.5pt solid transparent", h)
+        self.assertIn("header.top .result .compliance{font-size:40px", h)
+        self.assertIn("header.top .result .word{font-family:Calibri,Carlito,'Segoe UI','Liberation Sans',Geist,Arial,sans-serif;font-size:13px", h)
+        self.assertNotIn("#1A0000", h)
+        self.assertNotIn("#111111", h)
         self.assertIn("background-clip:padding-box,border-box", h)
         self.assertGreater(h.count("background-image:linear-gradient(#101820,#101820),var(--result-border)"), 1)
         self.assertGreater(h.count("background-image:linear-gradient(#F7F4EF,#F7F4EF),var(--result-border)"), 1)
@@ -417,9 +422,10 @@ class Reports(unittest.TestCase):
         self.assertIn('class="result r-fail rb-fractured"', h)
         self.assertIn("header.top .meta .sep{font-size:2.15em", h)
         self.assertIn('class="sep"', h)
-        self.assertIn("body.gui-light header.top .result .lbl,body.gui-light header.top .result .compliance,body.gui-light header.top .result .counts,body.gui-light header.top .result .n-find,body.gui-light header.top .result .n-sev,body.gui-light header.top .result .n-aligned", h)
+        self.assertIn("body.gui-light header.top .result .compliance,body.gui-light header.top .result .counts,body.gui-light header.top .result .n-find,body.gui-light header.top .result .n-sev,body.gui-light header.top .result .n-aligned", h)
         self.assertIn("color:#FFFFFF", h)
-        self.assertIn("body.gui-dark header.top .result .lbl,body.gui-dark header.top .result .compliance,body.gui-dark header.top .result .counts,body.gui-dark header.top .result .n-find,body.gui-dark header.top .result .n-sev,body.gui-dark header.top .result .n-aligned", h)
+        self.assertIn("body.gui-dark header.top .result .compliance,body.gui-dark header.top .result .counts,body.gui-dark header.top .result .n-find,body.gui-dark header.top .result .n-sev,body.gui-dark header.top .result .n-aligned", h)
+        self.assertIn("color:#E08A52", h)
         self.assertIn("color:#000000", h)
         self.assertIn("body.gui-light header.top .r-pass .word{color:#F1EFEE}", h)
         self.assertIn("body.gui-dark header.top .r-pass .word{color:#1A253D}", h)
@@ -467,11 +473,12 @@ class Reports(unittest.TestCase):
         self.assertIn(">BREX layer evaluation</div>", h)
         self.assertIn(">Analytic BREX Layer Evaluator Report</h1>", h)
         self.assertIn('class="lbl">Session result</div>', h)
-        self.assertIn(">Fractured</div>", h)
+        self.assertIn(">Conformance Posture: Fractured</div>", h)
         self.assertIn('class="compliance">Non-Compliant</div>', h)
-        self.assertIn('aria-label="Session result: Fractured, Non-Compliant"', h)
-        self.assertNotIn(">Fragmented</div>", h)
-        self.assertIn("color:#ECAA3F", h)
+        self.assertIn('aria-label="Session result: Non-Compliant, Conformance Posture: Fractured"', h)
+        self.assertNotIn(">Conformance Posture: Fragmented</div>", h)
+        self.assertIn("color:#E08A52", h)
+        self.assertLess(h.index('class="compliance">Non-Compliant</div>'), h.index(">Conformance Posture: Fractured</div>"))
         self.assertIn("color:#FFFFFF", h)
         self.assertIn("color:#F41D25", h)
         self.assertIn("color:#21AC4B", h)
@@ -556,31 +563,31 @@ class Reports(unittest.TestCase):
             dict(findings=[dict(category="hardening", severity="info")]),
             dict(aligned_or_single=4))
         self.assertIn('class="result r-pass rb-coherent"', calm_card)
-        self.assertIn(">Coherent</div>", calm_card)
+        self.assertIn(">Conformance Posture: Coherent</div>", calm_card)
         self.assertIn('class="compliance">Compliant</div>', calm_card)
-        self.assertIn('aria-label="Session result: Coherent, Compliant"', calm_card)
+        self.assertIn('aria-label="Session result: Compliant, Conformance Posture: Coherent"', calm_card)
         mid_card = html_report._result_card(
             dict(findings=[dict(category="widening", severity="warning")]),
             dict(aligned_or_single=0))
         self.assertIn('class="result r-pass rb-permissive"', mid_card)
-        self.assertIn(">Permissive</div>", mid_card)
+        self.assertIn(">Conformance Posture: Permissive</div>", mid_card)
         self.assertIn('class="compliance">Compliant</div>', mid_card)
         loose_card = html_report._result_card(
             dict(findings=[dict(category="loosening", severity="error")]),
             dict(aligned_or_single=0))
         self.assertIn('class="result r-review rb-fragmented"', loose_card)
-        self.assertIn(">Fragmented</div>", loose_card)
+        self.assertIn(">Conformance Posture: Fragmented</div>", loose_card)
         self.assertIn('class="compliance">Non-Compliant</div>', loose_card)
         dup_card = html_report._result_card(
             dict(findings=[dict(category="duplicate", severity="warning")]),
             dict(aligned_or_single=1))
         self.assertIn('class="result r-pass rb-overlapping"', dup_card)
-        self.assertIn(">Overlapping</div>", dup_card)
+        self.assertIn(">Conformance Posture: Overlapping</div>", dup_card)
         self.assertIn('class="compliance">Compliant</div>', dup_card)
         self.assertNotIn("Normalized", dup_card)
         empty_card = html_report._result_card(dict(findings=[]), dict(aligned_or_single=2))
         self.assertIn('class="result r-pass rb-cohesive"', empty_card)
-        self.assertIn(">Cohesive</div>", empty_card)
+        self.assertIn(">Conformance Posture: Cohesive</div>", empty_card)
         self.assertIn('class="compliance">Optimal</div>', empty_card)
         self.assertIn('class="n-find"', empty_card)
         self.assertIn('class="n-sev"', empty_card)
@@ -589,7 +596,7 @@ class Reports(unittest.TestCase):
             dict(findings=[dict(category="moved", severity="info", change_types=["moved"])]),
             dict(aligned_or_single=0))
         self.assertIn('class="result r-pass rb-disjointed"', moved_card)
-        self.assertIn(">Disjointed</div>", moved_card)
+        self.assertIn(">Conformance Posture: Disjointed</div>", moved_card)
         self.assertIn('class="compliance">Non-Compliant</div>', moved_card)
         self.assertIn("th{font-size:9pt;font-weight:700;", h)
         self.assertIn("font-size:9pt", h)
@@ -770,23 +777,23 @@ class Reports(unittest.TestCase):
         self.assertEqual((PAGE_WIDTH_IN, PAGE_HEIGHT_IN), (17, 11))
         self.assertEqual(report_size_px(96, 96), (17 * 96, 11 * 96))
         sheet_w = 17 * 96
-        # A tall screen still uses the full height and stays anchored to the left limit.
+        # A tall screen keeps the 17 by 11 ratio and centers the window.
         tall_w, tall_h, tall_fits = report_client_size(1080, 1920, 96, 96)
-        self.assertFalse(tall_fits)
         self.assertEqual(tall_w, 1080)
-        self.assertEqual(tall_h, 1920)
+        self.assertEqual(tall_h, int(round(1080 * 11 / 17)))
+        self.assertFalse(tall_fits)
         tall = report_window_box(0, 0, 1080, 1920)
-        self.assertEqual(tall, (0, 0, tall_w, tall_h))
+        self.assertEqual(tall, (0, (1920 - tall_h) // 2, tall_w, tall_h))
         wide_w, wide_h, wide_fits = report_client_size(1920, 1080, 96, 96)
         self.assertTrue(wide_fits)
-        self.assertEqual(wide_w, sheet_w)
         self.assertEqual(wide_h, 1080)
+        self.assertEqual(wide_w, int(round(1080 * 17 / 11)))
         wide = report_window_box(0, 0, 1920, 1080)
         self.assertEqual(wide, (0, 0, wide_w, wide_h))
         framed_w, framed_h, framed_fits = report_client_size(2000, 1200, 96, 96, 8, 40, 8, 8)
         self.assertTrue(framed_fits)
-        self.assertEqual(framed_w, sheet_w)
         self.assertEqual(framed_h, 1200 - 48)
+        self.assertEqual(framed_w, int(round(framed_h * 17 / 11)))
         framed = report_window_box(10, 20, 2000, 1200, 8, 40, 8, 8)
         self.assertEqual(framed, (10, 20, framed_w + 16, framed_h + 48))
         command = chromium_command("msedge", r"C:\BREX\reports\A.html", wide)
@@ -908,7 +915,7 @@ class Reports(unittest.TestCase):
             labels = [row[0] for row in tail[2:] if row]
             self.assertNotIn("Retrieved by:", [row[0] for row in tail if row])
             self.assertEqual(labels[labels.index("Revision") + 1], "Release Date")
-            self.assertIn("December 18, 2026", [row[1] for row in tail if len(row) > 1])
+            self.assertIn("December 22, 2026", [row[1] for row in tail if len(row) > 1])
             self.assertEqual(tail[-1][0], "Record hash check")
             comps = [n for n in os.listdir(t) if n.endswith(".run.json")]
             self.assertTrue(comps)
@@ -1390,7 +1397,7 @@ class RulesSheet(unittest.TestCase):
     def _doc(self, findings, layers=("L1", "L2", "L3")):
         return dict(
             run=dict(generated="2026-12-17T12:00:00-08:00", mode="layers", revision="F",
-                     release_date="December 18, 2026", issue="S1000D Issue 4.1.A", duration_s=0,
+                     release_date="December 22, 2026", issue="S1000D Issue 4.1.A", duration_s=0,
                      options=dict(rule_kinds=["structureObjectRule"], normalize_xpath=True, per_rules_context=True),
                      layers=[dict(layer=name, file=name + ".xml", sha256="a" * 64, marking="") for name in layers],
                      highest_marking="", record=dict(record_hash="abc", canonicalization="")),
@@ -1446,7 +1453,7 @@ class RulesSheet(unittest.TestCase):
         self.assertIn(".wrap{width:16in;margin:0;padding:0}", html)
         self.assertNotIn("--report-scale", html)
         self.assertIn('class="sep"', html)
-        self.assertIn("border:9pt solid transparent", html)
+        self.assertIn("border:6.5pt solid transparent", html)
         self.assertIn("padding:1in 0.33in", html)
         self.assertIn('class="gui-light session-sheet"', html)
         self.assertIn("@page{size:17in 11in;margin:0.5in}", html)
@@ -1511,7 +1518,7 @@ class RulesSheet(unittest.TestCase):
         self.assertLess(html.index('id="rules-detail"'), html.rfind("<h2>Run record</h2>"))
         self.assertLess(html.rfind("<h2>Run record</h2>"), html.rfind("</html>"))
         self.assertIn(">Release Date</th>", html)
-        self.assertIn(">December 18, 2026</td>", html)
+        self.assertIn(">December 22, 2026</td>", html)
 
     def test_workbook_uses_rules_template_and_sheet_order(self):
         import zipfile

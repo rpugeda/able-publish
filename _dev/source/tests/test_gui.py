@@ -337,6 +337,13 @@ class Gui(unittest.TestCase):
         self.load()
         d = ExportDialog(self.app)
         self.assertEqual(d.checked, {"html": True, "xlsx": False, "csv": False, "json": False})
+        self.assertTrue(d.win.attributes("-topmost"))
+        if self.app.theme == "light":
+            self.assertEqual(d.border, "#1A253D")
+            self.assertEqual(d.t["primary"], "#E08A52")
+        else:
+            self.assertEqual(d.border, "#E08A52")
+            self.assertEqual(d.t["primary"], "#1A253D")
         with tempfile.TemporaryDirectory() as t:
             with patch("able.gui_dialogs.reports_dir", return_value=t):
                 d.checked = {"html": True, "xlsx": True, "csv": True, "json": True}
