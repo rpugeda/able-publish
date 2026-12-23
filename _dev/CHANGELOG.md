@@ -8,6 +8,10 @@ All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0
 - Line 2 reads Optimized, Compliant, or Non-Compliant. It is bold and centered. In light mode, Optimized is `#0070C0`, Compliant is `#339933`, and Non-Compliant is `#C00000`. In dark mode, Optimized is `#40B0FF`, Compliant is `#66CC66`, and Non-Compliant is `#FF4040`. The error and warning values use that result color.
 - SESSION RESULT stays `#E08A52`. The border stays 2pt and follows the Evaluation Session Result.
 
+## PDF window order (2026-12-23)
+
+- A PDF launched from ABLE stays above every other window, message box, and object. An ABLE HTML report may stay above that PDF.
+
 ## Evaluation session card fill (2026-12-23)
 
 - The evaluation session result block has a white background in light mode and in dark mode. Lines 3, 4, and 6 are `#000000`, and the error and warning values are `#800000`. The border stays 2pt and follows the Evaluation Session Result. The left header stays a black rectangle.

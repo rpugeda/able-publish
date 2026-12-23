@@ -1,5 +1,5 @@
 437dd766b54c716059b9f1f0974f020a415db484fc1dc7fe49b7b98ddac6aeee  Build-Able.ps1
-18e6243569040c5386f89aaa00c59ef67b21cfb28eaa173eba619d9e677becd1  CHANGELOG.md
+a9b96934979eb72571c19aa31e09f5c4f723e33df253e48b62070adbdb1e5844  CHANGELOG.md
 0d756e9859603c05d92ea831af0fd90bf2fcf30fc534f98850551edfc6b4f6dd  guides/ABLE_1.0.0_Developer_Guide.pdf
 3875c2f8956819e43c8c5d791da8c79db29423892745c66776ef883d45fb82e2  guides/ABLE_1.0.0_User_Guide.pdf
 9b4b129b4329ae9d3037a0c2dfcfbcef2771506f892ac6dfb0254403bffe8d45  guides_expected.txt
@@ -33,7 +33,7 @@ e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  source/able/re
 cdb2360ed11947d2004fdfae81eaf115e7ef8369565932e190b62e4ecb9813ca  source/able/reports/glyphs.py
 d08c91a31bac3eb4909703ea3ec433c96ab4c5efe2abb0cd594d527a50580552  source/able/reports/html_report.py
 59a23e0b247d7eaa9014b6aad74eef8199dbb5cd88f7e48e68956ffa1cf8439f  source/able/reports/xlsx_report.py
-d7583277578a04cd6136caa3c56837b3c9a4bdc0874e2705998e977083a06ee7  source/able/session.py
+b693fa108a00bfd2414b11f09582a78f46e9c74b5e461baa13235c4380177683  source/able/session.py
 b9d32c150a77b2bb659d9cc6e124613073a0a17abbdd92fb05c2ce480c70012e  source/able/snippet_format.py
 e079a6cee2096b5382ae4c887fb9859fc33480c81c494b15ea99e04869767125  source/able/theme.py
 55c7733182ac01b44562a6c5f62a6e25997eee39c1efb055376286cf01b30dd7  source/able/switch_art.py
@@ -110,5 +110,5 @@ df5835c863f0482e7b6d00cae7973ad864f4fc79a324c098253a681e62e7e29a  source/tests/f
 b468672f96f8da6d77ef1532371c30e012216ee14c4310c872e609df59f2695e  source/tests/fixtures/seven-all/L1-DMC-S1000D-F-04-10-0301-00A-022A-D_001-00_EN-US.XML
 be1e93c2815d6999cb9416d64984c35873edebf2ded84fc09eec084eb2cef859  source/tests/fixtures/seven-all/L2-DMC-RONIN-A-00-00-00-00A-022A-D_004-00_EN-US.XML
 bf0282bf36b6c71de60fceb4514f0073db64ce6d81283db8f09ccb2258fa4020  source/tests/fixtures/seven-all/L3-DMC-AQ27-A-00-00-00-00A-022A-D_002-00_EN-US.XML
-58bb51503c48e3742006653906e193d98dd4117b91472bee7d69856e44a24b53  source/tests/test_app.py
+1f5edf287e797c254558bb5af1cfda8a5118ed68d1fd49dd8bf4aa333f0dbf70  source/tests/test_app.py
 765d0c9ba42e9ef9a5f34396c878b9b198519dca2c0f60e353baa1731c75cf03  source/tests/test_gui.py
