@@ -2,6 +2,12 @@
 
 All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0.0. Dates are Pacific time.
 
+## Evaluation session card alignment (2026-12-23)
+
+- The session result block text is right aligned at the right margin.
+- SESSION RESULT matches the left header eyebrow font and style. It is Segoe UI at 18px, weight 600, letter spacing 5.5px, and `#E08A52`. SESSION RESULT is top aligned with the left header text.
+- Line 2 stays bold and is right aligned.
+
 ## Evaluation session card updated samples (2026-12-23)
 
 - The evaluation session result block follows the window light or dark mode. In light mode the block has a white background and lines 3, 4, and 6 are black. In dark mode the block has a black background and lines 3, 4, and 6 are white.
