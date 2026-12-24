@@ -91,7 +91,8 @@ header.top .result .compliance{font-family:'Segoe UI',SegoeUI,Arial,sans-serif;f
 header.top .r-pass{background:#0B3B36;border-color:#14B8A6;color:#CCFBF1}
 header.top .r-fail{background:#3B0D10;border-color:#EF4444;color:#FEE2E2}
 header.top .r-review{background:#1E1B4B;border-color:#818CF8;color:#E0E7FF}
-/* Session result card: line 1 is SESSION RESULT in Calibri 9pt #E08A52.
+/* Session result card: the paired-rules line 1 is SESSION RESULT in Calibri 9pt #E08A52.
+   The evaluation report sets line 1 to the left header eyebrow font and style.
    Line 2 is Segoe UI 22pt. The evaluation report sets the result colors below.
    Line 3 is Consolas 10pt. The posture value is bold. Lines 4, 5, and 6 are Consolas 9pt.
    Count values are bold. The paired-rules block keeps the error and warning values below. */
@@ -149,12 +150,15 @@ body.eval-report button.pdf{color:#005BD1;border-color:#005BD1;background:#FFFFF
 body.eval-report button.pdf:hover{background:#005BD1;border-color:#005BD1;color:#FFFFFF}
 /* Evaluation session card follows the GUI mode. The original 2pt result border stays.
    Light: white fill, black text. Dark: black fill, white text.
-   SESSION RESULT stays #E08A52. The result word and the error and warning values use the result color.
+   The card text is right aligned at the right margin.
+   SESSION RESULT matches the left header eyebrow font and style, stays #E08A52,
+   and is top aligned with the left header text.
+   The result word and the error and warning values use the result color.
    Light: Optimized #0070C0, Compliant #339933, Non-Compliant #C00000.
    Dark: Optimized #40B0FF, Compliant #66CC66, Non-Compliant #FF4040. */
-body.eval-report header.top .result{text-align:center}
+body.eval-report header.top .result{text-align:right;justify-content:flex-start;padding:calc(6px + 14px - 2pt) 14px 12px}
 body.eval-report header.top .result .compliance{font-weight:700}
-body.eval-report header.top .result .lbl{letter-spacing:3px}
+body.eval-report header.top .result .lbl{font-family:'Segoe UI',SegoeUI,Arial,sans-serif;font-size:18px;font-weight:600;letter-spacing:5.5px;line-height:1;text-transform:uppercase;margin-right:-5.5px}
 body.eval-report.gui-light header.top .result{background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF),var(--result-border);color:#000000}
 body.eval-report.gui-dark header.top .result{background-color:#000000;background-image:linear-gradient(#000000,#000000),var(--result-border);color:#FFFFFF}
 body.eval-report.gui-light header.top .result.rb-noncompliant{background-image:linear-gradient(#FFFFFF,#FFFFFF)}
@@ -301,9 +305,9 @@ footer{margin-top:32px;border-top:1px solid #E2E8F0;padding-top:10px;color:#4755
   body.gui-light header.top .result.rb-compliant .compliance,body.gui-dark header.top .result.rb-compliant .compliance{color:#339933}
   body.gui-light header.top .result.rb-noncompliant .compliance,body.gui-dark header.top .result.rb-noncompliant .compliance{color:#B91C1C}
   body.gui-light header.top .result .lbl,body.gui-dark header.top .result .lbl{color:#E08A52}
-  body.eval-report header.top .result{text-align:center}
+  body.eval-report header.top .result{text-align:right;justify-content:flex-start}
   body.eval-report header.top .result .compliance{font-weight:700}
-  body.eval-report header.top .result .lbl{letter-spacing:3px}
+  body.eval-report header.top .result .lbl{font-family:'Segoe UI',SegoeUI,Arial,sans-serif;font-size:7pt;font-weight:600;letter-spacing:1px;line-height:1;text-transform:uppercase;margin-right:-1px}
   body.eval-report.gui-light header.top .result{background-color:#FFFFFF;background-image:linear-gradient(#FFFFFF,#FFFFFF),var(--result-border);color:#000000}
   body.eval-report.gui-dark header.top .result{background-color:#000000;background-image:linear-gradient(#000000,#000000),var(--result-border);color:#FFFFFF}
   body.eval-report.gui-light header.top .result.rb-noncompliant{background-image:linear-gradient(#FFFFFF,#FFFFFF)}
