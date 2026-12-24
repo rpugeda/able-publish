@@ -3,4 +3,4 @@
 # It supersedes the Revision D pair.
 # Columns: md5  sha256  filename
 43691f22f4348bca7e0ca75e923ecf25  ea30f3fa7b5e4e8967631748adc014d6407a0a1cb89402936dadb8081d4ad8fb  ABLE_1.0.0_User_Guide.pdf
-0b3ad48190c1881b58a43d0390103232  276f02a386e3ce44699912eb89481025c819fccddd2f22b6163b931bfa45e5f7  ABLE_1.0.0_Developer_Guide.pdf
+6d78d658fa6153b6a689caedf7e5ae67  5747f02b0112c91f08df0fe1717821c6c293c54dddbe1a4a57ab83b8b536ccd3  ABLE_1.0.0_Developer_Guide.pdf

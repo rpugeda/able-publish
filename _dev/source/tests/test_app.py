@@ -454,7 +454,7 @@ class Reports(unittest.TestCase):
         self.assertIn("body.eval-report.gui-dark header.top .result.rb-noncompliant .n-sev .n-val{color:#FF4040}", h)
         self.assertIn("border:2pt solid transparent", h)
         self.assertIn("body.eval-report header.top .eyebrow{color:#0093F5;letter-spacing:5.5px;font-size:18px", h)
-        self.assertIn("body.eval-report header.top h1{font-size:56px", h)
+        self.assertIn("body.eval-report header.top h1{font-size:24pt", h)
         self.assertIn("body.eval-report header.top .meta{color:#FFFFFF;font-size:24px", h)
         self.assertIn("body.eval-report header.top .meta .v{color:#00CCFF", h)
         self.assertIn("body.eval-report button.pdf{color:#005BD1;border-color:#005BD1;background:#FFFFFF}", h)

@@ -2,6 +2,10 @@
 
 All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0.0. Dates are Pacific time.
 
+## Evaluation report title size (2026-12-23)
+
+- The title Analytic BREX Layer Evaluator Report is 24pt. The previous title was 56px, which is 42pt. A uniform shrink to 57.14% brings that title to 24pt and keeps the header height and width ratio.
+
 ## Evaluation session card alignment (2026-12-23)
 
 - The session result block text is right aligned at the right margin.
