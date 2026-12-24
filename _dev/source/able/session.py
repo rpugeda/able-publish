@@ -144,7 +144,8 @@ def write_reports(doc, out_dir, formats, layer_stats=None, stamp=None, include_a
 
     Returns list of written paths. Raises RunError exit 5 on write errors.
     A PDF is saved beside each HTML file when HTML was selected and a browser can print it.
-    theme is the GUI light or dark mode. The evaluation session result block has a white background.
+    theme is the GUI light or dark mode. The evaluation session result block follows that mode.
+    Light mode uses a white background and black text. Dark mode uses a black background and white text.
     The paired-rules block uses the opposite mode.
     """
     written = []
