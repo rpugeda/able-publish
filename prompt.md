@@ -1,4 +1,0 @@
-The attached document declares and defines the Evaluation Session Results categories. Analyze the categories presented for coherence, conflict, compatibility, and usefulness/value added. Provide recommendations for improvement; create tables, graphics, and a categorization logic model that describes the methodology and process of pairing the results of an evaluation session with the defined categories, and describe in detail why this methodology is an acceptable source of truth that is reliable and will improve the quality of the individual BREX layers individually, then as a three-tier layered BREX chain. Update all ABLE support documentation, to include the PDF guides and logic model to describe this. Update the evaluation session results/paired rules block border with the most egregious result category, 'Fractured', a result indicative of a full or partial conflict between rule layers. The categories and their descriptions provided in the attachment.
-
-
-
