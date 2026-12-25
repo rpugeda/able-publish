@@ -45,16 +45,8 @@ Revision F continues through the December 23, 2026 report presentation updates i
 - `_dev\CHANGELOG.md` (last change 2026-12-23)
 - `_dev\guides_expected.txt` (last change 2026-12-23)
 - `_dev\KIT_SHA256SUMS.txt` (last change 2026-12-23)
-- `_dev\relB_out.zip` (last change 2026-12-05)
 - `_dev\RELEASE.json` (last change 2026-12-23)
 - `_dev\Publish-AbleRevisionF.ps1` (last change 2026-12-23)
-- `_dev\tests_after2_ABLE_dev.txt` (last change 2026-12-05)
-- `_dev\tests_after_ABLE_dev.txt` (last change 2026-12-05)
-- `_dev\tests_before_ABLE_dev.txt` (last change 2026-12-05)
-- `_dev\tests_geist_post_ABLE_dev.txt` (last change 2026-12-05)
-- `_dev\tests_geist_pre_ABLE_dev.txt` (last change 2026-12-05)
-- `_dev\tests_post1502_ABLE_dev.txt` (last change 2026-12-05)
-- `_dev\tests_pre1502_ABLE_dev.txt` (last change 2026-12-05)
 
 ## Other archive folders
 - (none)
