@@ -92,7 +92,7 @@ header.top .r-pass{background:#0B3B36;border-color:#14B8A6;color:#CCFBF1}
 header.top .r-fail{background:#3B0D10;border-color:#EF4444;color:#FEE2E2}
 header.top .r-review{background:#1E1B4B;border-color:#818CF8;color:#E0E7FF}
 /* Session result card: the paired-rules line 1 is SESSION RESULT in Calibri 9pt #E08A52.
-   The evaluation report sets line 1 to the left header eyebrow font and style.
+   The evaluation report sets line 1 independently of the left header eyebrow size.
    Line 2 is Segoe UI 22pt. The evaluation report sets the result colors below.
    Line 3 is Consolas 10pt. The posture value is bold. Lines 4, 5, and 6 are Consolas 9pt.
    Count values are bold. The paired-rules block keeps the error and warning values below. */
@@ -134,13 +134,14 @@ body.gui-light header.top .result.rb-noncompliant{background-image:linear-gradie
 body.gui-dark header.top .result.rb-noncompliant{background-image:linear-gradient(#F7F4EF,#F7F4EF)}
 header.top .result.rb-noncompliant::before{content:"";position:absolute;inset:-2pt;border:2pt solid transparent;border-image:var(--result-border) 1;pointer-events:none;-webkit-mask-image:conic-gradient(from 18deg,#000 0 24deg,transparent 24deg 31deg,#000 31deg 63deg,transparent 63deg 69deg,#000 69deg 108deg,transparent 108deg 117deg,#000 117deg 154deg,transparent 154deg 160deg,#000 160deg 201deg,transparent 201deg 209deg,#000 209deg 248deg,transparent 248deg 254deg,#000 254deg 297deg,transparent 297deg 306deg,#000 306deg 338deg,transparent 338deg 344deg,#000 344deg 360deg);mask-image:conic-gradient(from 18deg,#000 0 24deg,transparent 24deg 31deg,#000 31deg 63deg,transparent 63deg 69deg,#000 69deg 108deg,transparent 108deg 117deg,#000 117deg 154deg,transparent 154deg 160deg,#000 160deg 201deg,transparent 201deg 209deg,#000 209deg 248deg,transparent 248deg 254deg,#000 254deg 297deg,transparent 297deg 306deg,#000 306deg 338deg,transparent 338deg 344deg,#000 344deg 360deg)}
 /* Evaluation report left header: black panel, blue frame, tracked eyebrow, large title,
-   and two meta lines. Labels are white. Values are cyan. The PDF button sits under the panel. */
+   and two meta lines. Eyebrow is 8.5pt, title is 24pt, and meta is 9pt.
+   Labels are white. Values are cyan. The PDF button sits under the panel. */
 body.eval-report header.top{background:transparent;border-left:0;padding:0;gap:18px;font-family:'Segoe UI',SegoeUI,Calibri,Arial,sans-serif}
 body.eval-report header.top .lead{flex:1 1 640px;min-width:0}
 body.eval-report header.top .id{background:#000000;border:6px solid #005BD1;padding:14px 14px 10px;color:#FFFFFF}
-body.eval-report header.top .eyebrow{color:#0093F5;letter-spacing:5.5px;font-size:18px;font-weight:600;line-height:1;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
+body.eval-report header.top .eyebrow{color:#0093F5;letter-spacing:calc(5.5px * 8.5 * 4 / 3 / 18);font-size:8.5pt;font-weight:600;line-height:1;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
 body.eval-report header.top h1{font-size:24pt;margin:calc(16px * 4 / 7) 0 calc(20px * 4 / 7);color:#FFFFFF;font-weight:700;line-height:1;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
-body.eval-report header.top .meta{color:#FFFFFF;font-size:24px;line-height:1.15;font-weight:600;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
+body.eval-report header.top .meta{color:#FFFFFF;font-size:9pt;line-height:1.2;font-weight:600;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
 body.eval-report header.top .meta + .meta{margin-top:3px}
 body.eval-report header.top .meta .k{color:#FFFFFF;font-weight:600}
 body.eval-report header.top .meta .v{color:#00CCFF;font-weight:600}
@@ -151,7 +152,7 @@ body.eval-report button.pdf:hover{background:#005BD1;border-color:#005BD1;color:
 /* Evaluation session card follows the GUI mode. The original 2pt result border stays.
    Light: white fill, black text. Dark: black fill, white text.
    The card text is right aligned at the right margin.
-   SESSION RESULT matches the left header eyebrow font and style, stays #E08A52,
+   SESSION RESULT stays Segoe UI at 18px, weight 600, letter spacing 5.5px, and #E08A52,
    and is top aligned with the left header text.
    The result word and the error and warning values use the result color.
    Light: Optimized #0070C0, Compliant #339933, Non-Compliant #C00000.
@@ -275,8 +276,8 @@ footer{margin-top:32px;border-top:1px solid #E2E8F0;padding-top:10px;color:#4755
   body.eval-report header.top{background:#fff;color:#111827;border:1px solid #cbd5e1;border-left:5px solid #0284c7;border-radius:4px;padding:8px 12px}
   body.eval-report header.top .id{background:#fff;border:0;padding:0;color:#111827}
   body.eval-report header.top h1{font-size:24pt;margin:2px 0 6px;color:#111827}
-  body.eval-report header.top .eyebrow{color:#0369a1;font-size:7pt;letter-spacing:1px}
-  body.eval-report header.top .meta{color:#334155;font-size:7.5pt;line-height:1.35}
+  body.eval-report header.top .eyebrow{color:#0369a1;font-size:8.5pt;letter-spacing:1px}
+  body.eval-report header.top .meta{color:#334155;font-size:9pt;line-height:1.35}
   body.eval-report header.top .meta .k{color:#0f172a}
   body.eval-report header.top .meta .v{color:#0369a1}
   body.eval-report header.top .meta .sep{color:#0f172a;font-size:1em}

@@ -2,6 +2,10 @@
 
 All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0.0. Dates are Pacific time.
 
+## Evaluation report header font sizes (2026-12-25)
+
+- The title Analytic BREX Layer Evaluator Report stays 24pt. The eyebrow BREX LAYER EVALUATION is 8.5pt. The two meta lines under the title are 9pt. Print uses the same three sizes.
+
 ## Evaluation report title size (2026-12-23)
 
 - The title Analytic BREX Layer Evaluator Report is 24pt. The previous title was 56px, which is 42pt. A uniform shrink to 57.14% brings that title to 24pt and keeps the header height and width ratio.
