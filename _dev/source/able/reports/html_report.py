@@ -72,7 +72,7 @@ body{margin:0;padding:1in 0.33in;background:#F8FAFC;color:#0F172A;font:400 9pt/1
 .wrap{width:16in;margin:0;padding:0}
 @media screen{body{zoom:0.9}}
 .mono,code,pre,.m{font-family:'Geist Mono',Consolas,'Courier New',monospace}
-/* Header: evaluation reports use the black left panel. The paired-rules report keeps the dark bar. */
+/* Header: evaluation reports use the black left panel. The paired-rules report uses a black banner on screen. */
 header.top{background:#0B0F14;color:#F1F5F9;padding:16px 22px;border-left:6px solid #0EA5E9;margin:0 0 14px;display:flex;align-items:stretch;gap:24px;flex-wrap:wrap;row-gap:12px;font-family:Calibri,Carlito,'Segoe UI','Liberation Sans',Geist,Arial,sans-serif}
 header.top .id{flex:1 1 560px;min-width:0}
 header.top .eyebrow{color:#38BDF8;letter-spacing:2px;font-size:12px;text-transform:uppercase;font-weight:600;font-family:inherit}

@@ -2,6 +2,11 @@
 
 All entries are for Analytic BREX Layer Evaluator (ABLE) Application Version 1.0.0. Dates are Pacific time.
 
+## Paired-rules left header (2026-12-26)
+
+- On screen the Current Layering Integrity Tableau left header is a black banner. The eyebrow is BREX LAYERING ASSESSMENT REPORT in cyan with letter spacing. The title is white. Generated, Layers, and Not loaded labels are white. The generated time and the loaded layer names are cyan. The PDF control is a light outlined pill. The selected pair link is a blue pill.
+- Print and PDF use a printer-friendly left header: white background, dark text, and a light pair pill, so printing conserves ink. The PAIRED RULES card is unchanged.
+
 ## Evaluation report header font sizes (2026-12-25)
 
 - The title Analytic BREX Layer Evaluator Report stays 24pt. The eyebrow BREX LAYER EVALUATION is 8.5pt. The two meta lines under the title are 9pt. Print uses the same three sizes.

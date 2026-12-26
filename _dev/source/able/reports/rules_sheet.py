@@ -6,8 +6,10 @@ severity order used by the comparison report. The only line citation is the line
 the structureObjectRule starts. Excerpts are not written.
 
 The sheet, type, and PDF button come from the evaluation report stylesheet. This file
-does not change that report. The rules header uses that same header style. Pair names
-in the header are links to the matching pair section, including in the printed PDF.
+does not change that report. On screen the rules left header uses the black banner,
+tracked cyan eyebrow, white title, and cyan values. Print and PDF use a
+printer-friendly light header to conserve ink. Pair names in the header are links
+to the matching pair section, including in the printed PDF.
 """
 import html
 
@@ -22,26 +24,34 @@ SECTION_ORDER = ("duplicate", "overlap", "conflict", "loosening", "widening", "h
 TAB_ORDER = ("L1-L2", "L1-L3", "L2-L3")
 LAYER_NAME = {"L1": "Layer 1", "L2": "Layer 2", "L3": "Layer 3"}
 
-# Rules header follows the evaluation report header. Sizes are that header plus 1pt,
-# and the title plus 4pt. Pair links sit in the header and stay in the printed PDF.
+# Paired-rules left header on screen follows the black evaluation banner:
+# tracked cyan eyebrow, white title, white labels, and cyan values.
+# Pair links sit in the header and stay in the printed PDF.
+# Print and PDF drop the black fill and use a light, ink-conserving header.
 _CSS = """
-header.top h1{white-space:pre-wrap;font-size:calc(24px + 4pt)}
-header.top .eyebrow{font-size:calc(12px + 1pt)}
-header.top .meta{font-size:calc(13px + 1pt)}
+body.rules-report header.top{background:#000000;color:#FFFFFF;border-left:0;padding:16px 22px;font-family:'Segoe UI',SegoeUI,Calibri,Arial,sans-serif}
+body.rules-report header.top .eyebrow{color:#0093F5;letter-spacing:5.5px;font-size:18px;font-weight:600;line-height:1;font-family:'Segoe UI',SegoeUI,Arial,sans-serif;text-transform:uppercase}
+body.rules-report header.top h1{white-space:pre-wrap;font-size:24pt;margin:calc(16px * 4 / 7) 0 calc(20px * 4 / 7);color:#FFFFFF;font-weight:700;line-height:1;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
+body.rules-report header.top .meta{color:#FFFFFF;font-size:18px;line-height:1.25;font-weight:600;font-family:'Segoe UI',SegoeUI,Arial,sans-serif}
+body.rules-report header.top .meta + .meta{margin-top:3px}
+body.rules-report header.top .meta .k{color:#FFFFFF;font-weight:600}
+body.rules-report header.top .meta .v{color:#00CCFF;font-weight:600}
+body.rules-report header.top .meta .sep{font-size:1em;font-weight:400;line-height:1;padding:0 0.2em;vertical-align:baseline;color:#FFFFFF}
 header.top .result .lbl{font-size:calc(11px + 1pt)}
 header.top .result .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:calc(40px + 1pt)}
 header.top .result .counts{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:calc(15px + 5pt)}
-header.top button.pdf{font-size:calc(12.5px + 1pt)}
+body.rules-report header.top button.pdf{font-size:calc(12.5px + 1pt);color:#FFFFFF;border-color:#94A3B8;background:transparent}
+body.rules-report header.top button.pdf:hover{background:#1E293B;border-color:#FFFFFF;color:#FFFFFF}
 header.top .r-rules{color:#CCFBF1;font-family:Outfit,'Segoe UI',Arial,sans-serif}
 header.top .r-rules .lbl{font-family:'Geist Mono',Consolas,'Courier New',monospace;font-weight:600;letter-spacing:0.14em;color:#E08A52;opacity:1}
 header.top .r-rules .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-weight:600;color:#FFFFFF}
 .bar{justify-content:flex-end}
 .pair-jumps{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
 .pair-jumps>input{position:absolute;opacity:0;width:1px;height:1px}
-a.pair-jump{display:inline-block;font:600 calc(9pt + 1pt)/1.2 Calibri,Carlito,'Segoe UI','Liberation Sans',Geist,Arial,sans-serif;color:#E0F2FE;background:transparent;border:1px solid #38BDF8;border-radius:6px;padding:5px 12px;text-decoration:none;cursor:pointer}
-a.pair-jump:hover{background:#0EA5E9;border-color:#0EA5E9;color:#0B0F14}
+body.rules-report a.pair-jump{display:inline-block;font:600 calc(9pt + 1pt)/1.2 Calibri,Carlito,'Segoe UI','Liberation Sans',Geist,Arial,sans-serif;color:#E0F2FE;background:transparent;border:1px solid #38BDF8;border-radius:6px;padding:5px 12px;text-decoration:none;cursor:pointer}
+body.rules-report a.pair-jump:hover{background:#1A8CFF;border-color:#1A8CFF;color:#FFFFFF}
 .pair-jumps>input:focus+a.pair-jump{outline:2px solid #0EA5E9;outline-offset:2px}
-body:has(#tab-L1-L2:checked) a.pair-jump[href="#panel-L1-L2"],body:has(#tab-L1-L3:checked) a.pair-jump[href="#panel-L1-L3"],body:has(#tab-L2-L3:checked) a.pair-jump[href="#panel-L2-L3"]{background:#0EA5E9;border-color:#0EA5E9;color:#0B0F14}
+body.rules-report:has(#tab-L1-L2:checked) a.pair-jump[href="#panel-L1-L2"],body.rules-report:has(#tab-L1-L3:checked) a.pair-jump[href="#panel-L1-L3"],body.rules-report:has(#tab-L2-L3:checked) a.pair-jump[href="#panel-L2-L3"]{background:#1A8CFF;border-color:#1A8CFF;color:#FFFFFF}
 #rules-detail .pair-panel{display:none}
 .pair-print{display:none}
 .scope,.silent{margin:0 0 8px;color:#475569}
@@ -50,17 +60,21 @@ table.rules-pair col.lab{width:7.5em}
 table.rules-pair th,table.rules-pair thead th{color:#0F172A;font-weight:700}
 .empty{color:#64748B}
 @media print{
-  header.top h1{font-size:19pt}
-  header.top .eyebrow{font-size:8pt}
-  header.top .meta{font-size:8.5pt}
+  body.rules-report header.top{background:#fff;color:#111827;border:1px solid #cbd5e1;border-left:5px solid #0284c7;border-radius:4px;padding:8px 12px}
+  body.rules-report header.top h1{font-size:19pt;margin:2px 0 6px;color:#111827}
+  body.rules-report header.top .eyebrow{color:#0369a1;font-size:8pt;letter-spacing:1px}
+  body.rules-report header.top .meta{color:#334155;font-size:8.5pt;line-height:1.35}
+  body.rules-report header.top .meta .k{color:#0f172a}
+  body.rules-report header.top .meta .v{color:#0369a1}
+  body.rules-report header.top .meta .sep{color:#0f172a;font-size:1em}
   header.top .result .lbl{font-size:8pt}
   header.top .result .word{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:21pt}
   body.gui-light header.top .r-rules .word{color:#F1EFEE}
   body.gui-dark header.top .r-rules .word{color:#1A253D}
   header.top .result .counts{font-family:Outfit,'Segoe UI',Arial,sans-serif;font-size:13.5pt}
   header.top .r-rules .lbl{color:#E08A52}
-  a.pair-jump{color:#0f172a;background:#fff;border-color:#0284c7;font-size:10pt}
-  a.pair-jump:hover,body:has(#tab-L1-L2:checked) a.pair-jump[href="#panel-L1-L2"],body:has(#tab-L1-L3:checked) a.pair-jump[href="#panel-L1-L3"],body:has(#tab-L2-L3:checked) a.pair-jump[href="#panel-L2-L3"]{background:#e0f2fe;border-color:#0284c7;color:#0f172a}
+  body.rules-report a.pair-jump{color:#0f172a;background:#fff;border-color:#0284c7;font-size:10pt}
+  body.rules-report a.pair-jump:hover,body.rules-report:has(#tab-L1-L2:checked) a.pair-jump[href="#panel-L1-L2"],body.rules-report:has(#tab-L1-L3:checked) a.pair-jump[href="#panel-L1-L3"],body.rules-report:has(#tab-L2-L3:checked) a.pair-jump[href="#panel-L2-L3"]{background:#e0f2fe;border-color:#0284c7;color:#0f172a}
   #rules-detail .pair-panel{display:block !important}
   .pair-print{display:block}
   details:not([open]) > :not(summary){display:block !important}
@@ -207,18 +221,21 @@ def _panel(pair, findings):
 
 def _header(doc, loaded, missing, paired, jumps):
     run = doc.get("run") or {}
-    from .html_report import _sep
-    layer_text = _sep().join(E(LAYER_NAME[n]) for n in loaded) if loaded else "None"
+    from .html_report import _eval_sep
+    if loaded:
+        layer_text = _eval_sep().join(f'<span class="v">{E(LAYER_NAME[n])}</span>' for n in loaded)
+    else:
+        layer_text = '<span class="v">None</span>'
     missing_html = ""
     if missing:
         note = "; ".join(f"{name} is not loaded." for name in missing)
-        missing_html = f'<div class="meta"><b>Not loaded</b> {E(note)}</div>'
+        missing_html = f'<div class="meta"><span class="k">Not loaded</span> {E(note)}</div>'
     band = session_border_class(doc.get("findings"))
     return (
         '<header class="top"><div class="id"><div class="eyebrow">' + E(RULES_EYEBROW) + '</div>'
         f'<h1>{E(RULES_TITLE)}</h1>'
-        f'<div class="meta"><b>Generated</b> {E(generated_text(run))}</div>'
-        f'<div class="meta"><b>Layers</b> {layer_text}</div>'
+        f'<div class="meta"><span class="k">Generated</span> <span class="v">{E(generated_text(run))}</span></div>'
+        f'<div class="meta"><span class="k">Layers</span> {layer_text}</div>'
         f'{missing_html}'
         '<div class="actions"><button type="button" class="pdf" '
         'title="Print to PDF at tabloid landscape, 17 in by 11 in, and save beside this HTML file.">PDF</button></div>'
@@ -273,6 +290,6 @@ def build_rules_html(doc, pdf_post=None, pdf_token=None, theme="light"):
         "<!DOCTYPE html>\n<html lang=\"en\"><head><meta charset=\"utf-8\"/>\n"
         '<meta name="viewport" content="width=device-width, initial-scale=1"/>\n'
         f"<title>{E(RULES_TITLE)}</title>\n<style>\n{_font_css()}\n{CSS}\n{_CSS}\n{''.join(show)}\n"
-        "</style></head><body class=\"gui-" + _gui_theme(theme) + " session-sheet\"><div class=\"wrap\">\n"
+        "</style></head><body class=\"gui-" + _gui_theme(theme) + " session-sheet rules-report\"><div class=\"wrap\">\n"
         f"{body}\n{_RULES_SCRIPT}\n{_pdf_script(pdf_post, pdf_token)}\n</div></body></html>"
     )
