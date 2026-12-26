@@ -3553,10 +3553,7 @@ class AbleApp:
         if kind == "theme":
             return None   # the day/night switch never shows a mouse-over tooltip
         if kind == "rules_sheet":
-            tip = "Open the loaded BREX rules as a page. The workbook is saved to the reports folder."
-            if len(self.included_slots()) < 2:
-                tip += " Load at least two layers first."
-            return tip
+            return "All Your Data Are Belong To Us."
         if kind == "detail_header":
             if self.detail_header_full and self.detail_header_shown != self.detail_header_full:
                 return self.detail_header_full

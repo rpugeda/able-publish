@@ -852,7 +852,7 @@ class Gui(unittest.TestCase):
         self.assertIn(("rules_sheet", None), [(h[1], h[2]) for h in a.hits])
         self.assertIn(("rules_sheet", None), a.focus_order)
         tip = a.tooltip_text("rules_sheet")
-        self.assertEqual(tip, "Open the loaded BREX rules as a page. The workbook is saved to the reports folder. Load at least two layers first.")
+        self.assertEqual(tip, "All Your Data Are Belong To Us.")
         ev = type("E", (), {"x": 20, "y": 20})()
         a.update_tooltip(ev, ("rules_sheet", None))
         self.win.update()
@@ -901,7 +901,7 @@ class Gui(unittest.TestCase):
 
         for k in ("L1", "L2"):
             a.load_slot(k, glob.glob(str(AK / f"{k}-*.XML"))[0])
-        self.assertEqual(a.tooltip_text("rules_sheet"), "Open the loaded BREX rules as a page. The workbook is saved to the reports folder.")
+        self.assertEqual(a.tooltip_text("rules_sheet"), "All Your Data Are Belong To Us.")
         a.theme = "dark"
         a.redraw()
         self.win.update()
